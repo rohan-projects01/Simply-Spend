@@ -11,37 +11,40 @@ public class Budget {
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
     // and an empty list of expenses. 
     public Budget(int totalBudget){
-        // stub
+        this.totalBudget = totalBudget;
+        remainingBudget = this.totalBudget;
+        expenseList = new ArrayList<>();
     }
 
     // MODIFIES: this
     // EFFECTS: adds an expense to the list of expenses, and subtracts its price from remaining budget. 
-    public ArrayList<Expense> addExpense(Expense expense){
-        return null;// stub
+    public void addExpense(Expense expense){
+        expenseList.add(expense);
+        remainingBudget -= expense.getPrice();
     }
 
     // REQUIRES: expenseList.size() > 0
     // MODIFIES: this
     // EFFECTS: removes the selected expense from the list of expenses and adds its price to remainingBudget. 
-    public ArrayList<Expense> removeExpense(Expense expense){
-        return null; //stub
-
+    public void removeExpense(Expense expense){
+        expenseList.remove(expense);
+        remainingBudget += expense.getPrice();
     }
 
     public int getTotalBudget(){
-        return 0; //stub
+        return totalBudget;
     }
 
     public int getRemainingBudget(){
-        return 0; //stub
+        return remainingBudget;
     }
 
     public ArrayList<Expense> getExpenseList(){
-        return null; // stub
+        return expenseList;
     }
 
-    public int setTotalBudget(int newBudget){
-        return 0; //stub
+    public void setTotalBudget(int newBudget){
+        this.totalBudget = newBudget;   
     }
 
 
