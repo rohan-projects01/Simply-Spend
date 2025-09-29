@@ -15,10 +15,8 @@ public class Expense {
         this.category = category;
     }
 
-
     public int getPrice(){
         return price;
-
     }
 
     public LocalDate getDate(){

@@ -45,6 +45,5 @@ public class TestExpense {
         assertEquals("Rent", testExpense.getCategory());
 
     }
-
     
 }
