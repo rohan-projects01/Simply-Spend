@@ -12,7 +12,7 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 
 **User Stories**:
-- As a user, I want to be able to add, and remove an expense from my list of expenses. 
+- As a user, I want to be able to add and remove an expense from my list of expenses. 
 
 - As a user, I want to be able to view the list of my expenses. 
 
@@ -22,7 +22,7 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 - As a user, I want to be able to see an overview of the total amount spent across all categories. 
 
-- As a user, I want to be able to set an overall budget for the month.
+- As a user, I want to be able to set an overall budget.
 
 - As a user, I want to be able to see my remaining budget after I add a new expense. 
 
