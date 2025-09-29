@@ -39,7 +39,7 @@ public class TestExpense {
     }
 
     @Test
-    void testSetCategory(){
+    void testSetDescription(){
         assertEquals("Food", testExpense.getDescription());
         testExpense.setDescription("Rent");
         assertEquals("Rent", testExpense.getDescription());
