@@ -10,33 +10,35 @@ public class Expense {
     // REQUIRES: price > 0, date be >= today's date, Length of category name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and category. 
     public Expense(int price,LocalDate date,String category){
-        // constructor
+        this.price = price;
+        this.date = date;
+        this.category = category;
     }
 
 
     public int getPrice(){
-        return 0; //stub
+        return price;
 
     }
 
     public LocalDate getDate(){
-        return LocalDate.now(); //stub
+        return date;
     }
 
     public String getCategory(){
-        return null; // stub
+        return category;
     }
 
-    public int setPrice(int price){
-        return 0; //stub
+    public void setPrice(int price){
+        this.price = price;
     }
 
-    public LocalDate setDate(LocalDate date){
-        return LocalDate.now(); //stub
+    public void setDate(LocalDate date){
+        this.date = date;
     }
 
-    public String setCategory(String category){
-        return null; //stub
+    public void setCategory(String category){
+        this.category = category;
     }
 }
  
