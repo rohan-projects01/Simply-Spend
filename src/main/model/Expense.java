@@ -7,7 +7,7 @@ public class Expense {
     private LocalDate date;
     private String category;
     
-    // REQUIRES: price > 0, date be >= today's date. 
+    // REQUIRES: price > 0, date be >= today's date, Length of category name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and category. 
     public Expense(int price,LocalDate date,String category){
         // constructor
@@ -27,15 +27,15 @@ public class Expense {
         return null; // stub
     }
 
-    public int setPrice(){
+    public int setPrice(int price){
         return 0; //stub
     }
 
-    public LocalDate setDate(){
+    public LocalDate setDate(LocalDate date){
         return LocalDate.now(); //stub
     }
 
-    public String setCategory(){
+    public String setCategory(String category){
         return null; //stub
     }
 }
