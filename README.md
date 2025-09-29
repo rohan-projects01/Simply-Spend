@@ -12,15 +12,13 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 
 **User Stories**:
-- As a user, I want to be able to add, edit, and remove an expense from my list of expenses. 
+- As a user, I want to be able to add, and remove an expense from my list of expenses. 
 
 - As a user, I want to be able to view the list of my expenses. 
 
 - As a user, I want to be able to broadly categorize my expenses (food, rent etc.)
 
 - As a user, I want to be able to select an expense and view the date of purchase, amount in dollars($), and its category. 
-
-- As a user, I want to be able to see statistics (graph) on which categories of purchases contribute most to expenses. 
 
 - As a user, I want to be able to see an overview of the total amount spent across all categories. 
 
