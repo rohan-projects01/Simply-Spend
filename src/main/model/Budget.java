@@ -9,6 +9,7 @@ public class Budget {
 
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
+    // and an empty list of expenses. 
     public Budget(int totalBudget){
         // stub
     }
@@ -39,11 +40,11 @@ public class Budget {
         return null; // stub
     }
 
-    public int setTotalBudget(){
+    public int setTotalBudget(int newBudget){
         return 0; //stub
     }
 
-    
+
 
 
 
