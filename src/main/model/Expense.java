@@ -5,14 +5,14 @@ import java.time.LocalDate;
 public class Expense {
     private int price;
     private LocalDate date;
-    private String category;
+    private String description;
     
-    // REQUIRES: price > 0, date be >= today's date, Length of category name must be > 0.
-    // EFFECTS: creates an expense object, with a price, date of purchase, and category. 
-    public Expense(int price,LocalDate date,String category){
+    // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
+    // EFFECTS: creates an expense object, with a price, date of purchase, and description. 
+    public Expense(int price,LocalDate date,String description){
         this.price = price;
         this.date = date;
-        this.category = category;
+        this.description = description;
     }
 
     public int getPrice(){
@@ -23,8 +23,8 @@ public class Expense {
         return date;
     }
 
-    public String getCategory(){
-        return category;
+    public String getDescription(){
+        return description;
     }
 
     public void setPrice(int price){
@@ -35,8 +35,8 @@ public class Expense {
         this.date = date;
     }
 
-    public void setCategory(String category){
-        this.category = category;
+    public void setDescription(String description){
+        this.description = description;
     }
 }
  

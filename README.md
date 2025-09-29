@@ -16,9 +16,9 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 - As a user, I want to be able to view the list of my expenses. 
 
-- As a user, I want to be able to broadly categorize my expenses (food, rent etc.)
+- As a user, I want to be able to broadly describe my expenses (food, rent etc.)
 
-- As a user, I want to be able to select an expense and view the date of purchase, amount in dollars($), and its category. 
+- As a user, I want to be able to select an expense and view the date of purchase, amount in dollars($), and its description. 
 
 - As a user, I want to be able to see an overview of the total amount spent across all expenses. 
 

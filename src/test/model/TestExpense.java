@@ -21,7 +21,7 @@ public class TestExpense {
     void testConstructor(){
         assertEquals(100, testExpense.getPrice());
         assertEquals(LocalDate.now(), testExpense.getDate());
-        assertEquals("Food", testExpense.getCategory());
+        assertEquals("Food", testExpense.getDescription());
     }
 
     @Test
@@ -40,9 +40,9 @@ public class TestExpense {
 
     @Test
     void testSetCategory(){
-        assertEquals("Food", testExpense.getCategory());
-        testExpense.setCategory("Rent");
-        assertEquals("Rent", testExpense.getCategory());
+        assertEquals("Food", testExpense.getDescription());
+        testExpense.setDescription("Rent");
+        assertEquals("Rent", testExpense.getDescription());
 
     }
     
