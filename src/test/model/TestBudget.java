@@ -24,12 +24,14 @@ public class TestBudget {
         assertEquals(1000, testBudget.getTotalBudget());
         assertEquals(1000, testBudget.getRemainingBudget());
         assertEquals(0, testBudget.getExpenseList().size());
+        assertEquals(0, testBudget.getTotalSpent());
     }
 
     @Test
     void testAddExpense(){
         testBudget.addExpense(A);
         assertEquals(900, testBudget.getRemainingBudget());
+        assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
     }
@@ -38,11 +40,13 @@ public class TestBudget {
     void testAddMultipleExpenses(){
         testBudget.addExpense(A);
         assertEquals(900, testBudget.getRemainingBudget());
+        assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
 
         testBudget.addExpense(B);
         assertEquals(750, testBudget.getRemainingBudget());
+        assertEquals(250, testBudget.getTotalSpent());
         assertEquals(2, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
         assertEquals(B, testBudget.getExpenseList().get(1));
@@ -52,11 +56,13 @@ public class TestBudget {
     void testRemoveExpense(){
         testBudget.addExpense(A);
         assertEquals(900, testBudget.getRemainingBudget());
+        assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
 
         testBudget.removeExpense(A);
         assertEquals(1000, testBudget.getRemainingBudget());
+        assertEquals(0, testBudget.getTotalSpent());
         assertEquals(0, testBudget.getExpenseList().size());
     }
 
@@ -64,22 +70,26 @@ public class TestBudget {
     void testRemoveMultipleExpenses(){
         testBudget.addExpense(A);
         assertEquals(900, testBudget.getRemainingBudget());
+        assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
 
         testBudget.addExpense(B);
         assertEquals(750, testBudget.getRemainingBudget());
+        assertEquals(250, testBudget.getTotalSpent());
         assertEquals(2, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
         assertEquals(B, testBudget.getExpenseList().get(1));
 
         testBudget.removeExpense(A);
         assertEquals(850, testBudget.getRemainingBudget());
+        assertEquals(150, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(B, testBudget.getExpenseList().get(0));
 
         testBudget.removeExpense(B);
         assertEquals(1000, testBudget.getRemainingBudget());
+        assertEquals(0, testBudget.getTotalSpent());
         assertEquals(0, testBudget.getExpenseList().size());
     }
 
