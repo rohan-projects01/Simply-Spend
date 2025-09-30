@@ -6,6 +6,7 @@ public class Budget {
     private int totalBudget;
     private int remainingBudget;
     private ArrayList<Expense> expenseList;
+    private int totalSpent;
 
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
