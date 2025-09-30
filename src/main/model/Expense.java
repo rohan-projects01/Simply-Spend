@@ -9,33 +9,33 @@ public class Expense {
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and description. 
-    public Expense(int price,LocalDate date,String description){
+    public Expense(int price,LocalDate date,String description) {
         this.price = price;
         this.date = date;
         this.description = description;
     }
 
-    public int getPrice(){
+    public int getPrice() {
         return price;
     }
 
-    public LocalDate getDate(){
+    public LocalDate getDate() {
         return date;
     }
 
-    public String getDescription(){
+    public String getDescription() {
         return description;
     }
 
-    public void setPrice(int price){
+    public void setPrice(int price) {
         this.price = price;
     }
 
-    public void setDate(LocalDate date){
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    public void setDescription(String description){
+    public void setDescription(String description) {
         this.description = description;
     }
 }
