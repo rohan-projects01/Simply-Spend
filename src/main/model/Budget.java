@@ -10,11 +10,13 @@ public class Budget {
 
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
-    // and an empty list of expenses. 
+    // and an empty list of expenses and totalSpent of zero dollars.
     public Budget(int totalBudget){
         this.totalBudget = totalBudget;
         remainingBudget = this.totalBudget;
         expenseList = new ArrayList<>();
+        totalSpent = 0;
+
     }
 
     // MODIFIES: this
@@ -22,6 +24,7 @@ public class Budget {
     public void addExpense(Expense expense){
         expenseList.add(expense);
         remainingBudget -= expense.getPrice();
+        totalSpent -= expense.getPrice();
     }
 
     // REQUIRES: expenseList.size() > 0
@@ -30,6 +33,7 @@ public class Budget {
     public void removeExpense(Expense expense){
         expenseList.remove(expense);
         remainingBudget += expense.getPrice();
+        totalSpent += expense.getPrice();
     }
 
     public int getTotalBudget(){
@@ -46,6 +50,10 @@ public class Budget {
 
     public void setTotalBudget(int newBudget){
         this.totalBudget = newBudget;   
+    }
+
+    public int getTotalSpent(){
+        return totalSpent;
     }
 
 
