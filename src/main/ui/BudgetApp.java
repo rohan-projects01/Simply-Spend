@@ -12,7 +12,7 @@ public class BudgetApp {
     private Budget myBudget;
     private int totalBudget;
     private boolean continueRunning;
-    private String name;
+   // private String name;
 
     // EFFECTS: Runs the application. 
     public BudgetApp(){
@@ -81,21 +81,26 @@ public class BudgetApp {
     // EFFECTS: logs an expense for the user and adds it to the list of expenses.
     public void logExpense(){
         System.out.println("Please enter the details of your expense below: ");
-        Expense myExpense = new Expense(expensePrice(), expenseDate(), expenseName()); // change the order?
+        String expenseName = expenseName();
+        int expensePrice = expensePrice();
+        LocalDate expenseDate = expenseDate();
+        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName); 
         myBudget.addExpense(myExpense);
+        System.out.println("Your expense has been successfully added!");
     }
 
     // REQUIRES: name length > 0
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
     public String expenseName(){
-        System.out.println("Enter the name of your expense: ");
+        String name;
         do{
-            String name = input.nextLine();
-            if (name.length() == 0){
+            System.out.println("Enter the name of your expense: ");
+            name = input.nextLine();
+            if (name.isEmpty()){
                 System.out.println("Invalid name selected: Length must be > 0");
             }
-        } while (name.length() == 0);
+        } while (name.isEmpty());
         return name;
     }
 
