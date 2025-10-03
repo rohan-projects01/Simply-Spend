@@ -61,7 +61,7 @@ public class BudgetApp {
                 System.out.println(myBudget.getTotalBudget());
                 break;
             case "e":
-                EditBudget();
+                editBudget();
                 break;
             case "r":
                 removeExpense();
@@ -139,6 +139,11 @@ public class BudgetApp {
         myBudget.setTotalBudget(newBudget);
         System.out.println("Your new total budget is " + myBudget.getTotalBudget());
         System.out.println("Your remaining budget is now: " + myBudget.getRemainingBudget());
+    }
+
+    // REQUIRES:
+    public void removeExpense(){
+        // how do i find the expense the user wants? 
     }
 
 }
