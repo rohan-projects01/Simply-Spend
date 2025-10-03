@@ -54,8 +54,7 @@ public class BudgetApp {
                 logExpense();
                 break;
             case "v":
-                System.out.println("Your expenses are displayed below: ");
-                System.out.println(myBudget.getExpenseList());
+                viewExpenses();
                 break;
             case "b":
                 System.out.println("Your total budget is : $" + myBudget.getTotalBudget());
@@ -85,7 +84,7 @@ public class BudgetApp {
         LocalDate expenseDate = expenseDate();
         Expense myExpense = new Expense(expensePrice, expenseDate, expenseName); 
         myBudget.addExpense(myExpense);
-        System.out.println("Your expense has been successfully added!");
+        System.out.println("Your expense has been successfully added! \n");
     }
 
     // REQUIRES: name length > 0
@@ -94,6 +93,7 @@ public class BudgetApp {
     public String expenseName(){
         String name;
         do{
+            String dummyName = input.nextLine();
             System.out.println("Enter the name of your expense: ");
             name = input.nextLine();
             if (name.isEmpty()){
@@ -152,9 +152,9 @@ public class BudgetApp {
         System.out.println("Your remaining budget is now: " + myBudget.getRemainingBudget());
     }
 
-    // REQUIRES:
-    public void removeExpense(){
-        // how do i find the expense the user wants? 
+    // EFFECTS: displays the list of expenses to the user.
+    public void viewExpenses(){
+
     }
 
 }
