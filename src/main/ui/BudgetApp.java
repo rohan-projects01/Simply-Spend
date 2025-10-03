@@ -23,7 +23,7 @@ public class BudgetApp {
     public void runBudgetApp(){
         Scanner input = new Scanner(System.in);
         System.out.println("Welcome to Simply Spend!");
-        System.out.println("Please set your total budget: \n");
+        System.out.println("Please set your total budget: ");
         totalBudget = input.nextInt();
         myBudget = new Budget(totalBudget); 
 
@@ -39,10 +39,10 @@ public class BudgetApp {
     //EFFECTS: Displays different menu options to the user
     public void showMenu(){
         System.out.println("To log an expense: press l ");
-        System.out.println("To view your expenses: press p \n");
-        System.out.println("To view your total budget: press b \n");
-        System.out.println("To edit your total budget: press e \n");
-        System.out.println("To remove an expense: press r \r");
+        System.out.println("To view your expenses: press p ");
+        System.out.println("To view your total budget: press b ");
+        System.out.println("To edit your total budget: press e ");
+        System.out.println("To remove an expense: press r ");
         System.out.println("To quit: press q \n");
     }
 
