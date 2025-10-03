@@ -89,7 +89,7 @@ public class BudgetApp {
 
     // REQUIRES: name length > 0
     // MODIFIES: this
-    // EFFECTS: gets the name of the expense from the user
+    // EFFECTS: gets the name of the expense from the user.
     public String expenseName(){
         System.out.println("Enter the name of your expense: ");
         String name = input.nextLine();
@@ -99,13 +99,19 @@ public class BudgetApp {
         return name;
     }
 
+    // REQUIRES: price > 0
+    // MODIFIES: this 
+    // EFFECTS: gets the price of the expense from the user.
     public int expensePrice(){
-
+        System.out.println("Enter the price of your expense: ");
+        int price = input.nextInt();
+        while (price <= 0){
+            System.out.println("Invalid price selected: must be > 0");
+        }
+        return price;
     }
 
-    public LocalDate expenseDate(){
-
-    }
+    
 
 }
 
