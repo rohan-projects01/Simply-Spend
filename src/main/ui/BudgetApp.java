@@ -77,15 +77,14 @@ public class BudgetApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: logs an expense for the user. 
+    // EFFECTS: logs an expense for the user and adds it to the list of expenses.
     public void logExpense(){
-        LocalDate currentDate = LocalDate.now();
         System.out.println("Please enter the details of your expense below: ");
-        expenseName(); //gets name of expense from user
-        expensePrice(); //gets price of expense from user
-        expenseDate(); //gets date of expense from user
+        expenseName(); 
+        expensePrice(); 
+        expenseDate(); 
         Expense myExpense = new Expense(expensePrice(), expenseDate(), expenseName());
-        // print remaining budget  
+        myBudget.addExpense(myExpense);
     }
 
     // REQUIRES: name length > 0
@@ -124,6 +123,12 @@ public class BudgetApp {
             System.out.println("Invalid date: cannot be greater than today's date");
         }
         return date;
+    }
+
+    // EFFECTS: displays the list of expenses to the user
+    public void viewExpenses(){
+        
+
     }
 
     
