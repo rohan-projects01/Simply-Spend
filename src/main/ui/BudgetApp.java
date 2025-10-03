@@ -12,7 +12,6 @@ public class BudgetApp {
     private Budget myBudget;
     private int totalBudget;
     private boolean continueRunning;
-   // private String name;
 
     // EFFECTS: Runs the application. 
     public BudgetApp(){
@@ -108,11 +107,14 @@ public class BudgetApp {
     // MODIFIES: this 
     // EFFECTS: gets the price of the expense from the user.
     public int expensePrice(){
-        System.out.println("Enter the price of your expense: ");
-        int price = input.nextInt();
-        while (price <= 0){
-            System.out.println("Invalid price selected: must be > 0");
-        }
+        int price;
+        do{
+            System.out.println("Enter the price of your expense: ");
+            int price = input.nextInt();
+            if (price <=0){
+                System.out.println("Invalid price selected: must be > 0");
+            }
+        } while (price <= 0);
         return price;
     }
 
