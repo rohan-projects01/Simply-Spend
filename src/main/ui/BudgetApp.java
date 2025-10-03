@@ -42,7 +42,7 @@ public class BudgetApp {
         System.out.println("To log an expense: press l ");
         System.out.println("To view your expenses: press p \n");
         System.out.println("To view your total budget: press b \n");
-        System.out.println("To alter your total budget: press a \n");
+        System.out.println("To edit your total budget: press e \n");
         System.out.println("To remove an expense: press r \r");
         System.out.println("To quit: press q \n");
     }
@@ -60,7 +60,7 @@ public class BudgetApp {
             case "b":
                 System.out.println(myBudget.getTotalBudget());
                 break;
-            case "a":
+            case "e":
                 EditBudget();
                 break;
             case "r":
@@ -125,8 +125,21 @@ public class BudgetApp {
         return date;
     }
 
-  
-    
+    // REQUIRES: newBudget > 0
+    // MODIFIES: this, budget
+    // EFFECTS: changes the users budget to a new budget of their choosing. 
+    public void editBudget(){
+        System.out.println("Your current total budget is: " + myBudget.getTotalBudget());
+        System.out.println("Your remaining budget is: " + myBudget.getRemainingBudget());
+        System.out.println("Enter your new budget below: ");
+        int newBudget = input.nextInt();
+        while (newBudget <= 0){
+            System.out.println("Budget must be > 0");
+        }
+        myBudget.setTotalBudget(newBudget);
+        System.out.println("Your new total budget is " + myBudget.getTotalBudget());
+        System.out.println("Your remaining budget is now: " + myBudget.getRemainingBudget());
+    }
 
 }
 
