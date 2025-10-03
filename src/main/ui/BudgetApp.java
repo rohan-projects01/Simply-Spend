@@ -84,7 +84,11 @@ public class BudgetApp {
         LocalDate expenseDate = expenseDate();
         Expense myExpense = new Expense(expensePrice, expenseDate, expenseName); 
         myBudget.addExpense(myExpense);
-        System.out.println("Your expense has been successfully added! \n");
+        System.out.println();
+        System.out.println("Your expense has been successfully added! ");
+        System.out.println("Your total spend is: $" + myBudget.getTotalSpent());
+        System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget());
+        System.out.println();
     }
 
     // REQUIRES: name length > 0
@@ -148,10 +152,11 @@ public class BudgetApp {
             System.out.println("Budget must be > 0");
         }
         myBudget.setTotalBudget(newBudget);
-        System.out.println("Your new total budget is " + myBudget.getTotalBudget());
-        System.out.println("Your remaining budget is now: " + myBudget.getRemainingBudget());
+        System.out.println("Your new total budget is: $" + myBudget.getTotalBudget());
+        System.out.println("Your remaining budget is now: $" + myBudget.getRemainingBudget());
     }
 
+    
     // EFFECTS: displays the list of expenses to the user.
     public void viewExpenses(){
         for (Expense expense : myBudget.getExpenseList()) {
