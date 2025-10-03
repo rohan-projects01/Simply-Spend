@@ -2,6 +2,7 @@ package ui;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.Scanner;
 
@@ -116,8 +117,13 @@ public class BudgetApp {
     // EFFECTS: gets the date of expense from user. 
     public LocalDate expenseDate(){
         System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
-        
-
+        String chosenDate = input.nextLine();
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        LocalDate date = LocalDate.parse(chosenDate, format);
+        while (date.isAfter(LocalDate.now())){
+            System.out.println("Invalid date: cannot be greater than today's date");
+        }
+        return date;
     }
 
     
