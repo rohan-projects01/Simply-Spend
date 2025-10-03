@@ -1,6 +1,8 @@
 package ui;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.util.Date;
 import java.util.Scanner;
 
 import model.Budget;
@@ -77,18 +79,16 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: logs an expense for the user. 
     public void logExpense(){
+        LocalDate currentDate = LocalDate.now();
         System.out.println("Please enter the details of your expense below: ");
-        System.out.println("Date of Expense: " + LocalDate.now());// let users select their own date?
+        expenseName(); //gets name of expense from user
+        expensePrice(); //gets price of expense from user
+        expenseDate(); //gets date of expense from user
+        // print remaining budget
 
-        System.out.println("Name of Expense: ");
-        String description = input.nextLine();
 
-        System.out.println("Price of Expense: ");
-        int price = input.nextInt();
-
-        Expense myExpense = new Expense(price, LocalDate.now(), description);
-        myBudget.addExpense(myExpense);
-        System.out.println("Your Expense has been successfully logged!");
+       
     }
 
 }
+
