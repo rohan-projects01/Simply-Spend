@@ -55,10 +55,10 @@ public class BudgetApp {
                 logExpense();
                 break;
             case "p":
-                viewExpenses();
+                System.out.println(myBudget.getExpenseList());
                 break;
             case "b":
-                showTotalBudget();
+                System.out.println(myBudget.getTotalBudget());
                 break;
             case "a":
                 EditBudget();
