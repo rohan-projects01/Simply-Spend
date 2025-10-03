@@ -127,8 +127,7 @@ public class BudgetApp {
 
     // EFFECTS: displays the list of expenses to the user
     public void viewExpenses(){
-        
-
+        System.out.println(myBudget.getExpenseList());
     }
 
     
