@@ -111,6 +111,15 @@ public class BudgetApp {
         return price;
     }
 
+    // REQUIRES: the date not be greater than today's date 
+    // MODIFIES: this
+    // EFFECTS: gets the date of expense from user. 
+    public LocalDate expenseDate(){
+        System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
+        
+
+    }
+
     
 
 }
