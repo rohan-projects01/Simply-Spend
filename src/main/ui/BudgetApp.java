@@ -12,6 +12,7 @@ public class BudgetApp {
     private Budget myBudget;
     private int totalBudget;
     private boolean continueRunning;
+    private String name;
 
     // EFFECTS: Runs the application. 
     public BudgetApp(){
@@ -80,7 +81,7 @@ public class BudgetApp {
     // EFFECTS: logs an expense for the user and adds it to the list of expenses.
     public void logExpense(){
         System.out.println("Please enter the details of your expense below: ");
-        Expense myExpense = new Expense(expensePrice(), expenseDate(), expenseName());
+        Expense myExpense = new Expense(expensePrice(), expenseDate(), expenseName()); // change the order?
         myBudget.addExpense(myExpense);
     }
 
@@ -88,12 +89,13 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
     public String expenseName(){
-        String dummyName = input.nextLine();
         System.out.println("Enter the name of your expense: ");
-        String name = input.nextLine();
-        while (name.length() == 0){
-           System.out.println("Invalid name selected: Length must be > 0");
-        }
+        do{
+            String name = input.nextLine();
+            if (name.length() == 0){
+                System.out.println("Invalid name selected: Length must be > 0");
+            }
+        } while (name.length() == 0);
         return name;
     }
 
@@ -101,7 +103,6 @@ public class BudgetApp {
     // MODIFIES: this 
     // EFFECTS: gets the price of the expense from the user.
     public int expensePrice(){
-        //int dummyPrice = input.nextInt();
         System.out.println("Enter the price of your expense: ");
         int price = input.nextInt();
         while (price <= 0){
@@ -114,7 +115,7 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user. 
     public LocalDate expenseDate(){
-         String dummyDate = input.nextLine();
+        String dummyDate = input.nextLine();
         System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
         String chosenDate = input.nextLine();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
