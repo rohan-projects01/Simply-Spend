@@ -1,20 +1,24 @@
 package ui;
 
+import java.time.LocalDate;
 import java.util.Scanner;
 
 import model.Budget;
-
+import model.Expense;
+// add signatures to all methods!
 public class BudgetApp {
     private Scanner input;
     private Budget myBudget;
     private int totalBudget;
     private boolean continueRunning;
 
-
+    // EFFECTS: Runs the application. 
     public BudgetApp(){
         runBudgetApp();
     }
 
+    //MODIFIES: this 
+    //EFFECTS: processes the user's input and lets them set an initial budget. 
     public void runBudgetApp(){
         System.out.println("Welcome to Simply Spend!");
         System.out.println("Please set your total budget: \n");
@@ -30,22 +34,25 @@ public class BudgetApp {
         }        
     }
 
+    //EFFECTS: Displays different menu options to the user
     public void showMenu(){
         System.out.println("To log an expense: press l ");
-        System.out.println("To view your past expenses: press p \n");
+        System.out.println("To view your expenses: press p \n");
         System.out.println("To view your total budget: press b \n");
         System.out.println("To alter your total budget: press a \n");
         System.out.println("To remove an expense: press r \r");
         System.out.println("To quit: press q \n");
     }
 
+    // MODIFIES: this
+    // EFFECTS: processess the users chosen commmand. 
     public void processOption(String chosenOption){
         switch (chosenOption) {
             case "l":
                 logExpense();
                 break;
             case "p":
-                showPastExpenses();
+                viewExpenses();
                 break;
             case "b":
                 showTotalBudget();
@@ -64,6 +71,24 @@ public class BudgetApp {
                 break;
         }
 
+    }
+
+    // REQUIRES: price > 0, description length > 0
+    // MODIFIES: this
+    // EFFECTS: logs an expense for the user. 
+    public void logExpense(){
+        System.out.println("Please enter the details of your expense below: ");
+        System.out.println("Date of Expense: " + LocalDate.now());// let users select their own date?
+
+        System.out.println("Name of Expense: ");
+        String description = input.nextLine();
+
+        System.out.println("Price of Expense: ");
+        int price = input.nextInt();
+
+        Expense myExpense = new Expense(price, LocalDate.now(), description);
+        myBudget.addExpense(myExpense);
+        System.out.println("Your Expense has been successfully logged!");
     }
 
 }
