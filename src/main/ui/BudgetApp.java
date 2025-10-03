@@ -110,7 +110,7 @@ public class BudgetApp {
         int price;
         do{
             System.out.println("Enter the price of your expense: ");
-            int price = input.nextInt();
+            price = input.nextInt();
             if (price <=0){
                 System.out.println("Invalid price selected: must be > 0");
             }
@@ -122,14 +122,17 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user. 
     public LocalDate expenseDate(){
+        LocalDate date;
         String dummyDate = input.nextLine();
-        System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
-        String chosenDate = input.nextLine();
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
-        LocalDate date = LocalDate.parse(chosenDate, format);
-        while (date.isAfter(LocalDate.now())){
-            System.out.println("Invalid date: cannot be greater than today's date");
-        }
+        do{
+            System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
+            String chosenDate = input.nextLine();
+            DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
+            date = LocalDate.parse(chosenDate, format);
+            if (date.isAfter(LocalDate.now())){
+                System.out.println("Invalid date: cannot be greater than today's date");
+            }
+        } while(date.isAfter(LocalDate.now()));
         return date;
     }
 
