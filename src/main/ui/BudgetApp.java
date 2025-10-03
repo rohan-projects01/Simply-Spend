@@ -1,14 +1,12 @@
 package ui;
 
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.Scanner;
-
 import model.Budget;
 import model.Expense;
-// add signatures to all methods!
+
+
 public class BudgetApp {
     private Scanner input;
     private Budget myBudget;
@@ -23,6 +21,7 @@ public class BudgetApp {
     //MODIFIES: this 
     //EFFECTS: processes the user's input and lets them set an initial budget. 
     public void runBudgetApp(){
+        Scanner input = new Scanner(System.in);
         System.out.println("Welcome to Simply Spend!");
         System.out.println("Please set your total budget: \n");
         totalBudget = input.nextInt();
