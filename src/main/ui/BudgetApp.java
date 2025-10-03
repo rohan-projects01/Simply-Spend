@@ -63,7 +63,7 @@ public class BudgetApp {
                 editBudget();
                 break;
             case "r":
-                removeExpense();
+             //   removeExpense();
                 break;        
             case "q":
                 continueRunning = false;
@@ -154,8 +154,13 @@ public class BudgetApp {
 
     // EFFECTS: displays the list of expenses to the user.
     public void viewExpenses(){
-
+        for (Expense expense : myBudget.getExpenseList()) {
+            System.out.println();
+            System.out.println("Name: " + expense.getDescription());
+            System.out.println("Price: $" + expense.getPrice());
+            System.out.println("Date: " + expense.getDate());
+            System.out.println();
+        }
     }
-
 }
 
