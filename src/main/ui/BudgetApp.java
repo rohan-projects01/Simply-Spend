@@ -75,7 +75,6 @@ public class BudgetApp {
 
     }
 
-    // REQUIRES: price > 0, description length > 0
     // MODIFIES: this
     // EFFECTS: logs an expense for the user. 
     public void logExpense(){
@@ -84,10 +83,28 @@ public class BudgetApp {
         expenseName(); //gets name of expense from user
         expensePrice(); //gets price of expense from user
         expenseDate(); //gets date of expense from user
-        // print remaining budget
+        Expense myExpense = new Expense(expensePrice(), expenseDate(), expenseName());
+        // print remaining budget  
+    }
 
+    // REQUIRES: name length > 0
+    // MODIFIES: this
+    // EFFECTS: gets the name of the expense from the user
+    public String expenseName(){
+        System.out.println("Enter the name of your expense: ");
+        String name = input.nextLine();
+        while (name.length() == 0){
+            System.out.println("Invalid name selected: Length must be > 0");
+        }
+        return name;
+    }
 
-       
+    public int expensePrice(){
+
+    }
+
+    public LocalDate expenseDate(){
+
     }
 
 }
