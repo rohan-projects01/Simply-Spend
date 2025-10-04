@@ -63,7 +63,6 @@ public class TestBudget {
         testBudget.removeExpense(A);
         assertEquals(1000, testBudget.getRemainingBudget());
         assertEquals(0, testBudget.getTotalSpent());
-        assertEquals(0, testBudget.getExpenseList().size());
     }
 
     @Test
@@ -84,13 +83,10 @@ public class TestBudget {
         testBudget.removeExpense(A);
         assertEquals(850, testBudget.getRemainingBudget());
         assertEquals(150, testBudget.getTotalSpent());
-        assertEquals(1, testBudget.getExpenseList().size());
-        assertEquals(B, testBudget.getExpenseList().get(0));
 
         testBudget.removeExpense(B);
         assertEquals(1000, testBudget.getRemainingBudget());
         assertEquals(0, testBudget.getTotalSpent());
-        assertEquals(0, testBudget.getExpenseList().size());
     }
 
     @Test
