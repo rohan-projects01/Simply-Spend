@@ -14,6 +14,8 @@ public class BudgetApp {
     private int totalBudget;
     private boolean continueRunning;
 
+
+
     // EFFECTS: Runs the application. 
     public BudgetApp(){
         runBudgetApp();
@@ -169,7 +171,7 @@ public class BudgetApp {
         }
 
         if (myBudget.getExpenseList().isEmpty()){
-            System.out.println("You have no expenses. ");
+            System.out.println("You have no expenses. \n");
         }
     }
 
@@ -178,6 +180,7 @@ public class BudgetApp {
     // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
     public void removeExpense(){
         boolean isFound = false;
+
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
         System.out.println("For the purchase you wish to remove, enter below: ");
         System.out.println("Name: ");
@@ -192,6 +195,7 @@ public class BudgetApp {
         while (expensesIterator.hasNext()){
             Expense expense = expensesIterator.next();
             if (name.equals(expense.getDescription()) && price == expense.getPrice() && stringToDate(chosenDate).isEqual(expense.getDate())){
+                myBudget.removeExpense(expense);
                 expensesIterator.remove();
                 isFound = true;
                 System.out.println("Expense successfully removed!");
@@ -201,6 +205,12 @@ public class BudgetApp {
 
         if (!isFound){
             System.out.println("The expense you are looking for cannot be found. /n");
+        }
+
+        if (isFound){
+            System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
+            System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget());
+
         }
     }
 

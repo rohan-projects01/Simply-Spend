@@ -30,10 +30,9 @@ public class Budget {
 
     // REQUIRES: expenseList.size() > 0
     // MODIFIES: this
-    // EFFECTS: removes the selected expense from the list of expenses and adds its price to remainingBudget.
+    // EFFECTS: adds price of expense to remainingBudget.
     // and subtracts its price from totalSpent. 
     public void removeExpense(Expense expense) {
-        expenseList.remove(expense);
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
     }
