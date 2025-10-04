@@ -131,8 +131,7 @@ public class BudgetApp {
         do{
             System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
             String chosenDate = input.nextLine();
-            DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
-            date = LocalDate.parse(chosenDate, format);
+            date = stringToDate(chosenDate);
             if (date.isAfter(LocalDate.now())){
                 System.out.println("Invalid date: cannot be greater than today's date");
             }
@@ -172,7 +171,21 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
     public void removeExpense(){
-        // stub 
+        System.out.println(" Have a look at the expenses listed below: ");
+        viewExpenses();
+        System.out.println("For the expense you would like to remove: \n");
+        System.out.println("Name: "); 
+        String name = input.nextLine();
+        System.out.println("Price: $");
+        int Price = input.nextInt();
+        System.out.println("Date: ");
+        String chosenDate = input.nextLine();
+    }
+
+
+    public LocalDate stringToDate(String chosenDate){
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
+        return LocalDate.parse(chosenDate, format);
     }
 }
 
