@@ -129,8 +129,11 @@ public class BudgetApp {
     // EFFECTS: gets the date of expense from user. 
     public LocalDate expenseDate() {
         LocalDate date;
+        String dummyDate = input.nextLine();
         do {
-            date = stringToDate(dateInput());
+            System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
+            String chosenDate = input.nextLine();
+            date = stringToDate(chosenDate);
             if (date.isAfter(LocalDate.now())) {
                 System.out.println("Invalid date: cannot be greater than today's date");
             }
@@ -177,11 +180,22 @@ public class BudgetApp {
         boolean isFound = false;
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
         System.out.println("For the purchase you wish to remove, enter below: ");
+
+        System.out.println("Name: ");
+        String dummyName = input.nextLine();
+        String name = input.nextLine();
+        System.out.println("Price: ");
+        int price = input.nextInt();
+        System.out.println("Date: (DD-MM-YYYY)");
+        String dummyDate = input.nextLine(); 
+        String chosenDate = input.nextLine();
+
+
         while (expensesIterator.hasNext()) {
             Expense expense = expensesIterator.next();
-            if (nameInput().equals(expense.getDescription()) 
-                    && priceInput() == expense.getPrice() 
-                    && stringToDate(dateInput()).isEqual(expense.getDate())) {
+            if (name.equals(expense.getDescription()) 
+                    && price == expense.getPrice() 
+                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
                 myBudget.removeExpense(expense);
                 expensesIterator.remove();
                 isFound = true;
