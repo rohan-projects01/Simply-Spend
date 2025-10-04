@@ -95,7 +95,7 @@ public class BudgetApp {
         System.out.println();
     }
 
-    // REQUIRES: name length > 0
+    // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
     public String expenseName(){
@@ -106,7 +106,7 @@ public class BudgetApp {
             name = input.nextLine();
             if (name.isEmpty()){
                 System.out.println("Invalid name selected: Length must be > 0");
-            }
+            } 
         } while (name.isEmpty());
         return name;
     }
@@ -210,13 +210,9 @@ public class BudgetApp {
         if (isFound){
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
             System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget());
-
+            System.out.println();
         }
     }
-
-
-
-
 
     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
     public LocalDate stringToDate(String chosenDate){

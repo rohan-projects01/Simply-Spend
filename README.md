@@ -12,7 +12,7 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 
 **User Stories**:
-- As a user, I want to be able to add an expense, with price, date, and description to my list of expenses. 
+- As a user, I want to be able to add an expense, with price, date, and description to my list of expenses in the Budget. 
 
 - As a user, I want to be able to view the list of my expenses, along with their date of purchase, amount in dollars($), and its description. 
 
