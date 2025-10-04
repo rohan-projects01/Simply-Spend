@@ -63,7 +63,7 @@ public class BudgetApp {
                 editBudget();
                 break;
             case "r":
-             //   removeExpense();
+                removeExpense();
                 break;        
             case "q":
                 continueRunning = false;
@@ -156,7 +156,7 @@ public class BudgetApp {
         System.out.println("Your remaining budget is now: $" + myBudget.getRemainingBudget());
     }
 
-    
+
     // EFFECTS: displays the list of expenses to the user.
     public void viewExpenses(){
         for (Expense expense : myBudget.getExpenseList()) {
@@ -166,6 +166,13 @@ public class BudgetApp {
             System.out.println("Date: " + expense.getDate());
             System.out.println();
         }
+    }
+
+    // REQUIRES: expenseList not be empty.
+    // MODIFIES: this
+    // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
+    public void removeExpense(){
+        // stub 
     }
 }
 
