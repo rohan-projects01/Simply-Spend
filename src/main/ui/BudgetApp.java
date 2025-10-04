@@ -180,7 +180,6 @@ public class BudgetApp {
         boolean isFound = false;
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
         System.out.println("For the purchase you wish to remove, enter below: ");
-
         System.out.println("Name: ");
         String dummyName = input.nextLine();
         String name = input.nextLine();
@@ -189,7 +188,6 @@ public class BudgetApp {
         System.out.println("Date: (DD-MM-YYYY)");
         String dummyDate = input.nextLine(); 
         String chosenDate = input.nextLine();
-
 
         while (expensesIterator.hasNext()) {
             Expense expense = expensesIterator.next();
@@ -219,27 +217,5 @@ public class BudgetApp {
         return date;
     }
 
-    // EFFECTS: gets the name of expense from user.
-    public String nameInput() {
-        System.out.println("Name: ");
-        String dummyName = input.nextLine();
-        String name = input.nextLine();
-        return name;
-    }
-
-    // EFFECTS: gets the price of expense from user.
-    public int priceInput() {
-        System.out.println("Price: ");
-        int price = input.nextInt();
-        return price;
-    }
-
-    // EFFECTS: gets the date of expense from user. 
-    public String dateInput() {
-        System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine(); 
-        String chosenDate = input.nextLine();
-        return chosenDate;
-    }
 }
 
