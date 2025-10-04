@@ -171,16 +171,34 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
     public void removeExpense(){
-        System.out.println(" Have a look at the expenses listed below: ");
-        viewExpenses();
-        System.out.println("For the expense you would like to remove: \n");
-        System.out.println("Name: "); 
-        String name = input.nextLine();
-        System.out.println("Price: $");
-        int Price = input.nextInt();
-        System.out.println("Date: ");
-        String chosenDate = input.nextLine();
+        boolean isFound = false;
+
+        do{
+            System.out.println(" Have a look at the expenses listed below: ");
+            viewExpenses();
+            System.out.println("For the expense you would like to remove: \n");
+            System.out.println("Name: "); 
+            String name = input.nextLine();
+            System.out.println("Price: $");
+            int price = input.nextInt();
+            String dummyDate = input.nextLine();
+            System.out.println("Date: ");
+            String chosenDate = input.nextLine(); 
+            
+            for (Expense expense : myBudget.getExpenseList()) {
+                if (expense.getDate() == stringToDate(chosenDate) && expense.getDescription() == name && expense.getPrice() == price){
+                    myBudget.removeExpense(expense);
+                    isFound = true;
+                } 
+            }
+        } while(!isFound);
+
+        System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
+        System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget());
     }
+
+
+
 
 
     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
