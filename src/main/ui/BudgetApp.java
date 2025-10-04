@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import model.Budget;
 import model.Expense;
+import java.util.Iterator;
 
 
 public class BudgetApp {
@@ -58,6 +59,7 @@ public class BudgetApp {
                 break;
             case "b":
                 System.out.println("Your total budget is : $" + myBudget.getTotalBudget());
+                System.out.println();
                 break;
             case "e":
                 editBudget();
@@ -172,29 +174,30 @@ public class BudgetApp {
     // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
     public void removeExpense(){
         boolean isFound = false;
+        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
+        System.out.println("For the purchase you wish to remove, enter below: ");
+        System.out.println("Name: ");
+        String dummyName = input.nextLine();
+        String name = input.nextLine();
+        System.out.println("Price: ");
+        int price = input.nextInt();
+        System.out.println("Date: (DD-MM-YYYY)");
+        String dummyDate = input.nextLine(); 
+        String chosenDate = input.nextLine();
 
-        do{
-            System.out.println(" Have a look at the expenses listed below: ");
-            viewExpenses();
-            System.out.println("For the expense you would like to remove: \n");
-            System.out.println("Name: "); 
-            String name = input.nextLine();
-            System.out.println("Price: $");
-            int price = input.nextInt();
-            String dummyDate = input.nextLine();
-            System.out.println("Date: ");
-            String chosenDate = input.nextLine(); 
-            
-            for (Expense expense : myBudget.getExpenseList()) {
-                if (expense.getDate() == stringToDate(chosenDate) && expense.getDescription() == name && expense.getPrice() == price){
-                    myBudget.removeExpense(expense);
-                    isFound = true;
-                } 
+        while (expensesIterator.hasNext()){
+            Expense expense = expensesIterator.next();
+            if (name.equals(expense.getDescription()) && price == expense.getPrice() && stringToDate(chosenDate).isEqual(expense.getDate())){
+                expensesIterator.remove();
+                isFound = true;
+                System.out.println("Expense successfully removed!");
+                break;
             }
-        } while(!isFound);
+        }
 
-        System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
-        System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget());
+        if (!isFound){
+            System.out.println("The expense you are looking for cannot be found. /n");
+        }
     }
 
 
@@ -203,8 +206,10 @@ public class BudgetApp {
 
     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
     public LocalDate stringToDate(String chosenDate){
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
-        return LocalDate.parse(chosenDate, format);
+        LocalDate date;
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        date = LocalDate.parse(chosenDate, format);
+        return date;
     }
 }
 
