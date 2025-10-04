@@ -183,6 +183,7 @@ public class BudgetApp {
     }
 
 
+    // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
     public LocalDate stringToDate(String chosenDate){
         DateTimeFormatter format = DateTimeFormatter.ofPattern("d-MM-yyyy");
         return LocalDate.parse(chosenDate, format);
