@@ -131,9 +131,7 @@ public class BudgetApp {
         LocalDate date;
         String dummyDate = input.nextLine();
         do {
-            System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
-            String chosenDate = input.nextLine();
-            date = stringToDate(chosenDate);
+            date = stringToDate(dateInput());
             if (date.isAfter(LocalDate.now())) {
                 System.out.println("Invalid date: cannot be greater than today's date");
             }
