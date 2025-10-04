@@ -129,7 +129,6 @@ public class BudgetApp {
     // EFFECTS: gets the date of expense from user. 
     public LocalDate expenseDate() {
         LocalDate date;
-        String dummyDate = input.nextLine();
         do {
             date = stringToDate(dateInput());
             if (date.isAfter(LocalDate.now())) {
