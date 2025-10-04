@@ -167,6 +167,10 @@ public class BudgetApp {
             System.out.println("Date: " + expense.getDate());
             System.out.println();
         }
+
+        if (myBudget.getExpenseList().isEmpty()){
+            System.out.println("You have no expenses. ");
+        }
     }
 
     // REQUIRES: expenseList not be empty.
