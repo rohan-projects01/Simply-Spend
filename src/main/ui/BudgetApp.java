@@ -229,7 +229,12 @@ public class BudgetApp {
     }
 
     // EFFECTS: gets the remaining budget left, and checks if user is over budget or not. 
-    public int remainingBudget(){
+    public void remainingBudget(){
+        if (myBudget.getRemainingBudget() < 0){
+            System.out.println("You have gone over budget by: " + -myBudget.getRemainingBudget() + "\n");
+        } else{
+            System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
+        }
 
     }
 }
