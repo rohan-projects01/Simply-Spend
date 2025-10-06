@@ -217,5 +217,10 @@ public class BudgetApp {
         return date;
     }
 
+    // EFFECTS: notifies user when budget left falls below a certain amount. 
+    public void lowBudgetWarning(){
+
+    }
+
 }
 
