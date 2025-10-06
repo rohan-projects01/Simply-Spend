@@ -249,6 +249,12 @@ public class BudgetApp {
     // EFFECTS: edits a chosen expense for the user
     public void editExpense(){
 
+
+    }
+
+    // EFFECTS: gets details of expense from the user.
+    public void expenseDetails(){
+
     }
 }
 
