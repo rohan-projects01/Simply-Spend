@@ -14,9 +14,7 @@ public class BudgetApp {
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
-    private String name;
-    private Double price;
-    private String chosenDate;
+
 
 
 
@@ -53,7 +51,6 @@ public class BudgetApp {
         System.out.println("To view your total budget: press b ");
         System.out.println("To edit your total budget: press e ");
         System.out.println("To remove an expense: press r ");
-        System.out.println("To edit an expense: press w");
         System.out.println("To quit: press q \n");
     }
 
@@ -75,10 +72,7 @@ public class BudgetApp {
                 break;
             case "r":
                 removeExpense();
-                break;
-            case "w":
-                editExpense();
-                break;        
+                break;       
             case "q":
                 continueRunning = false;
                 break;
@@ -247,31 +241,5 @@ public class BudgetApp {
 
     }
 
-    // REQUIRES: expenses list not be empty.
-    // MODIFIES: this
-    // EFFECTS: edits a chosen expense for the user
-    public void editExpense(){
-        boolean isFound = false;
-        getExpenseDetails();
-
-    }
-
-    // EFFECTS: gets details of expense from the user.
-    public void getExpenseDetails(){
-        System.out.println("For your purchase, enter below: ");
-        System.out.println("Name: ");
-        String dummyName = input.nextLine();
-        String name = input.nextLine();
-        System.out.println("Price: ");
-        Double price = input.nextDouble();
-        System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine(); 
-        String chosenDate = input.nextLine();
-    }
-
-    // EFFECTS: finds an expense from the list of expenses.
-    public void findExpense(){
-        
-    }
 }
 
