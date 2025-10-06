@@ -9,7 +9,7 @@ public class Expense {
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and description. 
-    public Expense(double price,LocalDate date,String description) {
+    public Expense(Double price,LocalDate date,String description) {
         this.price = price;
         this.date = date;
         this.description = description;
@@ -41,8 +41,8 @@ public class Expense {
 
     // MODIFIES: this
     // EFFECTS: modifies an expense to the desired values. 
-    public void editExpense(){
-        
+    public void editExpense(Double newPrice, LocalDate newDate, String newDescription){
+
 
     }
 }
