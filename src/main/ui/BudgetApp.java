@@ -46,7 +46,8 @@ public class BudgetApp {
 
     //EFFECTS: Displays different menu options to the user
     public void showMenu() {
-        System.out.println("To log an expense: press l ");
+        System.out.println("Select option below: ");
+        System.out.println("\tTo log an expense: press l ");
         System.out.println("\tTo view your expenses: press v ");
         System.out.println("\tTo view your total budget: press b ");
         System.out.println("\tTo edit your total budget: press e ");
