@@ -93,7 +93,7 @@ public class BudgetApp {
         System.out.println();
         System.out.println("Your expense has been successfully added! ");
         System.out.println("Your total spend is: $" + myBudget.getTotalSpent());
-        System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget());
+        remainingBudget();
         System.out.println();
     }
 
@@ -150,7 +150,7 @@ public class BudgetApp {
     // EFFECTS: changes the users budget to a new budget of their choosing. 
     public void editBudget() {
         System.out.println("Your current total budget is: " + myBudget.getTotalBudget());
-        System.out.println("Your remaining budget is: " + myBudget.getRemainingBudget());
+        remainingBudget();
         System.out.println("Enter your new budget below: ");
         int newBudget = input.nextInt();
         while (newBudget <= 0) {
@@ -158,7 +158,7 @@ public class BudgetApp {
         }
         myBudget.setTotalBudget(newBudget);
         System.out.println("Your new total budget is: $" + myBudget.getTotalBudget());
-        System.out.println("Your remaining budget is now: $" + myBudget.getRemainingBudget());
+        remainingBudget();
     }
 
 
@@ -209,7 +209,7 @@ public class BudgetApp {
             System.out.println("The expense you are looking for cannot be found. /n");
         } else {
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
-            System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
+            remainingBudget();
         }
     }
 
@@ -224,16 +224,17 @@ public class BudgetApp {
     // EFFECTS: notifies user when budget left falls below a certain amount. 
     public void lowBudgetWarning(){
         if (myBudget.getRemainingBudget() <= warningAmt){
-            System.out.println("Your budget has fallen below your warning level: $" + myBudget.getRemainingBudget());
+            System.out.println("Your budget has fallen below your warning level!");
+            remainingBudget();
         }
     }
 
     // EFFECTS: gets the remaining budget left, and checks if user is over budget or not. 
     public void remainingBudget(){
         if (myBudget.getRemainingBudget() < 0){
-            System.out.println("You have gone over budget by: " + -myBudget.getRemainingBudget() + "\n");
+            System.out.println("You have gone over budget by: $" + -myBudget.getRemainingBudget() + "\n");
         } else{
-            System.out.println("Your new remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
+            System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
         }
 
     }
