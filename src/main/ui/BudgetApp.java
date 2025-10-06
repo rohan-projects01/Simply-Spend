@@ -47,11 +47,11 @@ public class BudgetApp {
     //EFFECTS: Displays different menu options to the user
     public void showMenu() {
         System.out.println("To log an expense: press l ");
-        System.out.println("To view your expenses: press v ");
-        System.out.println("To view your total budget: press b ");
-        System.out.println("To edit your total budget: press e ");
-        System.out.println("To remove an expense: press r ");
-        System.out.println("To quit: press q \n");
+        System.out.println("\tTo view your expenses: press v ");
+        System.out.println("\tTo view your total budget: press b ");
+        System.out.println("\tTo edit your total budget: press e ");
+        System.out.println("\tTo remove an expense: press r ");
+        System.out.println("\tTo quit: press q \n");
     }
 
     // MODIFIES: this
