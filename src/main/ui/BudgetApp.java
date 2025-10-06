@@ -227,5 +227,10 @@ public class BudgetApp {
             System.out.println("Your budget has fallen below your warning level: $" + myBudget.getRemainingBudget());
         }
     }
+
+    // EFFECTS: gets the remaining budget left, and checks if user is over budget or not. 
+    public int remainingBudget(){
+
+    }
 }
 
