@@ -46,23 +46,18 @@ public class Expense {
 
     }
 
+    // REQUIRES: Debtors list size > 0
+    // MODIFIES: this
+    // EFFECTS: removes debtor from list of debtors
     public boolean paidByDebtor(){
 
     }
 
 
+    // 
     public boolean paidByAllDebtors(){
 
     }
-
-
-    // public void oweTo(){
-    // 
-
-    
-//}
-
-// tricount it. 
   
 }
  
