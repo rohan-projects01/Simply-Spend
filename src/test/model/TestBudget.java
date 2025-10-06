@@ -14,7 +14,7 @@ public class TestBudget {
 
     @BeforeEach
     void runBefore(){
-        testBudget = new Budget(1000);
+        testBudget = new Budget(1000.0);
         A = new Expense(100, LocalDate.now(), "Food");
         B = new Expense(150, LocalDate.of(2020,01,01), "Rent");
     }
@@ -92,7 +92,7 @@ public class TestBudget {
     @Test
     void testSetBudget(){
         assertEquals(1000, testBudget.getTotalBudget());
-        testBudget.setTotalBudget(1500);
+        testBudget.setTotalBudget(1500.0);
         assertEquals(1500, testBudget.getTotalBudget());
     }
 }
