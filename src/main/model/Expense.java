@@ -46,6 +46,15 @@ public class Expense {
 
     }
 
+    public boolean paidByPayee(){
+
+    }
+
+    
+    public boolean paidByAllPayees(){
+
+    }
+
 
     // public void oweTo(){
     // 
