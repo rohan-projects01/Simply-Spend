@@ -50,6 +50,7 @@ public class BudgetApp {
         System.out.println("To view your total budget: press b ");
         System.out.println("To edit your total budget: press e ");
         System.out.println("To remove an expense: press r ");
+        System.out.println("To edit an expense: press w");
         System.out.println("To quit: press q \n");
     }
 
@@ -71,6 +72,9 @@ public class BudgetApp {
                 break;
             case "r":
                 removeExpense();
+                break;
+            case "w":
+                editExpense();
                 break;        
             case "q":
                 continueRunning = false;
@@ -237,6 +241,13 @@ public class BudgetApp {
         } else {
             System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
         }
+
+    }
+
+    // REQUIRES: expenses list not be empty.
+    // MODIFIES: this
+    // EFFECTS: edits a chosen expense for the user
+    public void editExpense(){
 
     }
 }
