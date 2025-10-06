@@ -1,11 +1,13 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Expense {
     private double price;
     private LocalDate date;
     private String description;
+    private List<String> payees;
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and description. 
@@ -13,6 +15,7 @@ public class Expense {
         this.price = price;
         this.date = date;
         this.description = description;
+        //this.payees = payees;
     }
 
     public double getPrice() {
@@ -39,6 +42,18 @@ public class Expense {
         this.description = description;
     }
 
+    public List<String> getPayees(){
+
+    }
+
+
+    // public void oweTo(){
+    // 
+
+    
+//}
+
+// tricount it. 
   
 }
  
