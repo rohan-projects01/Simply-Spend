@@ -51,9 +51,9 @@ public class TestExpense {
         assertEquals(100, testExpense.getPrice());
         assertEquals("Food", testExpense.getDescription());
         assertEquals(LocalDate.now(), testExpense.getDate());
-        testExpense.editExpense(200.30, LocalDate.of(01, 01, 2000), "Bread");
+        testExpense.editExpense(200.30, LocalDate.of(2000, 01, 01), "Bread");
          assertEquals(200.30, testExpense.getPrice());
         assertEquals("Bread", testExpense.getDescription());
-        assertEquals(LocalDate.of(01, 01, 2000), testExpense.getDate()); 
+        assertEquals(LocalDate.of(2000, 01, 01), testExpense.getDate()); 
     }
 }

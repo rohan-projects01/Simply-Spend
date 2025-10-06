@@ -15,8 +15,8 @@ public class TestBudget {
     @BeforeEach
     void runBefore(){
         testBudget = new Budget(1000.0);
-        A = new Expense(100, LocalDate.now(), "Food");
-        B = new Expense(150, LocalDate.of(2020,01,01), "Rent");
+        A = new Expense(100.0, LocalDate.now(), "Food");
+        B = new Expense(150.0, LocalDate.of(2020,01,01), "Rent");
     }
 
     @Test
