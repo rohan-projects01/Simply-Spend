@@ -38,5 +38,12 @@ public class Expense {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    // MODIFIES: this
+    // EFFECTS: modifies an expense to the desired values. 
+    public void editExpense(){
+        
+
+    }
 }
  
