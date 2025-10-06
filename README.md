@@ -24,6 +24,8 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 - As a user, I want to be able to remove an expense from my list of expenses. 
 
+- As a user, I want to be able to set a low budget warning with an amount of my choice. 
+
 
 
 
