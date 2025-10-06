@@ -14,6 +14,9 @@ public class BudgetApp {
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
+    private String name;
+    private Double price;
+    private String chosenDate;
 
 
 
@@ -248,13 +251,27 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: edits a chosen expense for the user
     public void editExpense(){
-
+        boolean isFound = false;
+        getExpenseDetails();
 
     }
 
     // EFFECTS: gets details of expense from the user.
-    public void expenseDetails(){
+    public void getExpenseDetails(){
+        System.out.println("For your purchase, enter below: ");
+        System.out.println("Name: ");
+        String dummyName = input.nextLine();
+        String name = input.nextLine();
+        System.out.println("Price: ");
+        Double price = input.nextDouble();
+        System.out.println("Date: (DD-MM-YYYY)");
+        String dummyDate = input.nextLine(); 
+        String chosenDate = input.nextLine();
+    }
 
+    // EFFECTS: finds an expense from the list of expenses.
+    public void findExpense(){
+        
     }
 }
 
