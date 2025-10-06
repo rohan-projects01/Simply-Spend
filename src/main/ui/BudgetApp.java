@@ -50,7 +50,7 @@ public class BudgetApp {
         System.out.println("To view your total budget: press b ");
         System.out.println("To edit your total budget: press e ");
         System.out.println("To remove an expense: press r ");
-        System.out.println("To quit: press q ");
+        System.out.println("To quit: press q \n");
     }
 
     // MODIFIES: this
@@ -224,7 +224,7 @@ public class BudgetApp {
     // EFFECTS: notifies user when budget left falls below a certain amount. 
     public void lowBudgetWarning(){
         if (myBudget.getRemainingBudget() <= warningAmt){
-            System.out.println("Your budget has fallen below your warning level!");
+            System.out.println(" Your budget has fallen below your warning level!");
             remainingBudget();
         }
     }
