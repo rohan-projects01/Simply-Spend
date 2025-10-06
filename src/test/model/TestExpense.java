@@ -45,5 +45,4 @@ public class TestExpense {
         assertEquals("Rent", testExpense.getDescription());
 
     }
-
-  \
+}
