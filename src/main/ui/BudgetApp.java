@@ -11,9 +11,9 @@ import java.util.Iterator;
 public class BudgetApp {
     private Scanner input;
     private Budget myBudget;
-    private int totalBudget;
+    private Double totalBudget;
     private boolean continueRunning;
-    private int warningAmt;
+    private Double warningAmt;
 
 
 
@@ -28,10 +28,10 @@ public class BudgetApp {
         input = new Scanner(System.in);
         System.out.println("Welcome to Simply Spend!");
         System.out.println("Please set your total budget: ");
-        totalBudget = input.nextInt();
+        totalBudget = input.nextDouble();
         myBudget = new Budget(totalBudget); 
         System.out.println("Please set your Low Budget Warning amount: $");
-        warningAmt = input.nextInt();
+        warningAmt = input.nextDouble();
 
         continueRunning = true;
 
@@ -86,7 +86,7 @@ public class BudgetApp {
     public void logExpense() {
         System.out.println("Please enter the details of your expense below: ");
         String expenseName = expenseName();
-        int expensePrice = expensePrice();
+        Double expensePrice = expensePrice();
         LocalDate expenseDate = expenseDate();
         Expense myExpense = new Expense(expensePrice, expenseDate, expenseName); 
         myBudget.addExpense(myExpense);
@@ -116,11 +116,11 @@ public class BudgetApp {
     // REQUIRES: price > 0
     // MODIFIES: this 
     // EFFECTS: gets the price of the expense from the user.
-    public int expensePrice() {
-        int price;
+    public Double expensePrice() {
+        Double price;
         do {
             System.out.println("Enter the price of your expense: ");
-            price = input.nextInt();
+            price = input.nextDouble();
             if (price <= 0) {
                 System.out.println("Invalid price selected: must be > 0");
             }
@@ -152,7 +152,7 @@ public class BudgetApp {
         System.out.println("Your current total budget is: " + myBudget.getTotalBudget());
         remainingBudget();
         System.out.println("Enter your new budget below: ");
-        int newBudget = input.nextInt();
+        Double newBudget = input.nextDouble();
         while (newBudget <= 0) {
             System.out.println("Budget must be > 0");
         }
@@ -180,6 +180,7 @@ public class BudgetApp {
     // REQUIRES: expenseList not be empty.
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
+    @SuppressWarnings("methodlength")
     public void removeExpense() {
         boolean isFound = false;
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
@@ -188,7 +189,7 @@ public class BudgetApp {
         String dummyName = input.nextLine();
         String name = input.nextLine();
         System.out.println("Price: ");
-        int price = input.nextInt();
+        Double price = input.nextDouble();
         System.out.println("Date: (DD-MM-YYYY)");
         String dummyDate = input.nextLine(); 
         String chosenDate = input.nextLine();
