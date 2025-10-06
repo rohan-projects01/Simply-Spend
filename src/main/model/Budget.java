@@ -3,19 +3,19 @@ package model;
 import java.util.ArrayList;
 
 public class Budget {
-    private int totalBudget;
-    private int remainingBudget;
+    private Double totalBudget;
+    private Double remainingBudget;
     private ArrayList<Expense> expenseList;
-    private int totalSpent;
+    private Double totalSpent;
 
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
     // and an empty list of expenses and totalSpent of zero dollars.
-    public Budget(int totalBudget) {
+    public Budget(Double totalBudget) {
         this.totalBudget = totalBudget;
         remainingBudget = this.totalBudget;
         expenseList = new ArrayList<>();
-        totalSpent = 0;
+        totalSpent = 0.0;
 
     }
 
@@ -37,11 +37,11 @@ public class Budget {
         totalSpent -= expense.getPrice();
     }
 
-    public int getTotalBudget() {
+    public Double getTotalBudget() {
         return totalBudget;
     }
 
-    public int getRemainingBudget() {
+    public Double getRemainingBudget() {
         return remainingBudget;
     }
 
@@ -49,11 +49,11 @@ public class Budget {
         return expenseList;
     }
 
-    public void setTotalBudget(int newBudget) {
+    public void setTotalBudget(Double newBudget) {
         this.totalBudget = newBudget;   
     }
 
-    public int getTotalSpent() {
+    public Double getTotalSpent() {
         return totalSpent;
     }
 
