@@ -3,19 +3,19 @@ package model;
 import java.time.LocalDate;
 
 public class Expense {
-    private int price;
+    private double price;
     private LocalDate date;
     private String description;
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, and description. 
-    public Expense(int price,LocalDate date,String description) {
+    public Expense(double price,LocalDate date,String description) {
         this.price = price;
         this.date = date;
         this.description = description;
     }
 
-    public int getPrice() {
+    public double getPrice() {
         return price;
     }
 
@@ -27,7 +27,7 @@ public class Expense {
         return description;
     }
 
-    public void setPrice(int price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 
