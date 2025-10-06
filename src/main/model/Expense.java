@@ -42,8 +42,9 @@ public class Expense {
     // MODIFIES: this
     // EFFECTS: modifies an expense to the desired values. 
     public void editExpense(Double newPrice, LocalDate newDate, String newDescription){
-
-
+        this.price = newPrice;
+        this.date = newDate;
+        this.description = newDescription;
     }
 }
  
