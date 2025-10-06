@@ -7,16 +7,16 @@ public class Expense {
     private double price;
     private LocalDate date;
     private String description;
-    private List<String> Debtors;
+    private List<String> debtors;
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, description, and a 
     //          list of debtors.
-    public Expense(Double price,LocalDate date,String description) {
+    public Expense(Double price,LocalDate date,String description, List<String> debtors) {
         this.price = price;
         this.date = date;
         this.description = description;
-        //this.payees = payees;
+        this.debtors = debtors;
     }
 
     public double getPrice() {
