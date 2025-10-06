@@ -222,18 +222,18 @@ public class BudgetApp {
     }
 
     // EFFECTS: notifies user when budget left falls below a certain amount. 
-    public void lowBudgetWarning(){
-        if (myBudget.getRemainingBudget() <= warningAmt){
+    public void lowBudgetWarning() {
+        if (myBudget.getRemainingBudget() <= warningAmt) {
             System.out.println("Your budget has fallen below $" + warningAmt);
             remainingBudget();
         }
     }
 
     // EFFECTS: gets the remaining budget left, and checks if user is over budget or not. 
-    public void remainingBudget(){
-        if (myBudget.getRemainingBudget() < 0){
+    public void remainingBudget() {
+        if (myBudget.getRemainingBudget() < 0) {
             System.out.println("You have gone over budget by: $" + -myBudget.getRemainingBudget() + "\n");
-        } else{
+        } else {
             System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
         }
 
