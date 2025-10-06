@@ -224,7 +224,7 @@ public class BudgetApp {
     // EFFECTS: notifies user when budget left falls below a certain amount. 
     public void lowBudgetWarning(){
         if (myBudget.getRemainingBudget() <= warningAmt){
-            System.out.println(" Your budget has fallen below your warning level!");
+            System.out.println("Your budget has fallen below $" + warningAmt);
             remainingBudget();
         }
     }
