@@ -13,6 +13,7 @@ public class BudgetApp {
     private Budget myBudget;
     private int totalBudget;
     private boolean continueRunning;
+    private int warningAmt;
 
 
 
@@ -29,11 +30,14 @@ public class BudgetApp {
         System.out.println("Please set your total budget: ");
         totalBudget = input.nextInt();
         myBudget = new Budget(totalBudget); 
+        System.out.println("Please set your Low Budget Warning amount: $");
+        warningAmt = input.nextInt();
 
         continueRunning = true;
 
         while (continueRunning) {
             showMenu();
+            lowBudgetWarning();
             String chosenOption = input.next();
             processOption(chosenOption);
         }        
@@ -219,8 +223,9 @@ public class BudgetApp {
 
     // EFFECTS: notifies user when budget left falls below a certain amount. 
     public void lowBudgetWarning(){
-
+        if (myBudget.getRemainingBudget() <= warningAmt){
+            System.out.println("Your budget is low, at: " + myBudget.getRemainingBudget());
+        }
     }
-
 }
 
