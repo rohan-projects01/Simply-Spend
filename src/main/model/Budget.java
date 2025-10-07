@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 
+import model.exceptions.EmptyExpenseListException;
+
 public class Budget {
     private Double totalBudget;
     private Double remainingBudget;
@@ -27,12 +29,14 @@ public class Budget {
         remainingBudget -= expense.getPrice();
         totalSpent += expense.getPrice();
     }
-
-    // REQUIRES: expenseList.size() > 0
+    
     // MODIFIES: this
     // EFFECTS: adds price of expense to remainingBudget.
     // and subtracts its price from totalSpent. 
-    public void removeExpense(Expense expense) {
+    public void removeExpense(Expense expense) throws EmptyExpenseListException {
+        if (expenseList.isEmpty()) {
+            throw new EmptyExpenseListException();
+        }
         expenseList.remove(expense); 
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
