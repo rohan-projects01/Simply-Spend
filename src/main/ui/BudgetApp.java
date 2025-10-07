@@ -6,6 +6,7 @@ import java.util.Scanner;
 import model.Budget;
 import model.Expense;
 import java.util.Iterator;
+import java.util.List;
 
 
 public class BudgetApp {
@@ -90,7 +91,8 @@ public class BudgetApp {
         String expenseName = expenseName();
         Double expensePrice = expensePrice();
         LocalDate expenseDate = expenseDate();
-        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName); 
+        List<String> expenseDebtors = expenseDebtors();
+        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName, expenseDebtors); 
         myBudget.addExpense(myExpense);
         System.out.println();
         System.out.println("Your expense has been successfully added! ");
@@ -239,6 +241,12 @@ public class BudgetApp {
         } else {
             System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
         }
+
+    }
+
+    // MODIFIES: Expense
+    // EFFECTS: adds debtors to an expense.
+    public void expenseDebtors(){
 
     }
 
