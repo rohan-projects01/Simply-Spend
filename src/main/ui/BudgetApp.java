@@ -220,47 +220,27 @@ public class BudgetApp {
             System.out.println("Expense successfully removed!");
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
             remainingBudget();
-            
+
         }
     }
 
     // MODIFIES: Expense
     // EFFECTS: removes debtor(s) from the list of debtors of an expese.
     public void paidByDebtor() {
-        boolean isFound = false;
-        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
-        System.out.println("For the purchase for which a debtor has paid you back, enter below: ");
-        System.out.println("Name: ");
-        String dummyName = input.nextLine();
-        String name = input.nextLine();
-        System.out.println("Price: ");
-        Double price = input.nextDouble();
-        System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine();
-        String chosenDate = input.nextLine();
-
-        while (expensesIterator.hasNext()) {
-            Expense expense = expensesIterator.next();
-            if (name.equals(expense.getDescription())
-                    && price == expense.getPrice()
-                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
-                System.out.println(
-                        "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
-                while (true) {
-                    String debtor = input.nextLine();
-                    if (debtor.equalsIgnoreCase("done")) {
-                        break;
-                    }
-                    expense.getDebtors().remove(debtor);
-                }
-                isFound = true;
-                break;
-            }
-        }
-        if (!isFound) {
-            System.out.println("The expense you are looking for cannot be found. /n");
+        Expense chosenExpense = findExpense();
+        if (chosenExpense == null) {
+            System.out.println("The expense you are looking for cannot be found. \n");
         } else {
-            System.out.println("Debtor(s) removed!");
+            System.out.println(
+                    "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
+            while (true) {
+                String debtor = input.nextLine();
+                if (debtor.equalsIgnoreCase("done")) {
+                    System.out.println("Debtor(s) removed!");
+                    break;
+                }
+                chosenExpense.getDebtors().remove(debtor);
+            }
         }
     }
 
