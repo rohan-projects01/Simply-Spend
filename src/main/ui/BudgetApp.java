@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
 public class BudgetApp {
     private Scanner input;
     private Budget myBudget;
@@ -18,22 +17,19 @@ public class BudgetApp {
     private boolean continueRunning;
     private Double warningAmt;
 
-
-
-
-    // EFFECTS: Runs the application. 
+    // EFFECTS: Runs the application.
     public BudgetApp() {
         runBudgetApp();
     }
 
-    //MODIFIES: this 
-    //EFFECTS: processes the user's input and lets them set an initial budget. 
+    // MODIFIES: this
+    // EFFECTS: processes the user's input and lets them set an initial budget.
     public void runBudgetApp() {
         input = new Scanner(System.in);
         System.out.println("Welcome to Simply Spend!");
         System.out.println("Please set your total budget: ");
         totalBudget = input.nextDouble();
-        myBudget = new Budget(totalBudget); 
+        myBudget = new Budget(totalBudget);
         System.out.println("Please set your Low Budget Warning amount: $");
         warningAmt = input.nextDouble();
 
@@ -44,10 +40,10 @@ public class BudgetApp {
             lowBudgetWarning();
             String chosenOption = input.next();
             processOption(chosenOption);
-        }        
+        }
     }
 
-    //EFFECTS: Displays different menu options to the user
+    // EFFECTS: Displays different menu options to the user
     public void showMenu() {
         System.out.println("Select option below: ");
         System.out.println("\tTo log an expense: press l ");
@@ -60,7 +56,7 @@ public class BudgetApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: processess the users chosen commmand. 
+    // EFFECTS: processess the users chosen commmand.
     public void processOption(String chosenOption) {
         switch (chosenOption) {
             case "l":
@@ -77,10 +73,10 @@ public class BudgetApp {
                 break;
             case "r":
                 removeExpense();
-                break;   
+                break;
             case "p":
                 paidByDebtor();
-                break;    
+                break;
             case "q":
                 continueRunning = false;
                 break;
@@ -98,7 +94,7 @@ public class BudgetApp {
         Double expensePrice = expensePrice();
         LocalDate expenseDate = expenseDate();
         List<String> expenseDebtors = expenseDebtors();
-        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName, expenseDebtors); 
+        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName, expenseDebtors);
         myBudget.addExpense(myExpense);
         System.out.println();
         System.out.println("Your expense has been successfully added! ");
@@ -118,13 +114,13 @@ public class BudgetApp {
             name = input.nextLine();
             if (name.isEmpty()) {
                 System.out.println("Invalid name selected: Length must be > 0");
-            } 
+            }
         } while (name.isEmpty());
         return name;
     }
 
     // REQUIRES: price > 0
-    // MODIFIES: this 
+    // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
     public Double expensePrice() {
         Double price;
@@ -138,9 +134,9 @@ public class BudgetApp {
         return price;
     }
 
-    // REQUIRES: the date not be greater than today's date 
+    // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
-    // EFFECTS: gets the date of expense from user. 
+    // EFFECTS: gets the date of expense from user.
     public LocalDate expenseDate() {
         LocalDate date;
         String dummyDate = input.nextLine();
@@ -158,18 +154,18 @@ public class BudgetApp {
     // REQUIRES: names of debtors > 0
     // MODIFIES: Expense
     // EFFECTS: adds debtors to an expense.
-    public List<String> expenseDebtors(){
+    public List<String> expenseDebtors() {
         List<String> debtors = new ArrayList<>();
         String debtor;
-        boolean keepGoing; 
+        boolean keepGoing;
         System.out.println("Enter the names of your debtors, press enter after each name: ('done' to finish/ if none)");
-        while(true){
+        while (true) {
             do {
-            debtor = input.nextLine();
-            if (debtor.isEmpty()) {
-                System.out.println("Invalid name selected: Length must be > 0");
-            } 
-        } while (debtor.isEmpty());
+                debtor = input.nextLine();
+                if (debtor.isEmpty()) {
+                    System.out.println("Invalid name selected: Length must be > 0");
+                }
+            } while (debtor.isEmpty());
             if (debtor.equalsIgnoreCase("done")) {
                 break;
             }
@@ -180,7 +176,7 @@ public class BudgetApp {
 
     // REQUIRES: newBudget > 0
     // MODIFIES: this, budget
-    // EFFECTS: changes the users budget to a new budget of their choosing. 
+    // EFFECTS: changes the users budget to a new budget of their choosing.
     public void editBudget() {
         System.out.println("Your current total budget is: " + myBudget.getTotalBudget());
         remainingBudget();
@@ -193,7 +189,6 @@ public class BudgetApp {
         System.out.println("Your new total budget is: $" + myBudget.getTotalBudget());
         remainingBudget();
     }
-
 
     // EFFECTS: displays the list of expenses to the user.
     public void viewExpenses() {
@@ -213,7 +208,8 @@ public class BudgetApp {
 
     // REQUIRES: expenseList not be empty.
     // MODIFIES: this
-    // EFFECTS: removes an expense from list of expenses, updates all other relevant values. 
+    // EFFECTS: removes an expense from list of expenses, updates all other relevant
+    // values.
     @SuppressWarnings("methodlength")
     public void removeExpense() {
         boolean isFound = false;
@@ -225,13 +221,13 @@ public class BudgetApp {
         System.out.println("Price: ");
         Double price = input.nextDouble();
         System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine(); 
+        String dummyDate = input.nextLine();
         String chosenDate = input.nextLine();
 
         while (expensesIterator.hasNext()) {
             Expense expense = expensesIterator.next();
-            if (name.equals(expense.getDescription()) 
-                    && price == expense.getPrice() 
+            if (name.equals(expense.getDescription())
+                    && price == expense.getPrice()
                     && stringToDate(chosenDate).isEqual(expense.getDate())) {
                 myBudget.removeExpense(expense);
                 expensesIterator.remove();
@@ -250,8 +246,8 @@ public class BudgetApp {
 
     // MODIFIES: Expense
     // EFFECTS: removes debtor(s) from the list of debtors of an expese.
-    public void paidByDebtor(){
-    boolean isFound = false;
+    public void paidByDebtor() {
+        boolean isFound = false;
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
         System.out.println("For the purchase for which a debtor has paid you back, enter below: ");
         System.out.println("Name: ");
@@ -260,16 +256,17 @@ public class BudgetApp {
         System.out.println("Price: ");
         Double price = input.nextDouble();
         System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine(); 
+        String dummyDate = input.nextLine();
         String chosenDate = input.nextLine();
 
         while (expensesIterator.hasNext()) {
             Expense expense = expensesIterator.next();
-            if (name.equals(expense.getDescription()) 
-                    && price == expense.getPrice() 
+            if (name.equals(expense.getDescription())
+                    && price == expense.getPrice()
                     && stringToDate(chosenDate).isEqual(expense.getDate())) {
-                System.out.println("Enter the names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
-                while (true){
+                System.out.println(
+                        "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
+                while (true) {
                     String debtor = input.nextLine();
                     if (debtor.equalsIgnoreCase("done")) {
                         break;
@@ -287,10 +284,7 @@ public class BudgetApp {
         }
     }
 
-
-    
-
-    // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
+    // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
     public LocalDate stringToDate(String chosenDate) {
         LocalDate date;
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
@@ -298,7 +292,7 @@ public class BudgetApp {
         return date;
     }
 
-    // EFFECTS: notifies user when budget left falls below a certain amount. 
+    // EFFECTS: notifies user when budget left falls below a certain amount.
     public void lowBudgetWarning() {
         if (myBudget.getRemainingBudget() <= warningAmt) {
             System.out.println("Your budget has fallen below $" + warningAmt);
@@ -306,7 +300,8 @@ public class BudgetApp {
         }
     }
 
-    // EFFECTS: gets the remaining budget left, and checks if user is over budget or not. 
+    // EFFECTS: gets the remaining budget left, and checks if user is over budget or
+    // not.
     public void remainingBudget() {
         if (myBudget.getRemainingBudget() < 0) {
             System.out.println("You have gone over budget by: $" + -myBudget.getRemainingBudget() + "\n");
@@ -316,7 +311,4 @@ public class BudgetApp {
 
     }
 
-
-
 }
-
