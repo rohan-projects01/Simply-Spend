@@ -5,6 +5,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import model.Budget;
 import model.Expense;
+
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -149,6 +151,30 @@ public class BudgetApp {
         return date;
     }
 
+    // REQUIRES: names of debtors > 0
+    // MODIFIES: Expense
+    // EFFECTS: adds debtors to an expense.
+    public List<String> expenseDebtors(){
+        List<String> debtors = new ArrayList<>();
+        String debtor;
+        boolean keepGoing; 
+        System.out.println("Enter the names of your debtors, press enter after each name: ('done' to finish)");
+        while(true){
+            do {
+            //String dummyDebtor = input.nextLine();
+            debtor = input.nextLine();
+            if (debtor.isEmpty()) {
+                System.out.println("Invalid name selected: Length must be > 0");
+            } 
+        } while (debtor.isEmpty());
+            if (debtor.equalsIgnoreCase("done")) {
+                break;
+            }
+            debtors.add(debtor);
+        }
+        return debtors;
+    }
+
     // REQUIRES: newBudget > 0
     // MODIFIES: this, budget
     // EFFECTS: changes the users budget to a new budget of their choosing. 
@@ -241,12 +267,6 @@ public class BudgetApp {
         } else {
             System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
         }
-
-    }
-
-    // MODIFIES: Expense
-    // EFFECTS: adds debtors to an expense.
-    public void expenseDebtors(){
 
     }
 
