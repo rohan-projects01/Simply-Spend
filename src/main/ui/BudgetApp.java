@@ -55,6 +55,7 @@ public class BudgetApp {
         System.out.println("\tTo view your total budget: press b ");
         System.out.println("\tTo edit your total budget: press e ");
         System.out.println("\tTo remove an expense: press r ");
+        System.out.println("\t If you have been paid by a debtor(s): press p");
         System.out.println("\tTo quit: press q \n");
     }
 
@@ -76,7 +77,10 @@ public class BudgetApp {
                 break;
             case "r":
                 removeExpense();
-                break;       
+                break;   
+            case "p":
+                paidByDebtor();
+                break;    
             case "q":
                 continueRunning = false;
                 break;
@@ -158,10 +162,9 @@ public class BudgetApp {
         List<String> debtors = new ArrayList<>();
         String debtor;
         boolean keepGoing; 
-        System.out.println("Enter the names of your debtors, press enter after each name: ('done' to finish)");
+        System.out.println("Enter the names of your debtors, press enter after each name: ('done' to finish/ if none)");
         while(true){
             do {
-            //String dummyDebtor = input.nextLine();
             debtor = input.nextLine();
             if (debtor.isEmpty()) {
                 System.out.println("Invalid name selected: Length must be > 0");
@@ -245,6 +248,48 @@ public class BudgetApp {
         }
     }
 
+    // MODIFIES: Expense
+    // EFFECTS: removes debtor(s) from the list of debtors of an expese.
+    public void paidByDebtor(){
+    boolean isFound = false;
+        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
+        System.out.println("For the purchase for which a debtor has paid you back, enter below: ");
+        System.out.println("Name: ");
+        String dummyName = input.nextLine();
+        String name = input.nextLine();
+        System.out.println("Price: ");
+        Double price = input.nextDouble();
+        System.out.println("Date: (DD-MM-YYYY)");
+        String dummyDate = input.nextLine(); 
+        String chosenDate = input.nextLine();
+
+        while (expensesIterator.hasNext()) {
+            Expense expense = expensesIterator.next();
+            if (name.equals(expense.getDescription()) 
+                    && price == expense.getPrice() 
+                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
+                System.out.println("Enter the names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
+                while (true){
+                    String debtor = input.nextLine();
+                    if (debtor.equalsIgnoreCase("done")) {
+                        break;
+                    }
+                    expense.getDebtors().remove(debtor);
+                }
+                isFound = true;
+                break;
+            }
+        }
+        if (!isFound) {
+            System.out.println("The expense you are looking for cannot be found. /n");
+        } else {
+            System.out.println("Debtor(s) removed!");
+        }
+    }
+
+
+    
+
     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format. 
     public LocalDate stringToDate(String chosenDate) {
         LocalDate date;
@@ -270,6 +315,8 @@ public class BudgetApp {
         }
 
     }
+
+
 
 }
 
