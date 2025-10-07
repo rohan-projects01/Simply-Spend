@@ -6,6 +6,7 @@ import java.util.Scanner;
 import model.Budget;
 import model.Expense;
 import model.exceptions.EmptyDebtorsListException;
+import model.exceptions.EmptyExpenseListException;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -207,8 +208,7 @@ public class BudgetApp {
             System.out.println("You have no expenses. \n");
         }
     }
-
-    // REQUIRES: expenseList not be empty.
+    
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
@@ -217,7 +217,12 @@ public class BudgetApp {
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
-            myBudget.removeExpense(chosenExpense);
+            try {
+                myBudget.removeExpense(chosenExpense);
+            } catch (EmptyExpenseListException e) {
+                System.out.println("No expenses to remove...");
+                // e.printStackTrace();
+            }
             System.out.println("Expense successfully removed!");
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
             remainingBudget();
