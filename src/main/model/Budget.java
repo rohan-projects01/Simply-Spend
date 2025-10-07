@@ -57,9 +57,4 @@ public class Budget {
     public Double getTotalSpent() {
         return totalSpent;
     }
-
-
-
-
-
 }
