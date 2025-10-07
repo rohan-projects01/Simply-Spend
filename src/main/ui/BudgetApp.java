@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import model.Budget;
 import model.Expense;
+import model.exceptions.EmptyDebtorsListException;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -239,7 +240,12 @@ public class BudgetApp {
                     System.out.println("Debtor(s) removed!");
                     break;
                 }
-                chosenExpense.getDebtors().remove(debtor);
+                try {
+                    chosenExpense.paidByDebtor(debtor);
+                } catch (EmptyDebtorsListException e) {
+                    System.out.println("There are no debtors left for this expense...");
+                   // e.printStackTrace();
+                }
             }
         }
     }
