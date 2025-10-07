@@ -21,7 +21,7 @@ public class TestExpense {
         testDebtors.add("Ben");
         testDebtors.add("pranav");
         testDebtors.add("quentin");
-        testExpense = new Expense(100.0, LocalDate.now(), "Food",);
+        testExpense = new Expense(100.0, LocalDate.now(), "Food", testDebtors);
     }
 
     @Test
@@ -56,10 +56,10 @@ public class TestExpense {
     @Test
     void testPaidByDebtor(){
         assertEquals(3, testDebtors.size());
-        assertEquals("ben", testDebtors.get(0));
+        assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
         assertEquals("quentin", testDebtors.get(2));
-        testDebtors.paidByDebtor("ben");
+        testExpense.paidByDebtor("ben");
         assertEquals(2, testDebtors.size());
         assertEquals("pranav", testDebtors.get(0));
         assertEquals("quentin", testDebtors.get(1));
