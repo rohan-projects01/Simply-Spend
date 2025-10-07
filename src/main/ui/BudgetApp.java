@@ -51,7 +51,7 @@ public class BudgetApp {
         System.out.println("\tTo view your total budget: press b ");
         System.out.println("\tTo edit your total budget: press e ");
         System.out.println("\tTo remove an expense: press r ");
-        System.out.println("\t If you have been paid by a debtor(s): press p");
+        System.out.println("\tIf you have been paid by a debtor(s): press p");
         System.out.println("\tTo quit: press q \n");
     }
 
@@ -275,6 +275,7 @@ public class BudgetApp {
     public Expense findExpense() {
         boolean isFound = false;
         Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
+        viewExpenses();
         System.out.println("Enter the expense details below: ");
         System.out.println("Name: ");
         String dummyName = input.nextLine();
