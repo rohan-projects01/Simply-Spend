@@ -28,8 +28,7 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 - As a user, I want to be notified when I have gone over budget.
 
-- As a user, I want to be able to spit an expense with other payees, and marking either being paid or paying back the respective amount. 
-
+- As a user, I want to be able to spit an expense with other payees, and mark the expense as having been paid back.
 
 
 
