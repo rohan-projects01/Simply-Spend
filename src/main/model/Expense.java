@@ -3,6 +3,8 @@ package model;
 import java.time.LocalDate;
 import java.util.List;
 
+import model.exceptions.EmptyDebtorsListException;
+
 public class Expense {
     private double price;
     private LocalDate date;
@@ -51,7 +53,7 @@ public class Expense {
     // REQUIRES: Debtors list size > 0
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
-    public List<String> paidByDebtor(String debtor){
+    public List<String> paidByDebtor(String debtor) throws EmptyDebtorsListException{
         if (debtors.isEmpty()){
             throw new EmptyDebtorsListException();
         }
