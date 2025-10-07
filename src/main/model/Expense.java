@@ -52,9 +52,11 @@ public class Expense {
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
     public List<String> paidByDebtor(String debtor){
+        if (debtors.isEmpty()){
+            throw new EmptyDebtorsListException();
+        }
         debtors.remove(debtor);
         return debtors;
-
     }
 }
  
