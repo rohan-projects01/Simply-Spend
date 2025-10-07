@@ -6,7 +6,7 @@ import java.util.Scanner;
 import model.Budget;
 import model.Expense;
 import model.exceptions.EmptyDebtorsListException;
-import model.exceptions.EmptyExpenseListException;
+
 
 import java.util.ArrayList;
 import java.util.Iterator;

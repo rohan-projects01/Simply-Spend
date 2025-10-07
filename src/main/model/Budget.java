@@ -2,7 +2,6 @@ package model;
 
 import java.util.ArrayList;
 
-import model.exceptions.EmptyExpenseListException;
 
 public class Budget {
     private Double totalBudget;

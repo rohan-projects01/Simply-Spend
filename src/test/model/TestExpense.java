@@ -3,6 +3,8 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import model.exceptions.EmptyDebtorsListException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
@@ -54,7 +56,7 @@ public class TestExpense {
     }
 
     @Test
-    void testPaidByDebtor(){
+    void testPaidByDebtor() throws EmptyDebtorsListException{
         assertEquals(3, testExpense.getDebtors().size());
         assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
