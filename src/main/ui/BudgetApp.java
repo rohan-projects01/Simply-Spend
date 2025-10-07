@@ -212,35 +212,15 @@ public class BudgetApp {
     // values.
     @SuppressWarnings("methodlength")
     public void removeExpense() {
-        boolean isFound = false;
-        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
-        System.out.println("For the purchase you wish to remove, enter below: ");
-        System.out.println("Name: ");
-        String dummyName = input.nextLine();
-        String name = input.nextLine();
-        System.out.println("Price: ");
-        Double price = input.nextDouble();
-        System.out.println("Date: (DD-MM-YYYY)");
-        String dummyDate = input.nextLine();
-        String chosenDate = input.nextLine();
-
-        while (expensesIterator.hasNext()) {
-            Expense expense = expensesIterator.next();
-            if (name.equals(expense.getDescription())
-                    && price == expense.getPrice()
-                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
-                myBudget.removeExpense(expense);
-                expensesIterator.remove();
-                isFound = true;
-                System.out.println("Expense successfully removed!");
-                break;
-            }
-        }
-        if (!isFound) {
+        Expense chosenExpense = findExpense();
+        if (chosenExpense.equals(null)) {
             System.out.println("The expense you are looking for cannot be found. /n");
         } else {
+            myBudget.removeExpense(chosenExpense);
+            System.out.println("Expense successfully removed!");
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
             remainingBudget();
+            
         }
     }
 
@@ -311,10 +291,29 @@ public class BudgetApp {
 
     }
 
+    // EFFECTS: finds an expense from the list of expenses.
+    public Expense findExpense() {
+        boolean isFound = false;
+        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
+        System.out.println("Enter the expense details below: ");
+        System.out.println("Name: ");
+        String dummyName = input.nextLine();
+        String name = input.nextLine();
+        System.out.println("Price: ");
+        Double price = input.nextDouble();
+        System.out.println("Date: (DD-MM-YYYY)");
+        String dummyDate = input.nextLine();
+        String chosenDate = input.nextLine();
 
-    // EFFECTS: finds an expense from the list of expenses. 
-    public void findExpense(){
-
+        while (expensesIterator.hasNext()) {
+            Expense expense = expensesIterator.next();
+            if (name.equals(expense.getDescription())
+                    && price == expense.getPrice()
+                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
+                isFound = true;
+                return expense;
+            }
+        }
+        return null;
     }
-
 }
