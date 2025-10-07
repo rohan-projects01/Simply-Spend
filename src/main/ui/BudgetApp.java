@@ -213,8 +213,8 @@ public class BudgetApp {
     @SuppressWarnings("methodlength")
     public void removeExpense() {
         Expense chosenExpense = findExpense();
-        if (chosenExpense.equals(null)) {
-            System.out.println("The expense you are looking for cannot be found. /n");
+        if (chosenExpense == null) {
+            System.out.println("The expense you are looking for cannot be found. \n");
         } else {
             myBudget.removeExpense(chosenExpense);
             System.out.println("Expense successfully removed!");
