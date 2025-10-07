@@ -44,17 +44,17 @@ public class Expense {
     }
 
     public List<String> getDebtors(){
+        return debtors;
 
     }
 
     // REQUIRES: Debtors list size > 0
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
-    public String paidByDebtor(String debtor){
-        return "";
+    public List<String> paidByDebtor(String debtor){
+        debtors.remove(debtor);
+        return debtors;
 
     }
-
-  
 }
  

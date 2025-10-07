@@ -59,7 +59,7 @@ public class TestExpense {
         assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
         assertEquals("quentin", testDebtors.get(2));
-        testExpense.paidByDebtor("ben");
+        testExpense.paidByDebtor("Ben");
         assertEquals(2, testDebtors.size());
         assertEquals("pranav", testDebtors.get(0));
         assertEquals("quentin", testDebtors.get(1));
