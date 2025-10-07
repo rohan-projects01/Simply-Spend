@@ -49,16 +49,11 @@ public class Expense {
 
     // REQUIRES: Debtors list size > 0
     // MODIFIES: this
-    // EFFECTS: removes debtor from list of debtors
+    // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
     public boolean paidByDebtor(){
 
     }
 
-
-    // 
-    public boolean paidByAllDebtors(){
-
-    }
   
 }
  

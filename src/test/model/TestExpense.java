@@ -6,15 +6,22 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 
 
 public class TestExpense {
     private Expense testExpense;
+    private List<String> testDebtors;
 
     @BeforeEach
     void runBefore(){
-        testExpense = new Expense(100.0, LocalDate.now(), "Food");
+        testDebtors = new ArrayList<>();
+        testDebtors.add("Ben");
+        testDebtors.add("pranav");
+        testDebtors.add("quentin");
+        testExpense = new Expense(100.0, LocalDate.now(), "Food",);
     }
 
     @Test
@@ -45,4 +52,18 @@ public class TestExpense {
         assertEquals("Rent", testExpense.getDescription());
 
     }
+
+    @Test
+    void testPaidByDebtor(){
+        assertEquals(3, testDebtors.size());
+        assertEquals("ben", testDebtors.get(0));
+        assertEquals("pranav", testDebtors.get(1));
+        assertEquals("quentin", testDebtors.get(2));
+        testDebtors.paidByDebtor("ben");
+        assertEquals(2, testDebtors.size());
+        assertEquals("pranav", testDebtors.get(0));
+        assertEquals("quentin", testDebtors.get(1));
+    }
+
+
 }
