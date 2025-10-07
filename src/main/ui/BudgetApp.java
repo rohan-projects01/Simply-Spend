@@ -57,6 +57,7 @@ public class BudgetApp {
 
     // MODIFIES: this
     // EFFECTS: processess the users chosen commmand.
+    @SuppressWarnings("methodlength")
     public void processOption(String chosenOption) {
         switch (chosenOption) {
             case "l":
@@ -210,7 +211,6 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
-    @SuppressWarnings("methodlength")
     public void removeExpense() {
         Expense chosenExpense = findExpense();
         if (chosenExpense == null) {
