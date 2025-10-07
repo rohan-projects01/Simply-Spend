@@ -203,12 +203,8 @@ public class BudgetApp {
             System.out.println("Debtors: " + expense.getDebtors());
             System.out.println();
         }
-
-        if (myBudget.getExpenseList().isEmpty()) {
-            System.out.println("You have no expenses. \n");
-        }
     }
-    
+
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
@@ -217,12 +213,7 @@ public class BudgetApp {
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
-            try {
-                myBudget.removeExpense(chosenExpense);
-            } catch (EmptyExpenseListException e) {
-                System.out.println("No expenses to remove...");
-                // e.printStackTrace();
-            }
+            myBudget.removeExpense(chosenExpense);
             System.out.println("Expense successfully removed!");
             System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
             remainingBudget();
