@@ -311,4 +311,10 @@ public class BudgetApp {
 
     }
 
+
+    // EFFECTS: finds an expense from the list of expenses. 
+    public void findExpense(){
+
+    }
+
 }
