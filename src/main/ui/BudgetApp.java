@@ -199,6 +199,7 @@ public class BudgetApp {
             System.out.println("Name: " + expense.getDescription());
             System.out.println("Price: $" + expense.getPrice());
             System.out.println("Date: " + expense.getDate());
+            System.out.println("Debtors: " + expense.getDebtors());
             System.out.println();
         }
 
