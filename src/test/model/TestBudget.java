@@ -6,17 +6,24 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TestBudget {
     private Budget testBudget;
     private Expense A;
     private Expense B;
+    private List<String> testDebtors;
 
     @BeforeEach
     void runBefore(){
+        testDebtors = new ArrayList<>();
+        testDebtors.add("Ben");
+        testDebtors.add("pranav");
+        testDebtors.add("quentin");
         testBudget = new Budget(1000.0);
-        A = new Expense(100.0, LocalDate.now(), "Food");
-        B = new Expense(150.0, LocalDate.of(2020,01,01), "Rent");
+        A = new Expense(100.0, LocalDate.now(), "Food", testDebtors);
+        B = new Expense(150.0, LocalDate.of(2020,01,01), "Rent", testDebtors);
     }
 
     @Test
