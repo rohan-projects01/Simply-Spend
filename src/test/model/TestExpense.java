@@ -55,12 +55,12 @@ public class TestExpense {
 
     @Test
     void testPaidByDebtor(){
-        assertEquals(3, testDebtors.size());
+        assertEquals(3, testExpense.getDebtors().size());
         assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
         assertEquals("quentin", testDebtors.get(2));
         testExpense.paidByDebtor("Ben");
-        assertEquals(2, testDebtors.size());
+        assertEquals(2, testExpense.getDebtors().size());
         assertEquals("pranav", testDebtors.get(0));
         assertEquals("quentin", testDebtors.get(1));
     }
