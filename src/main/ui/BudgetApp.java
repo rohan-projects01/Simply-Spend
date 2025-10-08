@@ -14,7 +14,7 @@ import java.util.List;
 
 public class BudgetApp {
     private Scanner input;
-    protected Budget myBudget;
+    private Budget myBudget;
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
