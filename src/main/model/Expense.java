@@ -2,14 +2,17 @@ package model;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Scanner;
 
 import model.exceptions.EmptyDebtorsListException;
+
 
 public class Expense {
     private double price;
     private LocalDate date;
     private String description;
     private List<String> debtors;
+    private Scanner input;
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, description, and a 
@@ -58,6 +61,16 @@ public class Expense {
         }
         debtors.remove(debtor);
         return debtors;
+    }
+
+    // EFFECTS: creates an expense object with entered user input. 
+    public static Expense createExpense(Scanner input){
+        String name = expenseName();
+        Double price = expensePrice();
+        LocalDate date = expenseDate();
+        List<String> debtors = expenseDebtors();
+        return new Expense(price, date, name, debtors);
+
     }
 }
  
