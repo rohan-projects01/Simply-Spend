@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 
 import java.util.List;
+
 import model.exceptions.EmptyDebtorsListException;
 
 public class Expense {

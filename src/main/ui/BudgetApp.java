@@ -106,9 +106,9 @@ public class BudgetApp {
         System.out.println();
     }
 
-    // REQUIRES: name length > 0, name is a string.
-    // MODIFIES: this
-    // EFFECTS: gets the name of the expense from the user.
+//     // REQUIRES: name length > 0, name is a string.
+//     // MODIFIES: this
+//     // EFFECTS: gets the name of the expense from the user.
     private String expenseName() {
         String name;
         do {
