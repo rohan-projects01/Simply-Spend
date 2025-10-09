@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+// Budget application
 public class BudgetApp {
     private Scanner input;
     private Budget myBudget;

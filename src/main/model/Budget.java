@@ -2,7 +2,8 @@ package model;
 
 import java.util.ArrayList;
 
-
+// Represents a budget, having a total budget, total spent ($), remanining budget ($)
+// and a list of expenses.
 public class Budget {
     private Double totalBudget;
     private Double remainingBudget;

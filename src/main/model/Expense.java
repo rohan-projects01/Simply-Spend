@@ -6,6 +6,7 @@ import java.util.List;
 
 import model.exceptions.EmptyDebtorsListException;
 
+// Represents an expense, with a price, date, description, and list of debtors.
 public class Expense {
     private double price;
     private LocalDate date;
