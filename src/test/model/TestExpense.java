@@ -56,12 +56,17 @@ public class TestExpense {
     }
 
     @Test
-    void testPaidByDebtor() throws EmptyDebtorsListException{
+    void testPaidByDebtor() {
         assertEquals(3, testExpense.getDebtors().size());
         assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
         assertEquals("quentin", testDebtors.get(2));
-        testExpense.paidByDebtor("Ben");
+        try {
+            testExpense.paidByDebtor("Ben");
+        } catch (EmptyDebtorsListException e) {
+            fail("EmptyDebtors exception was thrown");
+            e.printStackTrace();
+        }
         assertEquals(2, testExpense.getDebtors().size());
         assertEquals("pranav", testDebtors.get(0));
         assertEquals("quentin", testDebtors.get(1));
