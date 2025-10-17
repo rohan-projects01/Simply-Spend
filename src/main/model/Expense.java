@@ -66,7 +66,7 @@ public class Expense {
 
     // MODIFIES: this
     // EFFECTS: adds a new debtor to the list of debtors on an expense. 
-    public void addDebtor() {
+    public void addDebtor(String name, double amtBorrowed) {
 
     }
 }

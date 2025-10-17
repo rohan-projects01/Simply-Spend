@@ -9,21 +9,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
-
 
 
 public class TestExpense {
     private Expense testExpense;
-    private List<String> testDebtors;
+    private ArrayList<Debtor> testDebtors;
 
     @BeforeEach
-    void runBefore(){
-        testDebtors = new ArrayList<>();
-        testDebtors.add("Ben");
-        testDebtors.add("pranav");
-        testDebtors.add("quentin");
-        testExpense = new Expense(100.0, LocalDate.now(), "Food", testDebtors);
+    void runBefore() {
+        testExpense = new Expense(100.0, LocalDate.now(), "Food");
+        testExpense.addDebtor("Ben", 10.00);
+        testExpense.addDebtor("pranav", 25.05);
+        testExpense.addDebtor("quentin", 11.11);
     }
 
     @Test
