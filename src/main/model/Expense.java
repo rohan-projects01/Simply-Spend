@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import model.exceptions.EmptyDebtorsListException;
 
@@ -11,17 +12,17 @@ public class Expense {
     private double price;
     private LocalDate date;
     private String description;
-    private List<String> debtors;
+    private ArrayList<Debtor> debtors;
 
     
     // REQUIRES: price > 0, date be >= today's date, Length of description name must be > 0.
     // EFFECTS: creates an expense object, with a price, date of purchase, description, and a 
     //          list of debtors.
-    public Expense(Double price,LocalDate date,String description, List<String> debtors) {
+    public Expense(Double price,LocalDate date,String description) {
         this.price = price;
         this.date = date;
         this.description = description;
-        this.debtors = debtors;
+        this.debtors = new ArrayList<>();
     }
 
     public double getPrice() {
@@ -48,19 +49,25 @@ public class Expense {
         this.description = description;
     }
 
-    public List<String> getDebtors(){
+    public List<Debtor> getDebtors(){
         return debtors;
 
     }
 
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
-    public List<String> paidByDebtor(String debtor) throws EmptyDebtorsListException{
+    public List<Debtor> paidByDebtor(String debtor) throws EmptyDebtorsListException{
         if (debtors.isEmpty()){
             throw new EmptyDebtorsListException();
         }
         debtors.remove(debtor);
         return debtors;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a new debtor to the list of debtors on an expense. 
+    public void addDebtor() {
+
     }
 }
  
