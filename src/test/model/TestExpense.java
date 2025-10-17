@@ -13,7 +13,6 @@ import java.util.ArrayList;
 
 public class TestExpense {
     private Expense testExpense;
-    private ArrayList<Debtor> testDebtors;
     private Debtor ben;
     private Debtor pranav;
     private Debtor quentin;
@@ -21,9 +20,9 @@ public class TestExpense {
     @BeforeEach
     void runBefore() {
         testExpense = new Expense(100.0, LocalDate.now(), "Food");
-        Debtor ben = new Debtor("Ben", 10.00);
-        Debtor pranav = new Debtor("pranav", 25.05);
-        Debtor quentin = new Debtor("quentin", 11.11);
+        ben = new Debtor("Ben", 10.00);
+        pranav = new Debtor("pranav", 25.05);
+        quentin = new Debtor("quentin", 11.11);
     }
 
     @Test
@@ -59,12 +58,14 @@ public class TestExpense {
     @Test
     void testPaidByDebtor() {
         testExpense.addDebtor(ben);
+        assertEquals(1, testExpense.getDebtors().size());
         testExpense.addDebtor(pranav);
+        assertEquals(2, testExpense.getDebtors().size());
         testExpense.addDebtor(quentin);
         assertEquals(3, testExpense.getDebtors().size());
-        assertEquals("Ben", testDebtors.get(0));
-        assertEquals("pranav", testDebtors.get(1));
-        assertEquals("quentin", testDebtors.get(2));
+        assertEquals(ben, testExpense.getDebtors().get(0));
+        assertEquals(pranav, testExpense.getDebtors().get(1));
+        assertEquals(quentin, testExpense.getDebtors().get(2));
         try {
             testExpense.paidByDebtor(ben);
             ben.markAsPaid();
@@ -73,8 +74,8 @@ public class TestExpense {
             e.printStackTrace();
         }
         assertEquals(2, testExpense.getDebtors().size());
-        assertEquals("pranav", testDebtors.get(0));
-        assertEquals("quentin", testDebtors.get(1));
+        assertEquals(pranav, testExpense.getDebtors().get(0));
+        assertEquals(quentin, testExpense.getDebtors().get(1));
 
         assertTrue(ben.getPaidStatus());
     }
