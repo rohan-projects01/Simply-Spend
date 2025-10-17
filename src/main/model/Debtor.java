@@ -3,8 +3,9 @@ package model;
 // Represents a debtor with a name, an amount owed, and a paid/not paid status. 
 public class Debtor {
 
-    // EFFECTS: creates a new debtor with a name, and an amtOwed to the user of the budgetApp. 
-    public Debtor(String name, double amtOwed) {
+    // EFFECTS: creates a new debtor with a name, and an amtBorrowed from the user of the budgetApp.
+    // and a false paid status. 
+    public Debtor(String name, double amtBorrowed) {
 
     }
 
@@ -12,7 +13,7 @@ public class Debtor {
         return "";
     }
 
-    public double getAmtOwed() {
+    public double getAmtBorrowed() {
         return 0.0;
     }
 
