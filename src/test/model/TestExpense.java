@@ -14,13 +14,16 @@ import java.util.ArrayList;
 public class TestExpense {
     private Expense testExpense;
     private ArrayList<Debtor> testDebtors;
+    private Debtor ben;
+    private Debtor pranav;
+    private Debtor quentin;
 
     @BeforeEach
     void runBefore() {
         testExpense = new Expense(100.0, LocalDate.now(), "Food");
-        testExpense.addDebtor("Ben", 10.00);
-        testExpense.addDebtor("pranav", 25.05);
-        testExpense.addDebtor("quentin", 11.11);
+        Debtor ben = new Debtor("Ben", 10.00);
+        Debtor pranav = new Debtor("pranav", 25.05);
+        Debtor quentin = new Debtor("quentin", 11.11);
     }
 
     @Test
@@ -28,6 +31,7 @@ public class TestExpense {
         assertEquals(100, testExpense.getPrice());
         assertEquals(LocalDate.now(), testExpense.getDate());
         assertEquals("Food", testExpense.getDescription());
+        assertEquals(new ArrayList<>(), testExpense.getDebtors());
     }
 
     @Test
@@ -54,12 +58,16 @@ public class TestExpense {
 
     @Test
     void testPaidByDebtor() {
+        testExpense.addDebtor(ben);
+        testExpense.addDebtor(pranav);
+        testExpense.addDebtor(quentin);
         assertEquals(3, testExpense.getDebtors().size());
         assertEquals("Ben", testDebtors.get(0));
         assertEquals("pranav", testDebtors.get(1));
         assertEquals("quentin", testDebtors.get(2));
         try {
-            testExpense.paidByDebtor("Ben");
+            testExpense.paidByDebtor(ben);
+            ben.markAsPaid();
         } catch (EmptyDebtorsListException e) {
             fail("EmptyDebtors exception was thrown");
             e.printStackTrace();
@@ -67,6 +75,8 @@ public class TestExpense {
         assertEquals(2, testExpense.getDebtors().size());
         assertEquals("pranav", testDebtors.get(0));
         assertEquals("quentin", testDebtors.get(1));
+
+        assertTrue(ben.getPaidStatus());
     }
 
 
