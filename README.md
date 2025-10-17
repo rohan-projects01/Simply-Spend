@@ -31,6 +31,8 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 - As a user, I want to be able to spit an expense with other payees, and mark the expense as having been paid back.
 
 
+Phase 2 - User stories
 
+- As a user, I want to be able to add a debtor, someone whose expense i paid for, with their name, and exactly how much money they borrowed from me. 
 
   
