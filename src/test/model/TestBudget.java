@@ -13,17 +13,29 @@ public class TestBudget {
     private Budget testBudget;
     private Expense A;
     private Expense B;
-    private List<String> testDebtors;
+    private Debtor ben;
+    private Debtor pranav;
+    private Debtor quentin;
+    private List<Debtor> list;
 
     @BeforeEach
     void runBefore(){
-        testDebtors = new ArrayList<>();
-        testDebtors.add("Ben");
-        testDebtors.add("pranav");
-        testDebtors.add("quentin");
         testBudget = new Budget(1000.0);
-        A = new Expense(100.0, LocalDate.now(), "Food", testDebtors);
-        B = new Expense(150.0, LocalDate.of(2020,01,01), "Rent", testDebtors);
+        A = new Expense(100.0, LocalDate.now(), "Food");
+        B = new Expense(150.0, LocalDate.of(2020,01,01), "Rent");
+        ben = new Debtor("Ben", 10.00);
+        pranav = new Debtor("pranav", 25.05);
+        quentin = new Debtor("quentin", 11.11);
+        A.addDebtor(ben);
+        A.addDebtor(pranav);
+        A.addDebtor(quentin);
+
+        list = new ArrayList<>();
+        list.add(ben);
+        list.add(pranav);
+        list.add(quentin);
+
+
     }
 
     @Test
@@ -41,6 +53,7 @@ public class TestBudget {
         assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
+        assertEquals(list, A.getDebtors());
     }
 
     @Test
@@ -50,6 +63,7 @@ public class TestBudget {
         assertEquals(100, testBudget.getTotalSpent());
         assertEquals(1, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
+        assertEquals(list, A.getDebtors());
 
         testBudget.addExpense(B);
         assertEquals(750, testBudget.getRemainingBudget());
@@ -57,6 +71,7 @@ public class TestBudget {
         assertEquals(2, testBudget.getExpenseList().size());
         assertEquals(A, testBudget.getExpenseList().get(0));
         assertEquals(B, testBudget.getExpenseList().get(1));
+        assertEquals(new ArrayList<>(), B.getDebtors());
     }
 
     @Test
