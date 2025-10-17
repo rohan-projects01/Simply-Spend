@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import model.Budget;
+import model.Debtor;
 import model.Expense;
 import model.exceptions.EmptyDebtorsListException;
 
@@ -19,6 +20,7 @@ public class BudgetApp {
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
+    private Expense myExpense;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -97,8 +99,13 @@ public class BudgetApp {
         String expenseName = expenseName();
         Double expensePrice = expensePrice();
         LocalDate expenseDate = expenseDate();
-        List<String> expenseDebtors = expenseDebtors();
-        Expense myExpense = new Expense(expensePrice, expenseDate, expenseName, expenseDebtors);
+        List<Debtor> expenseDebtors = expenseDebtors();
+        myExpense = new Expense(expensePrice, expenseDate, expenseName);
+
+        for (Debtor debtor : expenseDebtors) {
+            myExpense.addDebtor(debtor);
+        }
+        
         myBudget.addExpense(myExpense);
         System.out.println();
         System.out.println("Your expense has been successfully added! ");
@@ -158,22 +165,30 @@ public class BudgetApp {
     // REQUIRES: names of debtors > 0
     // MODIFIES: Expense
     // EFFECTS: adds debtors to an expense.
-    private List<String> expenseDebtors() {
-        List<String> debtors = new ArrayList<>();
-        String debtor;
+    // needs work need to add money input to this as well, then update the viewing function!!!
+    private List<Debtor> expenseDebtors() {
         boolean keepGoing;
-        System.out.println("Enter the names of your debtors, press enter after each name: ('done' to finish/ if none)");
+        String debtorName;
+        Double debtorAmtBorrowed;
+        List<Debtor> debtors = new ArrayList<>();
+
+        System.out.println("Enter the names of your debtors, and how much they owe you press enter after each name: ('done' to finish/ if none)");
         while (true) {
             do {
-                debtor = input.nextLine();
-                if (debtor.isEmpty()) {
+                debtorName = input.nextLine();
+                debtorAmtBorrowed = input.nextDouble();
+                if (debtorName.isEmpty()) {
                     System.out.println("Invalid name selected: Length must be > 0");
                 }
-            } while (debtor.isEmpty());
-            if (debtor.equalsIgnoreCase("done")) {
+                if (debtorAmtBorrowed == 0) {
+                    System.out.println("AmtBorrowed must be > 0");
+                }
+            } while (debtorName.isEmpty());
+            if (debtorName.equalsIgnoreCase("done")) {
                 break;
             }
-            debtors.add(debtor);
+            Debtor myDebtor = new Debtor(debtorName, debtorAmtBorrowed);
+            debtors.add(myDebtor);
         }
         return debtors;
     }
@@ -238,7 +253,7 @@ public class BudgetApp {
                     break;
                 }
                 try {
-                    chosenExpense.paidByDebtor(debtor);
+                    chosenExpense.paidByDebtor(debtor); //cant take a string, must find the debtor first, make a method for that.
                 } catch (EmptyDebtorsListException e) {
                     System.out.println("There are no debtors left for this expense...");
                    // e.printStackTrace();
