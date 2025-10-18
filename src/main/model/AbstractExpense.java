@@ -53,6 +53,9 @@ public abstract class AbstractExpense implements ExpenseInterface {
     
     }
 
+    // REQUIRES: name length > 0, name is a string.
+    // MODIFIES: this
+    // EFFECTS: gets the name of the expense from the user.
     private static expenseName(Scanner input) {
 
     }
@@ -68,6 +71,6 @@ public abstract class AbstractExpense implements ExpenseInterface {
     private static expenseDebtors(Scanner input) {
 
     }
-    
+
 
 }
