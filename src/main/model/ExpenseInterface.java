@@ -7,4 +7,5 @@ public interface ExpenseInterface {
     LocalDate getDate();
     String getDescription();
     boolean hasDebtors();
+    boolean isRecurring();
 }
