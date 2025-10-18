@@ -56,21 +56,21 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
-    private static expenseName(Scanner input) {
+    private String expenseName(Scanner input) {
 
     }
     
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
-    private static expensePrice(Scanner input) {
+    private double expensePrice(Scanner input) {
 
     }
 
     // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user.
-    private static expenseDate(Scanner input) {
+    private LocalDate expenseDate(Scanner input) {
 
     }
 
@@ -78,7 +78,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // MODIFIES: this
     // EFFECTS: adds debtors to an expense.
     // needs work need to add money input to this as well, then update the viewing function!!!
-    private static expenseDebtors(Scanner input) {
+    private List<Debtor> expenseDebtors(Scanner input) {
 
     }
 
