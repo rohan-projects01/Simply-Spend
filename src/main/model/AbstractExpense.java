@@ -66,7 +66,15 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
     public double expensePrice(Scanner input) {
-
+        double price;
+        do {
+            System.out.println("Enter the price of your expense: ");
+            price = input.nextDouble();
+            if (price <= 0) {
+                System.out.println("Invalid price selected: must be > 0");
+            }
+        } while (price <= 0);
+        return price;
     }
 
     // REQUIRES: the date not be greater than today's date
