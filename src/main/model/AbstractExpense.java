@@ -95,37 +95,6 @@ public abstract class AbstractExpense implements ExpenseInterface {
         return date;
     }
 
-    // REQUIRES: debtors > 0
-    // MODIFIES: this
-    // EFFECTS: adds debtors to an expense.
-    // needs work need to add money input to this as well, then update the viewing function!!!
-    public List<Debtor> expenseDebtors(Scanner input) {
-         boolean keepGoing;
-        String debtorName;
-        Double debtorAmtBorrowed;
-        List<Debtor> debtors = new ArrayList<>();
-
-        System.out.println("Enter the names of your debtors, and how much they owe you press enter after each name: ('done' to finish/ if none)");
-        while (true) {
-            do {
-                debtorName = input.nextLine();
-                debtorAmtBorrowed = input.nextDouble();
-                if (debtorName.isEmpty()) {
-                    System.out.println("Invalid name selected: Length must be > 0");
-                }
-                if (debtorAmtBorrowed == 0) {
-                    System.out.println("AmtBorrowed must be > 0");
-                }
-            } while (debtorName.isEmpty());
-            if (debtorName.equalsIgnoreCase("done")) {
-                break;
-            }
-            Debtor myDebtor = new Debtor(debtorName, debtorAmtBorrowed);
-            debtors.add(myDebtor);
-        }
-        return debtors;
-    }
-
      // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
     private LocalDate stringToDate(String chosenDate) {
         LocalDate date;
