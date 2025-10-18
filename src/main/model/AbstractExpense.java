@@ -3,6 +3,9 @@ package model;
 import java.time.LocalDate;
 
 public abstract class AbstractExpense implements ExpenseInterface {
+    protected double price;
+    protected LocalDate date;
+    protected String description;
 
     @Override
     public LocalDate getDate() {
