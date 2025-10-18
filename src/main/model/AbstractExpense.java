@@ -1,6 +1,9 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 public abstract class AbstractExpense implements ExpenseInterface {
     protected double price;
@@ -41,4 +44,11 @@ public abstract class AbstractExpense implements ExpenseInterface {
     public boolean isRecurring() {
         return isRecurring;
     }
+
+    // MODIFIES: this
+    // EFFECTS: static factory method for subclasses of AbstractExpense to create their own expense objects. 
+    public static Expense createExpense(Scanner input) {
+    
+    }
+
 }
