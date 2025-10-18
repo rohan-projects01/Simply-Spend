@@ -45,18 +45,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
         return isRecurring;
     }
 
-    // MODIFIES: this
-    // EFFECTS: static factory method for subclasses of AbstractExpense to create their own expense objects. 
-    public static Expense createExpense(Scanner input) {
-        System.out.println("Please enter the details of your expense below: ");
-        
-    
-    }
 
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
     private String expenseName(Scanner input) {
+        return "";
 
     }
     
