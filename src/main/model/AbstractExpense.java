@@ -49,22 +49,30 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
-    private String expenseName(Scanner input) {
-        return "";
-
+    public String expenseName(Scanner input) {
+        String name;
+        do {
+            String dummyName = input.nextLine();
+            System.out.println("Enter the name of your expense: ");
+            name = input.nextLine();
+            if (name.isEmpty()) {
+                System.out.println("Invalid name selected: Length must be > 0");
+            }
+        } while (name.isEmpty());
+        return name;
     }
     
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
-    private double expensePrice(Scanner input) {
+    public double expensePrice(Scanner input) {
 
     }
 
     // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user.
-    private LocalDate expenseDate(Scanner input) {
+    public LocalDate expenseDate(Scanner input) {
 
     }
 
@@ -72,7 +80,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // MODIFIES: this
     // EFFECTS: adds debtors to an expense.
     // needs work need to add money input to this as well, then update the viewing function!!!
-    private List<Debtor> expenseDebtors(Scanner input) {
+    public List<Debtor> expenseDebtors(Scanner input) {
 
     }
 
