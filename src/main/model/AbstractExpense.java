@@ -67,6 +67,9 @@ public abstract class AbstractExpense implements ExpenseInterface {
 
     }
 
+    // REQUIRES: the date not be greater than today's date
+    // MODIFIES: this
+    // EFFECTS: gets the date of expense from user.
     private static expenseDate(Scanner input) {
 
     }
