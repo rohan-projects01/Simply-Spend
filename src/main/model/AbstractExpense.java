@@ -9,10 +9,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
     protected boolean hasDebtors;
     protected boolean isRecurring;
 
-    public AbstractExpense(String description, double price, LocalDate date) {
-        this.description = description;
+    public AbstractExpense(double price, LocalDate date, String description, boolean hasDebtors, boolean isRecurring) {
         this.price = price;
         this.date = date;
+        this.description = description;
+        this.hasDebtors = hasDebtors;
+        this.isRecurring = isRecurring;
     }
 
     @Override
@@ -32,6 +34,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
 
     @Override
     public boolean hasDebtors() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean isRecurring() {
         // TODO Auto-generated method stub
         return false;
     }
