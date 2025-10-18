@@ -15,20 +15,17 @@ public abstract class AbstractExpense implements ExpenseInterface {
 
     @Override
     public LocalDate getDate() {
-        // TODO Auto-generated method stub
-        return null;
+        return date;
     }
 
     @Override
     public String getDescription() {
-        // TODO Auto-generated method stub
-        return null;
+        return description;
     }
 
     @Override
     public double getPrice() {
-        // TODO Auto-generated method stub
-        return 0;
+        return price;
     }
 
 
