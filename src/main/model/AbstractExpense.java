@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -123,6 +124,10 @@ public abstract class AbstractExpense implements ExpenseInterface {
             debtors.add(myDebtor);
         }
         return debtors;
+    }
+
+     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
+    private LocalDate stringToDate(String chosenDate) {
     }
 
 
