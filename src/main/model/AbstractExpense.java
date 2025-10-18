@@ -48,7 +48,26 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // MODIFIES: this
     // EFFECTS: static factory method for subclasses of AbstractExpense to create their own expense objects. 
     public static Expense createExpense(Scanner input) {
+        System.out.println("Please enter the details of your expense below: ");
+        
     
     }
+
+    private static expenseName(Scanner input) {
+
+    }
+
+    private static expensePrice(Scanner input) {
+
+    }
+
+    private static expenseDate(Scanner input) {
+
+    }
+
+    private static expenseDebtors(Scanner input) {
+
+    }
+    
 
 }
