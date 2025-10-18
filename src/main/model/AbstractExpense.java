@@ -6,6 +6,8 @@ public abstract class AbstractExpense implements ExpenseInterface {
     protected double price;
     protected LocalDate date;
     protected String description;
+    protected boolean hasDebtors;
+    protected boolean isRecurring;
 
     public AbstractExpense(String description, double price, LocalDate date) {
         this.description = description;
