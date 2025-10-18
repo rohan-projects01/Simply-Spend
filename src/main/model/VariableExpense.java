@@ -10,7 +10,7 @@ public class VariableExpense extends AbstractExpense{
 
     // MODIFIES: this
     // EFFECTS: static factory method to create new VariableExpense object
-    public static VariableExpense createVariableExpense() {
+    public static VariableExpense createVariableExpense(double price, LocalDate date, String description) {
         return null;
     }
 
