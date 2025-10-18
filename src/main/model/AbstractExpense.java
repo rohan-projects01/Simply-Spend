@@ -59,7 +59,10 @@ public abstract class AbstractExpense implements ExpenseInterface {
     private static expenseName(Scanner input) {
 
     }
-
+    
+    // REQUIRES: price > 0
+    // MODIFIES: this
+    // EFFECTS: gets the price of the expense from the user.
     private static expensePrice(Scanner input) {
 
     }
