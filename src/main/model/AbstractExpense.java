@@ -74,6 +74,10 @@ public abstract class AbstractExpense implements ExpenseInterface {
 
     }
 
+    // REQUIRES: debtors > 0
+    // MODIFIES: this
+    // EFFECTS: adds debtors to an expense.
+    // needs work need to add money input to this as well, then update the viewing function!!!
     private static expenseDebtors(Scanner input) {
 
     }
