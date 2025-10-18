@@ -1,5 +1,5 @@
 package model;
 
-public class VariableExpense {
+public class VariableExpense extends AbstractExpense{
 
 }

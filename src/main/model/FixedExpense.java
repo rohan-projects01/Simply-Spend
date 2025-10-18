@@ -1,5 +1,5 @@
 package model;
 
-public class FixedExpense {
+public class FixedExpense extends AbstractExpense {
 
 }
