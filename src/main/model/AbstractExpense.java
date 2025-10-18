@@ -28,5 +28,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
         return price;
     }
 
+    @Override
+    public boolean hasDebtors() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+
 
 }
