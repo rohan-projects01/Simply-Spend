@@ -34,16 +34,11 @@ public abstract class AbstractExpense implements ExpenseInterface {
 
     @Override
     public boolean hasDebtors() {
-        // TODO Auto-generated method stub
-        return false;
+        return hasDebtors;
     }
 
     @Override
     public boolean isRecurring() {
-        // TODO Auto-generated method stub
-        return false;
+        return isRecurring;
     }
-
-
-
 }
