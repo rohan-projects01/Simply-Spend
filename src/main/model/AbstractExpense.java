@@ -2,8 +2,8 @@ package model;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
+//import java.util.ArrayList;
+//import java.util.List;
 import java.util.Scanner;
 
 public abstract class AbstractExpense implements ExpenseInterface {
@@ -13,10 +13,10 @@ public abstract class AbstractExpense implements ExpenseInterface {
     protected boolean hasDebtors;
     protected boolean isRecurring;
 
-    public AbstractExpense(double price, LocalDate date, String description, boolean hasDebtors, boolean isRecurring) {
-        this.price = price;
-        this.date = date;
-        this.description = description;
+    public AbstractExpense(boolean hasDebtors, boolean isRecurring, Scanner input) {
+        this.price = expensePrice(input);
+        this.date = expenseDate(input);
+        this.description = expenseName(input);
         this.hasDebtors = hasDebtors;
         this.isRecurring = isRecurring;
     }
@@ -50,7 +50,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
-    public String expenseName(Scanner input) {
+    private String expenseName(Scanner input) {
         String name;
         do {
             String dummyName = input.nextLine();
@@ -66,7 +66,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
-    public double expensePrice(Scanner input) {
+    private double expensePrice(Scanner input) {
         double price;
         do {
             System.out.println("Enter the price of your expense: ");
@@ -81,7 +81,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user.
-    public LocalDate expenseDate(Scanner input) {
+    private LocalDate expenseDate(Scanner input) {
         LocalDate date;
         String dummyDate = input.nextLine();
         do {
@@ -102,6 +102,4 @@ public abstract class AbstractExpense implements ExpenseInterface {
         date = LocalDate.parse(chosenDate, format);
         return date;
     }
-
-
 }
