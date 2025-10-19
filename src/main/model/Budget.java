@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Budget {
     private Double totalBudget;
     private Double remainingBudget;
-    private ArrayList<Expense> expenseList;
+    private ArrayList<AbstractExpense> expenseList;
     private Double totalSpent;
 
     // REQUIRES: totalBudget > 0.
@@ -24,7 +24,7 @@ public class Budget {
     // MODIFIES: this
     // EFFECTS: adds an expense to the list of expenses, and subtracts its price from remaining budget
     // and adds its price to totalSpent.
-    public void addExpense(Expense expense) {
+    public void addExpense(AbstractExpense expense) {
         expenseList.add(expense);
         remainingBudget -= expense.getPrice();
         totalSpent += expense.getPrice();
