@@ -33,7 +33,7 @@ public class Budget {
     // MODIFIES: this
     // EFFECTS: adds price of expense to remainingBudget.
     // and subtracts its price from totalSpent. 
-    public void removeExpense(Expense expense) {
+    public void removeExpense(AbstractExpense expense) {
         expenseList.remove(expense); 
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
@@ -47,7 +47,7 @@ public class Budget {
         return remainingBudget;
     }
 
-    public ArrayList<Expense> getExpenseList() {
+    public ArrayList<AbstractExpense> getExpenseList() {
         return expenseList;
     }
 

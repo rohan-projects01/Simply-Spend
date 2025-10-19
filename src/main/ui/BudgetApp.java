@@ -3,9 +3,13 @@ package ui;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
+
+import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
 import model.Expense;
+import model.FixedExpense;
+import model.VariableExpense;
 import model.exceptions.EmptyDebtorsListException;
 
 
@@ -20,7 +24,6 @@ public class BudgetApp {
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
-    private Expense myExpense;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -95,23 +98,25 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: logs an expense for the user and adds it to the list of expenses.
     private void logExpense() {
-        System.out.println("Please enter the details of your expense below: ");
-        String expenseName = expenseName();
-        Double expensePrice = expensePrice();
-        LocalDate expenseDate = expenseDate();
-        List<Debtor> expenseDebtors = expenseDebtors();
-        myExpense = new Expense(expensePrice, expenseDate, expenseName);
-
-        for (Debtor debtor : expenseDebtors) {
-            myExpense.addDebtor(debtor);
-        }
+        System.out.println("What type of expense would you like to log? ");
+        System.out.println("\t Variable/Day-to-Day expense: press d ");
+        System.out.println("\t Fixed/Recurring expense: press f ");
+        String expenseType = input.next();
         
-        myBudget.addExpense(myExpense);
-        System.out.println();
+        switch (expenseType) {
+            case "d":
+                myBudget.addExpense(VariableExpense.createVariableExpense(input));
+            case "f":
+                myBudget.addExpense(FixedExpense.createFixedExpense(input));
+            default:
+                System.out.println("Invalid option selected, please choose again: ");
+                break;
+        }
+
         System.out.println("Your expense has been successfully added! ");
         System.out.println("Your total spend is: $" + myBudget.getTotalSpent());
         remainingBudget();
-        System.out.println();
+
     }
 
 //     // REQUIRES: name length > 0, name is a string.
@@ -211,7 +216,7 @@ public class BudgetApp {
 
     // EFFECTS: displays the list of expenses to the user.
     private void viewExpenses() {
-        for (Expense expense : myBudget.getExpenseList()) {
+        for (AbstractExpense expense : myBudget.getExpenseList()) {
             System.out.println();
             System.out.println("Name: " + expense.getDescription());
             System.out.println("Price: $" + expense.getPrice());
@@ -225,7 +230,7 @@ public class BudgetApp {
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
     private void removeExpense() {
-        Expense chosenExpense = findExpense();
+        AbstractExpense chosenExpense = findExpense();
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
@@ -240,7 +245,7 @@ public class BudgetApp {
     // MODIFIES: Expense
     // EFFECTS: removes debtor(s) from the list of debtors of an expese.
     private void paidByDebtor() {
-        Expense chosenExpense = findExpense();
+        AbstractExpense chosenExpense = findExpense();
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
@@ -290,9 +295,9 @@ public class BudgetApp {
     }
 
     // EFFECTS: finds an expense from the list of expenses.
-    private Expense findExpense() {
+    private AbstractExpense findExpense() {
         boolean isFound = false;
-        Iterator<Expense> expensesIterator = myBudget.getExpenseList().iterator();
+        Iterator<AbstractExpense> expensesIterator = myBudget.getExpenseList().iterator();
         viewExpenses();
         System.out.println("Enter the expense details below: ");
         System.out.println("Name: ");
@@ -305,7 +310,7 @@ public class BudgetApp {
         String chosenDate = input.nextLine();
 
         while (expensesIterator.hasNext()) {
-            Expense expense = expensesIterator.next();
+            AbstractExpense expense = expensesIterator.next();
             if (name.equals(expense.getDescription())
                     && price == expense.getPrice()
                     && stringToDate(chosenDate).isEqual(expense.getDate())) {
