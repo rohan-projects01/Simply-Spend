@@ -35,4 +35,6 @@ Phase 2 - User stories
 
 - As a user, I want to be able to add a debtor, someone whose expense i paid for, with their name, and exactly how much money they borrowed from me. 
 
+- As a user, I want to be able to add fixed or recurring expenses that will automatically add themselves to my budget on specified interval (ex: netflix) -> in progress
+
   
