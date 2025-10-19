@@ -7,11 +7,8 @@ import java.util.Scanner;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
-import model.Expense;
 import model.FixedExpense;
 import model.VariableExpense;
-import model.exceptions.EmptyDebtorsListException;
-
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -84,7 +81,7 @@ public class BudgetApp {
                 removeExpense();
                 break;
             case "p":
-                paidByDebtor();
+               // paidByDebtor();
                 break;
             case "q":
                 continueRunning = false;
@@ -119,85 +116,6 @@ public class BudgetApp {
 
     }
 
-//     // REQUIRES: name length > 0, name is a string.
-//     // MODIFIES: this
-//     // EFFECTS: gets the name of the expense from the user.
-    private String expenseName() {
-        String name;
-        do {
-            String dummyName = input.nextLine();
-            System.out.println("Enter the name of your expense: ");
-            name = input.nextLine();
-            if (name.isEmpty()) {
-                System.out.println("Invalid name selected: Length must be > 0");
-            }
-        } while (name.isEmpty());
-        return name;
-   }
-
-    // REQUIRES: price > 0
-    // MODIFIES: this
-    // EFFECTS: gets the price of the expense from the user.
-    private Double expensePrice() {
-        Double price;
-        do {
-            System.out.println("Enter the price of your expense: ");
-            price = input.nextDouble();
-            if (price <= 0) {
-                System.out.println("Invalid price selected: must be > 0");
-            }
-        } while (price <= 0);
-        return price;
-    }
-
-    // REQUIRES: the date not be greater than today's date
-    // MODIFIES: this
-    // EFFECTS: gets the date of expense from user.
-    private LocalDate expenseDate() {
-        LocalDate date;
-        String dummyDate = input.nextLine();
-        do {
-            System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
-            String chosenDate = input.nextLine();
-            date = stringToDate(chosenDate);
-            if (date.isAfter(LocalDate.now())) {
-                System.out.println("Invalid date: cannot be greater than today's date");
-            }
-        } while (date.isAfter(LocalDate.now()));
-        return date;
-    }
-
-    // REQUIRES: names of debtors > 0
-    // MODIFIES: Expense
-    // EFFECTS: adds debtors to an expense.
-    // needs work need to add money input to this as well, then update the viewing function!!!
-    private List<Debtor> expenseDebtors() {
-        boolean keepGoing;
-        String debtorName;
-        Double debtorAmtBorrowed;
-        List<Debtor> debtors = new ArrayList<>();
-
-        System.out.println("Enter the names of your debtors, and how much they owe you press enter after each name: ('done' to finish/ if none)");
-        while (true) {
-            do {
-                debtorName = input.nextLine();
-                debtorAmtBorrowed = input.nextDouble();
-                if (debtorName.isEmpty()) {
-                    System.out.println("Invalid name selected: Length must be > 0");
-                }
-                if (debtorAmtBorrowed == 0) {
-                    System.out.println("AmtBorrowed must be > 0");
-                }
-            } while (debtorName.isEmpty());
-            if (debtorName.equalsIgnoreCase("done")) {
-                break;
-            }
-            Debtor myDebtor = new Debtor(debtorName, debtorAmtBorrowed);
-            debtors.add(myDebtor);
-        }
-        return debtors;
-    }
-
     // REQUIRES: newBudget > 0
     // MODIFIES: this, budget
     // EFFECTS: changes the users budget to a new budget of their choosing.
@@ -217,12 +135,17 @@ public class BudgetApp {
     // EFFECTS: displays the list of expenses to the user.
     private void viewExpenses() {
         for (AbstractExpense expense : myBudget.getExpenseList()) {
-            System.out.println();
-            System.out.println("Name: " + expense.getDescription());
+            System.out.println("\nName: " + expense.getDescription());
             System.out.println("Price: $" + expense.getPrice());
             System.out.println("Date: " + expense.getDate());
-            System.out.println("Debtors: " + expense.getDebtors());
-            System.out.println();
+
+            if (expense instanceof VariableExpense) {
+                VariableExpense variableExpense = (VariableExpense) expense; //type casts from AbstractExpense to VariableExpense...
+                System.out.println("Debtors: " + variableExpense.getDebtors());
+            }
+
+            // modify further for FixedExpense. 
+
         }
     }
 
@@ -244,36 +167,29 @@ public class BudgetApp {
 
     // MODIFIES: Expense
     // EFFECTS: removes debtor(s) from the list of debtors of an expese.
-    private void paidByDebtor() {
-        AbstractExpense chosenExpense = findExpense();
-        if (chosenExpense == null) {
-            System.out.println("The expense you are looking for cannot be found. \n");
-        } else {
-            System.out.println(
-                    "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
-            while (true) {
-                String debtor = input.nextLine();
-                if (debtor.equalsIgnoreCase("done")) {
-                    System.out.println("Debtor(s) removed!");
-                    break;
-                }
-                try {
-                    chosenExpense.paidByDebtor(debtor); //cant take a string, must find the debtor first, make a method for that.
-                } catch (EmptyDebtorsListException e) {
-                    System.out.println("There are no debtors left for this expense...");
-                   // e.printStackTrace();
-                }
-            }
-        }
-    }
+    // private void paidByDebtor() {
+    //     AbstractExpense chosenExpense = findExpense();
 
-    // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
-    private LocalDate stringToDate(String chosenDate) {
-        LocalDate date;
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-        date = LocalDate.parse(chosenDate, format);
-        return date;
-    }
+    //     if (chosenExpense == null) {
+    //         System.out.println("The expense you are looking for cannot be found. \n");
+    //     } else {
+    //         System.out.println(
+    //                 "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
+    //         while (true) {
+    //             String debtor = input.nextLine();
+    //             if (debtor.equalsIgnoreCase("done")) {
+    //                 System.out.println("Debtor(s) removed!");
+    //                 break;
+    //             }
+    //             try {
+    //                 chosenExpense.paidByDebtor(debtor); //cant take a string, must find the debtor first, make a method for that.
+    //             } catch (EmptyDebtorsListException e) {
+    //                 System.out.println("There are no debtors left for this expense...");
+    //                // e.printStackTrace();
+    //             }
+    //         }
+    //     }
+    // }
 
     // EFFECTS: notifies user when budget left falls below a certain amount.
     private void lowBudgetWarning() {
