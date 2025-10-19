@@ -24,15 +24,6 @@ public class VariableExpense extends AbstractExpense{
         return debtors;
     } 
 
-    // MODIFIES: this
-    // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
-    public void paidByDebtor(Debtor debtor) throws EmptyDebtorsListException{
-        if (debtors.isEmpty()){
-            throw new EmptyDebtorsListException();
-        }
-        debtors.remove(debtor);
-    }
-
     // REQUIRES: names of debtors > 0
     // MODIFIES: Expense
     // EFFECTS: adds debtors to an expense.

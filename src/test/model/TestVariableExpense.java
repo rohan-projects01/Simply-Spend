@@ -47,32 +47,4 @@ public class TestVariableExpense {
         assertEquals(3, testVariableExpense.getDebtors().size());
     }
 
-    // test in another method: 
-
-    //  try {
-    //         testVariableExpense.paidByDebtor(ben);
-    //         ben.markAsPaid();
-    //     } catch (EmptyDebtorsListException e) {
-    //         fail("EmptyDebtors exception was thrown");
-    //         e.printStackTrace();
-    //     }
-    //     assertEquals(2, testVariableExpense.getDebtors().size());
-    //     assertEquals(pranav, testVariableExpense.getDebtors().get(0));
-    //     assertEquals(quentin, testVariableExpense.getDebtors().get(1));
-
-    //     assertTrue(ben.getPaidStatus());
-
-    @Test
-    void testPaidByDebtor() {
-
-
-    }
-
-
-    private void addDebtor(Debtor debtor) {
-        if (!debtors.contains(debtor)) {
-            debtors.add(debtor);
-        }
-    }
-
 }
