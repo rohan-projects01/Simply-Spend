@@ -46,7 +46,7 @@ public class VariableExpense extends AbstractExpense{
     // EFFECTS: adds debtors to an expense.
     // needs work need to add money input to this as well, then update the viewing function!!!
     public List<Debtor> expenseDebtors() { 
-
+        return null;
     }
 
 }
