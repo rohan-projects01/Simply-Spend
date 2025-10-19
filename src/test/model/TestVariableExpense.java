@@ -60,4 +60,9 @@ public class TestVariableExpense {
 
     //     assertTrue(ben.getPaidStatus());
 
+    @Test
+    void testPaidByDebtor() {
+        
+    }
+
 }
