@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class TestVariableExpense {
@@ -16,16 +17,21 @@ public class TestVariableExpense {
     private Debtor pranav;
     private Debtor quentin;
     private Scanner input;
+    private List<Debtor> debtors;
 
     
 
     @BeforeEach
     void runBefore() {
-        ben = new Debtor("Ben", 10.00);
-        pranav = new Debtor("pranav", 25.05);
-        quentin = new Debtor("quentin", 11.11);
-        String simulatedInput = "10\n01-01-2000\nbread\n";
+        ben = new Debtor("Ben", 1);
+        pranav = new Debtor("pranav", 2);
+        quentin = new Debtor("quentin", 3);
+        String simulatedInput = "10\n01-01-2000\nbread\nben\n1\npranav\n2\nquentin\n3\n";
         input = new Scanner(simulatedInput);
+        debtors = new ArrayList<>();
+        debtors.add(ben);
+        debtors.add(pranav);
+        debtors.add(quentin);
         
     }
  
@@ -35,13 +41,9 @@ public class TestVariableExpense {
         assertEquals(10, testVariableExpense.getPrice());
         assertEquals(LocalDate.of(2000, 01, 01), testVariableExpense.getDate());
         assertEquals("bread", testVariableExpense.getDescription());
-        assertEquals(new ArrayList<>(), testVariableExpense.getDebtors()); 
+        assertEquals(debtors, testVariableExpense.getDebtors()); 
 
-        testVariableExpense.addDebtor(ben);
-        assertEquals(1, testVariableExpense.getDebtors().size());
-        testVariableExpense.addDebtor(pranav);
-        assertEquals(2, testVariableExpense.getDebtors().size());
-        testVariableExpense.addDebtor(quentin);
+        
 
         assertEquals(3, testVariableExpense.getDebtors().size());
         assertEquals(ben, testVariableExpense.getDebtors().get(0));
