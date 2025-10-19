@@ -53,7 +53,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
     private String expenseName(Scanner input) {
         String name;
         do {
-            String dummyName = input.nextLine();
+           // String dummyName = input.nextLine();
             System.out.println("Enter the name of your expense: ");
             name = input.nextLine();
             if (name.isEmpty()) {
