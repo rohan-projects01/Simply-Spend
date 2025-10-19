@@ -10,7 +10,7 @@ public class VariableExpense extends AbstractExpense{
     private List<Debtor> debtors;
 
     private VariableExpense(Scanner input) {
-        super(true, false, input); // hasDebtors(true) = may or may not have debtors!
+        super(input); // hasDebtors(true) = may or may not have debtors!
         this.debtors = expenseDebtors(input);
     }
 
@@ -19,12 +19,10 @@ public class VariableExpense extends AbstractExpense{
     public static VariableExpense createVariableExpense(Scanner input) {
         return new VariableExpense(input);
     }
-
     
     public List<Debtor> getDebtors(){
         return debtors;
     } 
-    //  - expenseDebtor()
 
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
@@ -34,14 +32,6 @@ public class VariableExpense extends AbstractExpense{
         }
         debtors.remove(debtor);
     }
-
-    // MODIFIES: this
-    // EFFECTS: adds a new debtor to the list of debtors on an expense, unless already in list. 
-    // public void addDebtor(Debtor debtor) {
-    //     if (!debtors.contains(debtor)) {
-    //         debtors.add(debtor);
-    //     }
-    // }
 
     // REQUIRES: names of debtors > 0
     // MODIFIES: Expense

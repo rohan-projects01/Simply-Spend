@@ -10,15 +10,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
     protected double price;
     protected LocalDate date;
     protected String description;
-    protected boolean hasDebtors;
-    protected boolean isRecurring;
 
-    public AbstractExpense(boolean hasDebtors, boolean isRecurring, Scanner input) {
+    public AbstractExpense(Scanner input) {
         this.price = expensePrice(input);
         this.date = expenseDate(input);
         this.description = expenseName(input);
-        this.hasDebtors = hasDebtors;
-        this.isRecurring = isRecurring;
+
     }
 
     @Override
@@ -35,17 +32,6 @@ public abstract class AbstractExpense implements ExpenseInterface {
     public double getPrice() {
         return price;
     }
-
-    @Override
-    public boolean hasDebtors() {
-        return hasDebtors;
-    }
-
-    @Override
-    public boolean isRecurring() {
-        return isRecurring;
-    }
-
 
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
@@ -97,7 +83,7 @@ public abstract class AbstractExpense implements ExpenseInterface {
             if (date.isAfter(LocalDate.now())) {
                 System.out.println("Invalid date: cannot be greater than today's date");
             }
-            
+
         } while (date.isAfter(LocalDate.now()));
         return date;
     }
