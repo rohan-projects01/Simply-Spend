@@ -1,6 +1,5 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -11,7 +10,7 @@ public class VariableExpense extends AbstractExpense{
 
     private VariableExpense(Scanner input) {
         super(true, false, input); // hasDebtors(true) = may or may not have debtors!
-        debtors = new ArrayList<>();
+        this.debtors = expenseDebtors();
     }
 
     // MODIFIES: this
@@ -25,7 +24,6 @@ public class VariableExpense extends AbstractExpense{
         return debtors;
     } 
     //  - expenseDebtor()
-    //  - paidByDebtor()
 
     // MODIFIES: this
     // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
