@@ -3,29 +3,21 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.exceptions.EmptyDebtorsListException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class TestVariableExpense {
     private Scanner input;
-    private Debtor debtorA;
-    private Debtor debtorB;
-    private List<Debtor> debtors;
 
     
 
     @BeforeEach
     void runBefore() {
-        String simulatedInput = "10\n01-01-2000\nbread\nben\n1\npranav\n2\nquentin\n3\ndone\n";
+        String simulatedInput = "0\n10\n01-01-2027\n01-01-2000\n\nbread\nben\n0\n1\npranav\n2\nquentin\n3\ndone\n";
         input = new Scanner(simulatedInput);
-        debtorA = new Debtor("debtorA", 11.11);
-        debtorB = new Debtor("debtorB", 3.1415);
     }
  
     @Test
