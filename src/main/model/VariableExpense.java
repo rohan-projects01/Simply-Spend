@@ -38,4 +38,15 @@ public class VariableExpense extends AbstractExpense{
     // MODIFIES: this
     // EFFECTS: adds a new debtor to the list of debtors on an expense, unless already in list. 
     public void addDebtor(Debtor debtor) {
+
+    }
+
+    // REQUIRES: names of debtors > 0
+    // MODIFIES: Expense
+    // EFFECTS: adds debtors to an expense.
+    // needs work need to add money input to this as well, then update the viewing function!!!
+    public List<Debtor> expenseDebtors() { 
+
+    }
+
 }
