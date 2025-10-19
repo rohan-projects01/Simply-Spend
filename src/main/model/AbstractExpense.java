@@ -53,12 +53,13 @@ public abstract class AbstractExpense implements ExpenseInterface {
     private String expenseName(Scanner input) {
         String name;
         do {
-           // String dummyName = input.nextLine();
             System.out.println("Enter the name of your expense: ");
             name = input.nextLine();
+
             if (name.isEmpty()) {
                 System.out.println("Invalid name selected: Length must be > 0");
             }
+
         } while (name.isEmpty());
         return name;
     }
@@ -68,12 +69,15 @@ public abstract class AbstractExpense implements ExpenseInterface {
     // EFFECTS: gets the price of the expense from the user.
     private double expensePrice(Scanner input) {
         double price;
+
         do {
             System.out.println("Enter the price of your expense: ");
             price = input.nextDouble();
+
             if (price <= 0) {
                 System.out.println("Invalid price selected: must be > 0");
             }
+
         } while (price <= 0);
         return price;
     }
@@ -84,13 +88,16 @@ public abstract class AbstractExpense implements ExpenseInterface {
     private LocalDate expenseDate(Scanner input) {
         LocalDate date;
         String dummyDate = input.nextLine();
+
         do {
             System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
             String chosenDate = input.nextLine();
             date = stringToDate(chosenDate);
+
             if (date.isAfter(LocalDate.now())) {
                 System.out.println("Invalid date: cannot be greater than today's date");
             }
+            
         } while (date.isAfter(LocalDate.now()));
         return date;
     }
