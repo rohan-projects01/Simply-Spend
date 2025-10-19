@@ -9,11 +9,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class TestVariableExpense {
     private Debtor ben;
     private Debtor pranav;
     private Debtor quentin;
+    private Scanner input;
+
     
 
     @BeforeEach
@@ -21,13 +24,16 @@ public class TestVariableExpense {
         ben = new Debtor("Ben", 10.00);
         pranav = new Debtor("pranav", 25.05);
         quentin = new Debtor("quentin", 11.11);
+        String simulatedInput = "10\n01-01-2000\nbread\n";
+        input = new Scanner(simulatedInput);
+        
     }
  
     @Test
     void testCreateVariableExpense() {
-        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(10, LocalDate.now(), "bread");
+        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(input);
         assertEquals(10, testVariableExpense.getPrice());
-        assertEquals(LocalDate.now(), testVariableExpense.getDate());
+        assertEquals(LocalDate.of(2000, 01, 01), testVariableExpense.getDate());
         assertEquals("bread", testVariableExpense.getDescription());
         assertEquals(new ArrayList<>(), testVariableExpense.getDebtors()); 
 
