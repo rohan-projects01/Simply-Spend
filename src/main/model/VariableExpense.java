@@ -49,6 +49,7 @@ public class VariableExpense extends AbstractExpense{
             while (true) {
                 System.out.println("Amt borrowed: ");
                 debtorAmtBorrowed = input.nextDouble();
+                String dummyDebtor = input.nextLine();
 
                 if (debtorAmtBorrowed <= 0) {
                   System.out.println("Invalid amt borrowed");
