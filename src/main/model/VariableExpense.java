@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.exceptions.EmptyDebtorsListException;
+
 public class VariableExpense extends AbstractExpense{
     private List<Debtor> debtors;
 
@@ -23,4 +25,17 @@ public class VariableExpense extends AbstractExpense{
         return null;
     } 
 
+    // Methods to add: 
+    //  - addDebtor()
+    //  - expenseDebtor()
+    //  - paidByDebtor()
+
+    // MODIFIES: this
+    // EFFECTS: removes debtor from list of debtors. Order of debtors does not matter. 
+    public void paidByDebtor(Debtor debtor) throws EmptyDebtorsListException{
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a new debtor to the list of debtors on an expense, unless already in list. 
+    public void addDebtor(Debtor debtor) {
 }
