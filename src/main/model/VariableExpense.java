@@ -17,7 +17,7 @@ public class VariableExpense extends AbstractExpense{
     // MODIFIES: this
     // EFFECTS: static factory method to create new VariableExpense object
     public static VariableExpense createVariableExpense(double price, LocalDate date, String description) {
-        return null;
+        return new VariableExpense(price, date, description, false, false);
     }
 
     // should expenseDebtors() be public or private? --> will only be used by this class. 
