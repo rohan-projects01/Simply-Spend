@@ -38,7 +38,9 @@ public class VariableExpense extends AbstractExpense{
     // MODIFIES: this
     // EFFECTS: adds a new debtor to the list of debtors on an expense, unless already in list. 
     public void addDebtor(Debtor debtor) {
-
+        if (!debtors.contains(debtor)) {
+            debtors.add(debtor);
+        }
     }
 
     // REQUIRES: names of debtors > 0

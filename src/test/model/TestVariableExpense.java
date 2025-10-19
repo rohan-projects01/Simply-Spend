@@ -41,7 +41,7 @@ public class TestVariableExpense {
         assertEquals(ben, testVariableExpense.getDebtors().get(0));
         assertEquals(pranav, testVariableExpense.getDebtors().get(1));
         assertEquals(quentin, testVariableExpense.getDebtors().get(2));
-        
+
         try {
             testVariableExpense.paidByDebtor(ben);
             ben.markAsPaid();
