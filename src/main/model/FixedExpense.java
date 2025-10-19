@@ -1,6 +1,5 @@
 package model;
 
-import java.time.LocalDate;
 import java.util.Scanner;
 
 // Represents a fixed expense that repeats over a certain interval of time. 
