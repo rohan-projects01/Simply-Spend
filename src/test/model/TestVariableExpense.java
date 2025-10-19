@@ -13,10 +13,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class TestVariableExpense {
-    private Debtor ben;
-    private Debtor pranav;
-    private Debtor quentin;
     private Scanner input;
+    private Debtor debtorA;
+    private Debtor debtorB;
+    private List<Debtor> debtors;
 
     
 
@@ -24,6 +24,8 @@ public class TestVariableExpense {
     void runBefore() {
         String simulatedInput = "10\n01-01-2000\nbread\nben\n1\npranav\n2\nquentin\n3\ndone\n";
         input = new Scanner(simulatedInput);
+        debtorA = new Debtor("debtorA", 11.11);
+        debtorB = new Debtor("debtorB", 3.1415);
     }
  
     @Test
@@ -62,7 +64,15 @@ public class TestVariableExpense {
 
     @Test
     void testPaidByDebtor() {
-        
+
+
+    }
+
+
+    private void addDebtor(Debtor debtor) {
+        if (!debtors.contains(debtor)) {
+            debtors.add(debtor);
+        }
     }
 
 }
