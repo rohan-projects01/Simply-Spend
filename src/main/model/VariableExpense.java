@@ -22,7 +22,7 @@ public class VariableExpense extends AbstractExpense{
 
     // should expenseDebtors() be public or private? --> will only be used by this class. 
     public List<Debtor> getDebtors(){
-        return null;
+        return debtors;
     } 
     //  - expenseDebtor()
     //  - paidByDebtor()
