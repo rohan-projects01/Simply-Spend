@@ -16,7 +16,7 @@ public class TestVariableExpense {
 
     @BeforeEach
     void runBefore() {
-        String simulatedInput = "0\n10\n01-01-2027\n01-01-2000\n\nbread\nben\n0\n1\npranav\n2\nquentin\n3\ndone\n";
+        String simulatedInput = "0\n10\n01-01-2027\n01-01-2000\n\nbread\n\nben\n0\n1\npranav\n2\nquentin\n3\ndone\n";
         input = new Scanner(simulatedInput);
     }
  
