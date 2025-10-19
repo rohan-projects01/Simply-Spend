@@ -17,22 +17,13 @@ public class TestVariableExpense {
     private Debtor pranav;
     private Debtor quentin;
     private Scanner input;
-    private List<Debtor> debtors;
 
     
 
     @BeforeEach
     void runBefore() {
-        ben = new Debtor("Ben", 1);
-        pranav = new Debtor("pranav", 2);
-        quentin = new Debtor("quentin", 3);
-        String simulatedInput = "10\n01-01-2000\nbread\nben\n1\npranav\n2\nquentin\n3\n";
+        String simulatedInput = "10\n01-01-2000\nbread\nben\n1\npranav\n2\nquentin\n3\ndone\n";
         input = new Scanner(simulatedInput);
-        debtors = new ArrayList<>();
-        debtors.add(ben);
-        debtors.add(pranav);
-        debtors.add(quentin);
-        
     }
  
     @Test
@@ -41,27 +32,32 @@ public class TestVariableExpense {
         assertEquals(10, testVariableExpense.getPrice());
         assertEquals(LocalDate.of(2000, 01, 01), testVariableExpense.getDate());
         assertEquals("bread", testVariableExpense.getDescription());
-        assertEquals(debtors, testVariableExpense.getDebtors()); 
 
+        assertEquals("ben", testVariableExpense.getDebtors().get(0).getName());
+        assertEquals(1, testVariableExpense.getDebtors().get(0).getAmtBorrowed());
+
+        assertEquals("pranav", testVariableExpense.getDebtors().get(1).getName());
+        assertEquals(2, testVariableExpense.getDebtors().get(1).getAmtBorrowed());
+
+        assertEquals("quentin", testVariableExpense.getDebtors().get(2).getName());
+        assertEquals(3, testVariableExpense.getDebtors().get(2).getAmtBorrowed());
         
-
         assertEquals(3, testVariableExpense.getDebtors().size());
-        assertEquals(ben, testVariableExpense.getDebtors().get(0));
-        assertEquals(pranav, testVariableExpense.getDebtors().get(1));
-        assertEquals(quentin, testVariableExpense.getDebtors().get(2));
-
-        try {
-            testVariableExpense.paidByDebtor(ben);
-            ben.markAsPaid();
-        } catch (EmptyDebtorsListException e) {
-            fail("EmptyDebtors exception was thrown");
-            e.printStackTrace();
-        }
-        assertEquals(2, testVariableExpense.getDebtors().size());
-        assertEquals(pranav, testVariableExpense.getDebtors().get(0));
-        assertEquals(quentin, testVariableExpense.getDebtors().get(1));
-
-        assertTrue(ben.getPaidStatus());
     }
+
+    // test in another method: 
+
+    //  try {
+    //         testVariableExpense.paidByDebtor(ben);
+    //         ben.markAsPaid();
+    //     } catch (EmptyDebtorsListException e) {
+    //         fail("EmptyDebtors exception was thrown");
+    //         e.printStackTrace();
+    //     }
+    //     assertEquals(2, testVariableExpense.getDebtors().size());
+    //     assertEquals(pranav, testVariableExpense.getDebtors().get(0));
+    //     assertEquals(quentin, testVariableExpense.getDebtors().get(1));
+
+    //     assertTrue(ben.getPaidStatus());
 
 }
