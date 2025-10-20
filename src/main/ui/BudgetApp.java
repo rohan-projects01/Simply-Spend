@@ -138,7 +138,7 @@ public class BudgetApp {
             System.out.println("Date: " + expense.getDate());
 
             if (expense instanceof VariableExpense) {
-                VariableExpense variableExpense = (VariableExpense) expense; //type casts from AbstractExpense to VariableExpense...
+                VariableExpense variableExpense = (VariableExpense) expense; 
                 for (Debtor debtor : variableExpense.getDebtors()) {
                     System.out.println("Debtor Name: " + debtor.getName());
                     System.out.println("Amt Borrowed: $" + debtor.getAmtBorrowed() + "\n");
@@ -182,7 +182,7 @@ public class BudgetApp {
                     System.out.println("Debtor(s) removed!");
                     break;
                 }
-                VariableExpense variableExpense = (VariableExpense) chosenExpense; //chosenExpense will always be a VariableExpense!
+                VariableExpense variableExpense = (VariableExpense) chosenExpense; 
                 Debtor chosenDebtor = variableExpense.findDebtor(debtorName);
                 variableExpense.getDebtors().remove(chosenDebtor);   
             }

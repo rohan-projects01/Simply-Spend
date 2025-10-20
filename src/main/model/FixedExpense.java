@@ -13,7 +13,7 @@ public class FixedExpense extends AbstractExpense {
     // MODIFIES: this
     // EFFECTS: static factory method for consructor for FixedExpense.
     public static FixedExpense createFixedExpense(Scanner input) {
-       return null;
+        return null;
     }
 
     

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class VariableExpense extends AbstractExpense{
+public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
     private VariableExpense(Scanner input) {
@@ -18,7 +18,7 @@ public class VariableExpense extends AbstractExpense{
         return new VariableExpense(input);
     }
     
-    public List<Debtor> getDebtors(){
+    public List<Debtor> getDebtors() {
         return debtors;
     } 
 
@@ -26,34 +26,29 @@ public class VariableExpense extends AbstractExpense{
     // MODIFIES: Expense
     // EFFECTS: adds debtors to an expense.
     // needs work need to add money input to this as well, then update the viewing function!!!
+    @SuppressWarnings("methodlength")
     private List<Debtor> expenseDebtors(Scanner input) { 
         String debtorName;
         Double debtorAmtBorrowed;
         List<Debtor> debtors = new ArrayList<>();
-
-        System.out.println("Enter the names of your debtors, and how much they owe you press enter after each name: ('done' to finish/ if none)");
-
+        System.out.println("Enter debtor names & Amt owed, press enter after each: ('done' to finish/ if none)");
         while (true) {
             System.out.println("Debtor Name: ");
             debtorName = input.nextLine();
-
             if (debtorName.equalsIgnoreCase("done")) {
                 break;
             }
-
             if (debtorName.isEmpty()) {
                 System.out.println("Name length must be > 0");
                 continue;
             }
-
             while (true) {
                 System.out.println("Amt borrowed: ");
                 debtorAmtBorrowed = input.nextDouble();
                 String dummyDebtor = input.nextLine();
-
                 if (debtorAmtBorrowed <= 0) {
-                  System.out.println("Invalid amt borrowed");
-                  continue;
+                    System.out.println("Invalid amt borrowed");
+                    continue;
                 } else {
                     break;
                 }
