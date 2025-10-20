@@ -37,4 +37,9 @@ Phase 2 - User stories
 
 - As a user, I want to be able to add fixed or recurring expenses that will automatically add themselves to my budget on specified interval (ex: netflix) -> in progress
 
+- As a user, I want to be able to save my budget file. -> in progress
+
+- As a user, I want to be able to reload my budget file and continue adding expenses. -> in progress
+
+
   
