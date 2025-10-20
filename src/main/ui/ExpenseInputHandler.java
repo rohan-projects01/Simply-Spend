@@ -1,9 +1,12 @@
 package ui;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import model.AbstractExpense;
+import model.Debtor;
 
 // represents an input handler, gets all user details needed to create an expense, 
 public class ExpenseInputHandler {
@@ -16,7 +19,7 @@ public class ExpenseInputHandler {
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
-    public String expenseName(Scanner input) {
+    public String expenseName() {
         String name;
         do {
             System.out.println("Enter the name of your expense: ");
@@ -33,7 +36,7 @@ public class ExpenseInputHandler {
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
-    public double expensePrice(Scanner input) {
+    public double expensePrice() {
         double price;
 
         do {
@@ -51,7 +54,7 @@ public class ExpenseInputHandler {
     // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user.
-    public LocalDate expenseDate(Scanner input) {
+    public LocalDate expenseDate() {
         LocalDate date;
         String dummyDate = input.nextLine();
 
@@ -66,6 +69,42 @@ public class ExpenseInputHandler {
 
         } while (date.isAfter(LocalDate.now()));
         return date;
+    }
+
+    // REQUIRES: names of debtors > 0
+    // MODIFIES: Expense
+    // EFFECTS: adds debtors to an expense.
+    // needs work need to add money input to this as well, then update the viewing function!!!
+    @SuppressWarnings("methodlength")
+    public List<Debtor> expenseDebtors() { 
+        String debtorName;
+        Double debtorAmtBorrowed;
+        List<Debtor> debtors = new ArrayList<>();
+        System.out.println("Enter debtor names & Amt owed, press enter after each: ('done' to finish/ if none)");
+        while (true) {
+            System.out.println("Debtor Name: ");
+            debtorName = input.nextLine();
+            if (debtorName.equalsIgnoreCase("done")) {
+                break;
+            }
+            if (debtorName.isEmpty()) {
+                System.out.println("Name length must be > 0");
+                continue;
+            }
+            while (true) {
+                System.out.println("Amt borrowed: ");
+                debtorAmtBorrowed = input.nextDouble();
+                String dummyDebtor = input.nextLine();
+                if (debtorAmtBorrowed <= 0) {
+                    System.out.println("Invalid amt borrowed");
+                    continue;
+                } else {
+                    break;
+                }
+            }
+            debtors.add(new Debtor(debtorName, debtorAmtBorrowed));
+        }
+        return debtors;
     }
 
 }
