@@ -77,7 +77,7 @@ public class BudgetApp {
                 removeExpense();
                 break;
             case "p":
-               // paidByDebtor(); --> fix! 
+                paidByDebtor();  
                 break;
             case "q":
                 continueRunning = false;
