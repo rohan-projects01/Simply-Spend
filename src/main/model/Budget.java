@@ -16,9 +16,8 @@ public class Budget {
     public Budget(Double totalBudget) {
         this.totalBudget = totalBudget;
         remainingBudget = this.totalBudget;
-        expenseList = new ArrayList<>();
+        this.expenseList = new ArrayList<>();
         totalSpent = 0.0;
-
     }
 
     // MODIFIES: this
