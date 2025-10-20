@@ -5,15 +5,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class TestBudget {
     private Budget testBudget;
-    private VariableExpense A;
-    private VariableExpense B;
     private Scanner input1;
     private Scanner input2;
     private VariableExpense testVariableExpense1;
