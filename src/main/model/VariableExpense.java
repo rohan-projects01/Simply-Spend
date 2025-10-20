@@ -64,7 +64,12 @@ public class VariableExpense extends AbstractExpense{
     }
 
     // EFFECTS: finds and returns chosen debtor from list of debtors, returns null otherwise. 
-    public static Debtor findDebtor(String debtorName) {
+    public  Debtor findDebtor(String debtorName) {
+        for (Debtor debtor : debtors) {
+            if (debtor.getName().equals(debtorName)) {
+                return debtor;
+            }
+        }
         return null;
 
     }
