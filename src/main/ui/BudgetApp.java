@@ -177,8 +177,8 @@ public class BudgetApp {
                     System.out.println("Debtor(s) removed!");
                     break;
                 }
-                Debtor chosenDebtor = VariableExpense.findDebtor(debtorName);
                 VariableExpense variableExpense = (VariableExpense) chosenExpense; //chosenExpense will always be a VariableExpense!
+                Debtor chosenDebtor = variableExpense.findDebtor(debtorName);
                 variableExpense.getDebtors().remove(chosenDebtor);   
             }
         }
