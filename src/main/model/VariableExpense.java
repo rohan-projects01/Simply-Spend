@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+// represents a variable of day-to-day expense. Typically something that is not purchased repeatedly over the same time interval. 
 public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 

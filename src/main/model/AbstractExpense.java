@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 //import java.util.List;
 import java.util.Scanner;
 
+// represents an abstract expense, with description, price, and date.
 public abstract class AbstractExpense implements ExpenseInterface {
     protected double price;
     protected LocalDate date;
