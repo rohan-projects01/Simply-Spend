@@ -39,4 +39,11 @@ public class TestVariableExpense {
         assertEquals(3, testVariableExpense.getDebtors().size());
     }
 
+    @Test
+    void testFindDebtor() {
+        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(input);
+        assertEquals("ben", VariableExpense.findDebtor("ben").getName());
+        assertNull(VariableExpense.findDebtor("debtorA"));
+    }
+
 }
