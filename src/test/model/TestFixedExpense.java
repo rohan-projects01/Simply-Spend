@@ -7,9 +7,5 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestFixedExpense {
 
-    @Test
-    void testCreateFixedExpense() {
-
-    }
 
 }
