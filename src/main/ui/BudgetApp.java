@@ -1,7 +1,5 @@
 package ui;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 import model.AbstractExpense;
@@ -10,9 +8,7 @@ import model.Debtor;
 import model.FixedExpense;
 import model.VariableExpense;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 
 // Budget application
 public class BudgetApp {
@@ -81,7 +77,7 @@ public class BudgetApp {
                 removeExpense();
                 break;
             case "p":
-               // paidByDebtor();
+               // paidByDebtor(); --> fix! 
                 break;
             case "q":
                 continueRunning = false;
@@ -166,30 +162,27 @@ public class BudgetApp {
     }
 
     // MODIFIES: Expense
-    // EFFECTS: removes debtor(s) from the list of debtors of an expese.
-    // private void paidByDebtor() {
-    //     AbstractExpense chosenExpense = findExpense();
+    // EFFECTS: removes debtor(s) from the list of debtors of an expense.
+    private void paidByDebtor() {
+        AbstractExpense chosenExpense = findExpense();
 
-    //     if (chosenExpense == null) {
-    //         System.out.println("The expense you are looking for cannot be found. \n");
-    //     } else {
-    //         System.out.println(
-    //                 "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
-    //         while (true) {
-    //             String debtor = input.nextLine();
-    //             if (debtor.equalsIgnoreCase("done")) {
-    //                 System.out.println("Debtor(s) removed!");
-    //                 break;
-    //             }
-    //             try {
-    //                 chosenExpense.paidByDebtor(debtor); //cant take a string, must find the debtor first, make a method for that.
-    //             } catch (EmptyDebtorsListException e) {
-    //                 System.out.println("There are no debtors left for this expense...");
-    //                // e.printStackTrace();
-    //             }
-    //         }
-    //     }
-    // }
+        if (chosenExpense == null) {
+            System.out.println("The expense you are looking for cannot be found. \n");
+        } else {
+            System.out.println(
+                    "Enter names of the debtor(s) who have paid, press enter after each name: ('done' to finish)");
+            while (true) {
+                String debtorName = input.nextLine();
+                if (debtorName.equalsIgnoreCase("done")) {
+                    System.out.println("Debtor(s) removed!");
+                    break;
+                }
+                Debtor chosenDebtor = VariableExpense.findDebtor(debtorName);
+                VariableExpense variableExpense = (VariableExpense) chosenExpense; //chosenExpense will always be a VariableExpense!
+                variableExpense.getDebtors().remove(chosenDebtor);   
+            }
+        }
+    }
 
     // EFFECTS: notifies user when budget left falls below a certain amount.
     private void lowBudgetWarning() {
@@ -229,7 +222,7 @@ public class BudgetApp {
             AbstractExpense expense = expensesIterator.next();
             if (name.equals(expense.getDescription())
                     && price == expense.getPrice()
-                    && stringToDate(chosenDate).isEqual(expense.getDate())) {
+                    && AbstractExpense.stringToDate(chosenDate).isEqual(expense.getDate())) {
                 isFound = true;
                 return expense;
             }
