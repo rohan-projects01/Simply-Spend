@@ -139,7 +139,10 @@ public class BudgetApp {
 
             if (expense instanceof VariableExpense) {
                 VariableExpense variableExpense = (VariableExpense) expense; //type casts from AbstractExpense to VariableExpense...
-                System.out.println("Debtors: " + variableExpense.getDebtors());
+                for (Debtor debtor : variableExpense.getDebtors()) {
+                    System.out.println("Debtor Name: " + debtor.getName());
+                    System.out.println("Amt Borrowed: $" + debtor.getAmtBorrowed() + "\n");
+                }
             }
 
             // modify further for FixedExpense. 
