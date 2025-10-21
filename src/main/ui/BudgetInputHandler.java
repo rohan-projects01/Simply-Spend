@@ -1,5 +1,9 @@
 package ui;
+import java.time.LocalDate;
+import java.util.Iterator;
 import java.util.Scanner;
+
+import model.AbstractExpense;
 
 
 
@@ -7,9 +11,11 @@ import java.util.Scanner;
 // add/remove/find expenses in a budget. 
 public class BudgetInputHandler {
     private Scanner input;
+    private ExpenseInputHandler expenseInputHandler;
 
-    public BudgetInputHandler(Scanner input) {
+    public BudgetInputHandler(Scanner input, ExpenseInputHandler expenseInputHandler) {
         this.input = input;
+        this.expenseInputHandler = expenseInputHandler;
     }
 
     public double getTotalBudget() {
@@ -29,6 +35,26 @@ public class BudgetInputHandler {
             System.out.println("Budget must be > 0");
         }
         return newBudget;
+    }
+
+    // EFFECTS: finds an expense from the list of expenses.
+    public AbstractExpense findExpense() {
+        Iterator<AbstractExpense> expensesIterator = BudgetApp.getBudget().getExpenseList().iterator();
+
+        System.out.println("Enter the expense details below: ");
+        String name = expenseInputHandler.getExpenseName();
+        double price = expenseInputHandler.getExpensePrice();
+        LocalDate date = expenseInputHandler.getExpenseDate();
+
+        while (expensesIterator.hasNext()) {
+            AbstractExpense expense = expensesIterator.next();
+            if (name.equals(expense.getDescription())
+                    && price == expense.getPrice()
+                    && date.isEqual(expense.getDate())) {
+                return expense;
+            }
+        }
+        return null;
     }
    
 }
