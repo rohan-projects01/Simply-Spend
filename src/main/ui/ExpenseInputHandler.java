@@ -23,6 +23,7 @@ public class ExpenseInputHandler {
         String name;
         do {
             System.out.println("Enter the name of your expense: ");
+            String dummyName = input.nextLine();
             name = input.nextLine();
 
             if (name.isEmpty()) {
