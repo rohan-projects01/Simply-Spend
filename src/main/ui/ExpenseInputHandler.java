@@ -1,6 +1,7 @@
 package ui;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -62,7 +63,7 @@ public class ExpenseInputHandler {
         do {
             System.out.println("Enter the purchase date of your expense: (DD-MM-YYYY) ");
             String chosenDate = input.nextLine();
-            date = AbstractExpense.stringToDate(chosenDate);
+            date = stringToDate(chosenDate);
 
             if (date.isAfter(LocalDate.now())) {
                 System.out.println("Invalid date: cannot be greater than today's date");
@@ -109,4 +110,11 @@ public class ExpenseInputHandler {
         return debtors;
     }
 
+    // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
+    private LocalDate stringToDate(String chosenDate) {
+        LocalDate date;
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        date = LocalDate.parse(chosenDate, format);
+        return date;
+    }
 }
