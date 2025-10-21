@@ -156,16 +156,8 @@ public class BudgetApp {
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
     private void removeExpense() {
-        AbstractExpense chosenExpense = findExpense();
-        if (chosenExpense == null) {
-            System.out.println("The expense you are looking for cannot be found. \n");
-        } else {
-            budget.removeExpense(chosenExpense);
-            System.out.println("Expense successfully removed!");
-            System.out.println("Your new total spent is: $" + budget.getTotalSpent());
-            remainingBudget();
-
-        }
+        budgetInputHandler.removeExpense();
+        remainingBudget();
     }
 
     // MODIFIES: Expense
