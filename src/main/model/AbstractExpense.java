@@ -34,12 +34,4 @@ public abstract class AbstractExpense implements ExpenseInterface {
         return price;
     }
 
-
-     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
-    public static LocalDate stringToDate(String chosenDate) {
-        LocalDate date;
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-        date = LocalDate.parse(chosenDate, format);
-        return date;
-    }
 }
