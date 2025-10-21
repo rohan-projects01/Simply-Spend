@@ -15,7 +15,7 @@ import java.util.List;
 // Budget application
 public class BudgetApp {
     private Scanner input;
-    private Budget budget;
+    private static Budget budget;
     private boolean continueRunning;
     private Double warningAmt;
     private ExpenseInputHandler expenseInputHandler;
@@ -31,7 +31,7 @@ public class BudgetApp {
     private void runBudgetApp() {
         input = new Scanner(System.in);
         expenseInputHandler = new ExpenseInputHandler(input);
-        budgetInputHandler = new BudgetInputHandler(input);
+        budgetInputHandler = new BudgetInputHandler(input, expenseInputHandler);
 
         System.out.println("Welcome to Simply Spend!");
         budget = new Budget(budgetInputHandler.getTotalBudget());
@@ -213,22 +213,12 @@ public class BudgetApp {
 
     // EFFECTS: finds an expense from the list of expenses.
     private AbstractExpense findExpense() {
-        Iterator<AbstractExpense> expensesIterator = budget.getExpenseList().iterator();
         viewExpenses();
-        System.out.println("Enter the expense details below: ");
-        String name = expenseInputHandler.getExpenseName();
-        double price = expenseInputHandler.getExpensePrice();
-        LocalDate date = expenseInputHandler.getExpenseDate();
+        return budgetInputHandler.findExpense();
+    }
 
-        while (expensesIterator.hasNext()) {
-            AbstractExpense expense = expensesIterator.next();
-            if (name.equals(expense.getDescription())
-                    && price == expense.getPrice()
-                    && date.isEqual(expense.getDate())) {
-                return expense;
-            }
-        }
-        return null;
+    public static Budget getBudget() {
+        return budget;
     }
 
 }
