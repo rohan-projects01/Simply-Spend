@@ -9,7 +9,6 @@ import model.FixedExpense;
 import model.VariableExpense;
 
 import java.time.LocalDate;
-import java.util.Iterator;
 import java.util.List;
 
 // Budget application
@@ -217,6 +216,7 @@ public class BudgetApp {
         return budgetInputHandler.findExpense();
     }
 
+    // returns the budget object created by the user when running budgetApp. 
     public static Budget getBudget() {
         return budget;
     }
