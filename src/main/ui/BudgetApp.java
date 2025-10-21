@@ -99,10 +99,10 @@ public class BudgetApp {
         System.out.println("\t Fixed/Recurring expense: press f ");
         String expenseType = input.next();
 
-        String name = expenseInputHandler.expenseName();
-        double price = expenseInputHandler.expensePrice();
-        LocalDate date = expenseInputHandler.expenseDate();
-        List<Debtor> debtors = expenseInputHandler.expenseDebtors();
+        String name = expenseInputHandler.getExpenseName();
+        double price = expenseInputHandler.getExpensePrice();
+        LocalDate date = expenseInputHandler.getExpenseDate();
+        List<Debtor> debtors = expenseInputHandler.getExpenseDebtors();
         
         switch (expenseType) {
             case "d":
@@ -216,9 +216,9 @@ public class BudgetApp {
         Iterator<AbstractExpense> expensesIterator = budget.getExpenseList().iterator();
         viewExpenses();
         System.out.println("Enter the expense details below: ");
-        String name = expenseInputHandler.expenseName();
-        double price = expenseInputHandler.expensePrice();
-        LocalDate date = expenseInputHandler.expenseDate();
+        String name = expenseInputHandler.getExpenseName();
+        double price = expenseInputHandler.getExpensePrice();
+        LocalDate date = expenseInputHandler.getExpenseDate();
 
         while (expensesIterator.hasNext()) {
             AbstractExpense expense = expensesIterator.next();

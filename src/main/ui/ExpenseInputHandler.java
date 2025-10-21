@@ -20,7 +20,7 @@ public class ExpenseInputHandler {
     // REQUIRES: name length > 0, name is a string.
     // MODIFIES: this
     // EFFECTS: gets the name of the expense from the user.
-    public String expenseName() {
+    public String getExpenseName() {
         String name;
         do {
             System.out.println("Enter the name of your expense: ");
@@ -38,7 +38,7 @@ public class ExpenseInputHandler {
     // REQUIRES: price > 0
     // MODIFIES: this
     // EFFECTS: gets the price of the expense from the user.
-    public double expensePrice() {
+    public double getExpensePrice() {
         double price;
 
         do {
@@ -56,7 +56,7 @@ public class ExpenseInputHandler {
     // REQUIRES: the date not be greater than today's date
     // MODIFIES: this
     // EFFECTS: gets the date of expense from user.
-    public LocalDate expenseDate() {
+    public LocalDate getExpenseDate() {
         LocalDate date;
         String dummyDate = input.nextLine();
 
@@ -78,7 +78,7 @@ public class ExpenseInputHandler {
     // EFFECTS: adds debtors to an expense.
     // needs work need to add money input to this as well, then update the viewing function!!!
     @SuppressWarnings("methodlength")
-    public List<Debtor> expenseDebtors() { 
+    public List<Debtor> getExpenseDebtors() { 
         String debtorName;
         Double debtorAmtBorrowed;
         List<Debtor> debtors = new ArrayList<>();
