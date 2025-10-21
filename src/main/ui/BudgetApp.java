@@ -224,11 +224,13 @@ public class BudgetApp {
         viewExpenses();
         System.out.println("Enter the expense details below: ");
         System.out.println("Name: ");
+        @SuppressWarnings("unused") // surspressed warning here. The dummyValue is needed!
         String dummyName = input.nextLine();
         String name = input.nextLine();
         System.out.println("Price: ");
         Double price = input.nextDouble();
         System.out.println("Date: (DD-MM-YYYY)");
+        @SuppressWarnings("unused") // surspressed warning here. The dummyValue is needed!
         String dummyDate = input.nextLine();
         String chosenDate = input.nextLine();
 
