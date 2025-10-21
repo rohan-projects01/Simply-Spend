@@ -110,7 +110,7 @@ public class BudgetApp {
                 myBudget.addExpense(VariableExpense.createVariableExpense(price, date, name, debtors));
                 break;
             case "f":
-                myBudget.addExpense(FixedExpense.createFixedExpense(input));
+                myBudget.addExpense(FixedExpense.createFixedExpense(price, date, name));
                 break;
             default:
                 System.out.println("Invalid option selected, please choose again: ");
