@@ -37,6 +37,7 @@ public class BudgetInputHandler {
         return newBudget;
     }
 
+
     // EFFECTS: finds an expense from the list of expenses.
     public AbstractExpense findExpense() {
         Iterator<AbstractExpense> expensesIterator = BudgetApp.getBudget().getExpenseList().iterator();
