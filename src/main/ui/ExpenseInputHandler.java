@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import model.AbstractExpense;
 import model.Debtor;
 
 // represents an input handler, gets all user details needed to create an expense, 
