@@ -15,11 +15,11 @@ import java.util.List;
 // Budget application
 public class BudgetApp {
     private Scanner input;
-    private Budget myBudget;
-    private Double totalBudget;
+    private Budget budget;
     private boolean continueRunning;
     private Double warningAmt;
     private ExpenseInputHandler expenseInputHandler;
+    private BudgetInputHandler budgetInputHandler;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -31,12 +31,11 @@ public class BudgetApp {
     private void runBudgetApp() {
         input = new Scanner(System.in);
         expenseInputHandler = new ExpenseInputHandler(input);
+        budgetInputHandler = new BudgetInputHandler(input);
+
         System.out.println("Welcome to Simply Spend!");
-        System.out.println("Please set your total budget: ");
-        totalBudget = input.nextDouble();
-        myBudget = new Budget(totalBudget);
-        System.out.println("Please set your Low Budget Warning amount: $");
-        warningAmt = input.nextDouble();
+        budget = new Budget(budgetInputHandler.getTotalBudget());
+        warningAmt = budgetInputHandler.getWarningAmt();
 
         continueRunning = true;
 
@@ -72,7 +71,7 @@ public class BudgetApp {
                 viewExpenses();
                 break;
             case "b":
-                System.out.println("Your total budget is : $" + myBudget.getTotalBudget() + "\n");
+                System.out.println("Your total budget is : $" + budget.getTotalBudget() + "\n");
                 break;
             case "e":
                 editBudget();
@@ -107,10 +106,10 @@ public class BudgetApp {
         
         switch (expenseType) {
             case "d":
-                myBudget.addExpense(VariableExpense.createVariableExpense(price, date, name, debtors));
+                budget.addExpense(VariableExpense.createVariableExpense(price, date, name, debtors));
                 break;
             case "f":
-                myBudget.addExpense(FixedExpense.createFixedExpense(price, date, name));
+                budget.addExpense(FixedExpense.createFixedExpense(price, date, name));
                 break;
             default:
                 System.out.println("Invalid option selected, please choose again: ");
@@ -118,7 +117,7 @@ public class BudgetApp {
         }
 
         System.out.println("Your expense has been successfully added! ");
-        System.out.println("Your total spend is: $" + myBudget.getTotalSpent());
+        System.out.println("Your total spend is: $" + budget.getTotalSpent());
         remainingBudget();
 
     }
@@ -127,21 +126,16 @@ public class BudgetApp {
     // MODIFIES: this, budget
     // EFFECTS: changes the users budget to a new budget of their choosing.
     private void editBudget() {
-        System.out.println("Your current total budget is: " + myBudget.getTotalBudget());
+        System.out.println("Your current total budget is: " + budget.getTotalBudget());
         remainingBudget();
-        System.out.println("Enter your new budget below: ");
-        Double newBudget = input.nextDouble();
-        while (newBudget <= 0) {
-            System.out.println("Budget must be > 0");
-        }
-        myBudget.setTotalBudget(newBudget);
-        System.out.println("Your new total budget is: $" + myBudget.getTotalBudget());
+        budget.setTotalBudget(budgetInputHandler.getNewBudget());
+        System.out.println("Your new total budget is: $" + budget.getTotalBudget());
         remainingBudget();
     }
 
     // EFFECTS: displays the list of expenses to the user.
     private void viewExpenses() {
-        for (AbstractExpense expense : myBudget.getExpenseList()) {
+        for (AbstractExpense expense : budget.getExpenseList()) {
             System.out.println("\nName: " + expense.getDescription());
             System.out.println("Price: $" + expense.getPrice());
             System.out.println("Date: " + expense.getDate());
@@ -167,9 +161,9 @@ public class BudgetApp {
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
-            myBudget.removeExpense(chosenExpense);
+            budget.removeExpense(chosenExpense);
             System.out.println("Expense successfully removed!");
-            System.out.println("Your new total spent is: $" + myBudget.getTotalSpent());
+            System.out.println("Your new total spent is: $" + budget.getTotalSpent());
             remainingBudget();
 
         }
@@ -200,7 +194,7 @@ public class BudgetApp {
 
     // EFFECTS: notifies user when budget left falls below a certain amount.
     private void lowBudgetWarning() {
-        if (myBudget.getRemainingBudget() <= warningAmt) {
+        if (budget.getRemainingBudget() <= warningAmt) {
             System.out.println("Your budget has fallen below $" + warningAmt);
             remainingBudget();
         }
@@ -209,37 +203,28 @@ public class BudgetApp {
     // EFFECTS: gets the remaining budget left, and checks if user is over budget or
     // not.
     private void remainingBudget() {
-        if (myBudget.getRemainingBudget() < 0) {
-            System.out.println("You have gone over budget by: $" + -myBudget.getRemainingBudget() + "\n");
+        if (budget.getRemainingBudget() < 0) {
+            System.out.println("You have gone over budget by: $" + -budget.getRemainingBudget() + "\n");
         } else {
-            System.out.println("Your remaining budget is: $" + myBudget.getRemainingBudget() + "\n");
+            System.out.println("Your remaining budget is: $" + budget.getRemainingBudget() + "\n");
         }
 
     }
 
     // EFFECTS: finds an expense from the list of expenses.
     private AbstractExpense findExpense() {
-        boolean isFound = false;
-        Iterator<AbstractExpense> expensesIterator = myBudget.getExpenseList().iterator();
+        Iterator<AbstractExpense> expensesIterator = budget.getExpenseList().iterator();
         viewExpenses();
         System.out.println("Enter the expense details below: ");
-        System.out.println("Name: ");
-        @SuppressWarnings("unused") // surspressed warning here. The dummyValue is needed!
-        String dummyName = input.nextLine();
-        String name = input.nextLine();
-        System.out.println("Price: ");
-        Double price = input.nextDouble();
-        System.out.println("Date: (DD-MM-YYYY)");
-        @SuppressWarnings("unused") // surspressed warning here. The dummyValue is needed!
-        String dummyDate = input.nextLine();
-        String chosenDate = input.nextLine();
+        String name = expenseInputHandler.expenseName();
+        double price = expenseInputHandler.expensePrice();
+        LocalDate date = expenseInputHandler.expenseDate();
 
         while (expensesIterator.hasNext()) {
             AbstractExpense expense = expensesIterator.next();
             if (name.equals(expense.getDescription())
                     && price == expense.getPrice()
-                    && AbstractExpense.stringToDate(chosenDate).isEqual(expense.getDate())) {
-                isFound = true;
+                    && date.isEqual(expense.getDate())) {
                 return expense;
             }
         }
