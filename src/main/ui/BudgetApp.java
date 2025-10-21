@@ -19,7 +19,7 @@ public class BudgetApp {
     private Double totalBudget;
     private boolean continueRunning;
     private Double warningAmt;
-    private ExpenseInputHandler inputHandler;
+    private ExpenseInputHandler expenseInputHandler;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -30,7 +30,7 @@ public class BudgetApp {
     // EFFECTS: processes the user's input and lets them set an initial budget.
     private void runBudgetApp() {
         input = new Scanner(System.in);
-        inputHandler = new ExpenseInputHandler(input);
+        expenseInputHandler = new ExpenseInputHandler(input);
         System.out.println("Welcome to Simply Spend!");
         System.out.println("Please set your total budget: ");
         totalBudget = input.nextDouble();
@@ -100,10 +100,10 @@ public class BudgetApp {
         System.out.println("\t Fixed/Recurring expense: press f ");
         String expenseType = input.next();
 
-        String name = inputHandler.expenseName();
-        double price = inputHandler.expensePrice();
-        LocalDate date = inputHandler.expenseDate();
-        List<Debtor> debtors = inputHandler.expenseDebtors();
+        String name = expenseInputHandler.expenseName();
+        double price = expenseInputHandler.expensePrice();
+        LocalDate date = expenseInputHandler.expenseDate();
+        List<Debtor> debtors = expenseInputHandler.expenseDebtors();
         
         switch (expenseType) {
             case "d":
