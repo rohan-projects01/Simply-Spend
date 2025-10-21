@@ -14,8 +14,6 @@ public class TestVariableExpense {
     private Debtor pranav;
     private Debtor quentin;
     private ArrayList<Debtor> list;
-    private VariableExpense A;
-    private VariableExpense B;
 
     
 
