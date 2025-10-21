@@ -7,41 +7,53 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
-import java.util.Scanner;
+import java.util.ArrayList;
 
 public class TestVariableExpense {
-    private Scanner input;
+    private Debtor ben;
+    private Debtor pranav;
+    private Debtor quentin;
+    private ArrayList<Debtor> list;
+    private VariableExpense A;
+    private VariableExpense B;
 
     
 
     @BeforeEach
     void runBefore() {
-        String simulatedInput = "0\n10\n01-01-2027\n01-01-2000\n\nbread\n\nben\n0\n1\npranav\n2\nquentin\n3\ndone\n";
-        input = new Scanner(simulatedInput);
+        ben = new Debtor("ben", 10.00);
+        pranav = new Debtor("pranav", 25.05);
+        quentin = new Debtor("quentin", 11.11);
+
+        list = new ArrayList<>();
+        list.add(ben);
+        list.add(pranav);
+        list.add(quentin);
+
     }
  
     @Test
     void testCreateVariableExpense() {
-        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(input);
+        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(10.00, LocalDate.of(2000, 01, 01), "bread", list);
         assertEquals(10, testVariableExpense.getPrice());
         assertEquals(LocalDate.of(2000, 01, 01), testVariableExpense.getDate());
         assertEquals("bread", testVariableExpense.getDescription());
 
         assertEquals("ben", testVariableExpense.getDebtors().get(0).getName());
-        assertEquals(1, testVariableExpense.getDebtors().get(0).getAmtBorrowed());
+        assertEquals(10, testVariableExpense.getDebtors().get(0).getAmtBorrowed());
 
         assertEquals("pranav", testVariableExpense.getDebtors().get(1).getName());
-        assertEquals(2, testVariableExpense.getDebtors().get(1).getAmtBorrowed());
+        assertEquals(25.05, testVariableExpense.getDebtors().get(1).getAmtBorrowed());
 
         assertEquals("quentin", testVariableExpense.getDebtors().get(2).getName());
-        assertEquals(3, testVariableExpense.getDebtors().get(2).getAmtBorrowed());
+        assertEquals(11.11, testVariableExpense.getDebtors().get(2).getAmtBorrowed());
         
         assertEquals(3, testVariableExpense.getDebtors().size());
     }
 
     @Test
     void testFindDebtor() {
-        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(input);
+        VariableExpense testVariableExpense = VariableExpense.createVariableExpense(100.00, LocalDate.now(), "bread", list);
         assertEquals("ben", testVariableExpense.findDebtor("ben").getName());
         assertNull(testVariableExpense.findDebtor("debtorA"));
     }
