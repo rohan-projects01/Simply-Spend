@@ -103,7 +103,6 @@ public class JsonReader {
     private void addDebtor(VariableExpense ve, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         double amtBorrowed = jsonObject.getDouble("amtBorrowed");
-        boolean paidStatus = jsonObject.getBoolean("paidStatus");
 
         Debtor debtor = new Debtor(name, amtBorrowed);
         ve.addDebtor(debtor);
