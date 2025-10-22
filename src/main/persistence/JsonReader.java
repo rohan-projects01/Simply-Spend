@@ -21,7 +21,9 @@ public class JsonReader {
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
     public Budget read() throws IOException {
-        return null;
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseBudget(jsonObject);
 
     }
 
