@@ -16,7 +16,7 @@ import model.Debtor;
 public class TestJsonReader extends TestJson {
 
     @Test
-    void testReaderNonExistentFile() {
+    public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             Budget b = reader.read();
@@ -27,7 +27,7 @@ public class TestJsonReader extends TestJson {
     }
 
     @Test
-    void testReaderEmptyBudget() {
+    public void testReaderEmptyBudget() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyBudget.json");
         try {
             Budget b = reader.read();
@@ -40,7 +40,7 @@ public class TestJsonReader extends TestJson {
     }
 
     @Test
-    void testReaderGeneralBudget() {
+    public void testReaderGeneralBudget() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralBudget.json");
         Debtor ben = new Debtor("ben", 10.00);
         Debtor pranav = new Debtor("pranav", 25.05);

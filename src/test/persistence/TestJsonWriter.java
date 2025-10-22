@@ -19,7 +19,7 @@ import model.VariableExpense;
 public class TestJsonWriter extends TestJson {
 
     @Test
-    void testWriterInvalidFile() {
+    public void testWriterInvalidFile() {
         try {
             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
             writer.open();
@@ -30,7 +30,7 @@ public class TestJsonWriter extends TestJson {
     }
 
     @Test
-    void testWriterEmptyBudget() {
+    public void testWriterEmptyBudget() {
         try {
             Budget b = new Budget(1000.0);
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyBudget.json");
@@ -50,7 +50,7 @@ public class TestJsonWriter extends TestJson {
     }
 
     @Test
-    void testWriterGeneralBudget() {
+    public void testWriterGeneralBudget() {
         try {
             Budget b = new Budget(1000.0);
             Debtor ben = new Debtor("ben", 10.00);
