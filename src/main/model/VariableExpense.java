@@ -46,16 +46,18 @@ public class VariableExpense extends AbstractExpense {
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        return super.toJson();
+        JSONObject json = super.toJson();
+        json.put("debtors", debtorsToJson());
+        return json;
     }
 
     // returns debtors in this expense as a JSON array
     private JSONArray debtorsToJson() {
-        return null;
-    }
+        JSONArray jsonArray = new JSONArray();
 
-    
-
-    
+        for (Debtor d : debtors) {
+            jsonArray.put(d.toJson());
+        }
+        return jsonArray;
+    } 
 }
