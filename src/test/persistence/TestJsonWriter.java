@@ -42,6 +42,7 @@ public class TestJsonWriter extends TestJson {
             b = reader.read();
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(0.0, b.getTotalSpent());
+            assertEquals(0.0, b.getRemainingBudget());
             assertEquals(0, b.getExpenses().size());
 
         } catch (IOException e) {
@@ -72,10 +73,11 @@ public class TestJsonWriter extends TestJson {
             JsonReader reader = new JsonReader("./data/testWriterGeneralBudget.json");
             b = reader.read();
             assertEquals(1000.0, b.getTotalBudget());
-            assertEquals(0.0, b.getTotalSpent());
+            assertEquals(115.15, b.getTotalSpent());
+            assertEquals(884.85, b.getRemainingBudget());
             assertEquals(2, b.getExpenses().size());
             List<AbstractExpense> expenses = b.getExpenses();
-            checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, expenses.get(0));
+            checkVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list, expenses.get(0));
             checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), expenses.get(1));
             
         } catch (IOException e) {
