@@ -12,10 +12,11 @@ import model.VariableExpense;
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class TestJson {
-    protected void checkVariableExpense(double price, LocalDate date, String description, List<Debtor> debtors, AbstractExpense asbtractExpense) {
+    protected void checkVariableExpense(double price, LocalDate date, String description, List<Debtor> debtors, String type, AbstractExpense asbtractExpense) {
         assertEquals(price, asbtractExpense.getPrice());
         assertEquals(date, asbtractExpense.getDate());
         assertEquals(description, asbtractExpense.getDescription());
+        assertEquals(type, asbtractExpense.getType());
         
         if (asbtractExpense instanceof VariableExpense) {
             VariableExpense variableExpense = (VariableExpense) asbtractExpense;
