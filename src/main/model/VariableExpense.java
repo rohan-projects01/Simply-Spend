@@ -12,7 +12,7 @@ public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
     private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
-        super(price, date, description); 
+        super(price, date, description, "Variable"); 
         this.debtors = debtors;
     }
 

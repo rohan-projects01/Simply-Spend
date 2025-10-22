@@ -36,6 +36,7 @@ public class TestVariableExpense {
         assertEquals(10, testVariableExpense.getPrice());
         assertEquals(LocalDate.of(2000, 01, 01), testVariableExpense.getDate());
         assertEquals("bread", testVariableExpense.getDescription());
+        assertEquals("Variable", testVariableExpense.getType());
 
         assertEquals("ben", testVariableExpense.getDebtors().get(0).getName());
         assertEquals(10, testVariableExpense.getDebtors().get(0).getAmtBorrowed());

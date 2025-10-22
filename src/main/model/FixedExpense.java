@@ -6,7 +6,7 @@ import java.time.LocalDate;
 public class FixedExpense extends AbstractExpense {
 
     private FixedExpense(double price, LocalDate date, String description) {
-        super(price, date, description);
+        super(price, date, description, "Fixed");
         // add a recurrance method here...
     }
 
