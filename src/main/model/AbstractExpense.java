@@ -37,7 +37,7 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
         return price;
     }
 
-    public string getType() {
+    public String getType() {
         return type;
     }
 
