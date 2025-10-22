@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 
 // represents a variable of day-to-day expense. Typically something that is not purchased repeatedly over the same time interval. 
+// with an already set list of debtors by the time the object is created!
 public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
@@ -41,7 +42,6 @@ public class VariableExpense extends AbstractExpense {
     // EFFECTS: adds a debtor to the list of debtors
     public void addDebtor(Debtor debtor) {
         debtors.add(debtor);
-
     }
 
     @Override
