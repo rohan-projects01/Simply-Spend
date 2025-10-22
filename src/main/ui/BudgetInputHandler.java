@@ -45,11 +45,15 @@ public class BudgetInputHandler {
         System.out.println("What type of expense would you like to log? ");
         System.out.println("\t Variable/Day-to-Day expense: press d ");
         System.out.println("\t Fixed/Recurring expense: press f ");
-        String chosenType = input.next();
+        String chosenType;
 
-
-    
-
+        do {
+            chosenType = input.next();
+            if (!chosenType.equals("d") || !chosenType.equals("f")) {
+                System.out.println("Error: choose valid option");
+            }
+        } while (!chosenType.equals("d") || !chosenType.equals("f"));
+        return chosenType;
     }
 
 
