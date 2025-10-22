@@ -1,6 +1,7 @@
 package persistence;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.*;
+
 
 import java.io.IOException;
 
@@ -32,14 +33,18 @@ public class TestJsonWriter extends TestJson {
             writer.write(b);
             writer.close();
 
-            JsonReader = new JsonReader()
+            JsonReader reader = new JsonReader("./data/testWriterEmptyBudget.json");
+            b = reader.read();
+            assertEquals(1000.0, b.getTotalBudget());
+            assertEquals(0.0, b.getTotalSpent());
+            assertEquals(0, b.getExpenseList().size());
             
         } catch (IOException e) {
            fail("IOException should not have been thrown...");
         }
-
     }
 
+    
     @Test
     void testWriterGeneralBudget() {}
 
