@@ -37,10 +37,16 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
         return price;
     }
 
+    public string getType() {
+        return type;
+    }
+
     @Override
     public JSONObject toJson() {
         // TODO Auto-generated method stub
         return null;
     }
+
+
 
 }
