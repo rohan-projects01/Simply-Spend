@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -14,6 +15,7 @@ import org.json.JSONObject;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
+import model.FixedExpense;
 import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
@@ -74,31 +76,37 @@ public class JsonReader {
         String description = jsonObject.getString("description");
         double price = jsonObject.getDouble("price");
         LocalDate date = LocalDate.parse(jsonObject.getString("date"));
-        VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, null);
-        addDebtors(ve, jsonObject);
-        b.addExpense(ve);
-    }
 
-    // MODIFES: expense
-    // EFFECTS: parses debtors from JSONObject and adds it to Expense.
-    private void addDebtors(AbstractExpense e, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("debtors");
-
-        for (Object json : jsonArray) {
-            JSONObject nextDebtor = (JSONObject) json;
-            addDebtor(e, nextDebtor);
+        if (type.equalsIgnoreCase("Variable")) {
+            VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, null);
+            addDebtors(ve, jsonObject);
+            b.addExpense(ve);
+        } else {
+            FixedExpense fe = FixedExpense.createFixedExpense(price, date, description);
+            b.addExpense(fe);
         }
     }
 
-    private void addDebtor(AbstractExpense ve, JSONObject jsonObject) {
+    // MODIFIES: VariableExpense
+    // EFFECTS: parses debtors from JSON object and adds it to Expense
+    private void addDebtors(VariableExpense ve, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("debtors");
+
+        for (Object json :jsonArray) {
+            JSONObject nextDebtor = (JSONObject) json;
+            addDebtor(ve, nextDebtor);
+        }
+    }
+
+    // MODIFIES: VariableExpense
+    // EFFECTS: parses a debtor from JSON object and adds it to VariableExpense
+    private void addDebtor(VariableExpense ve, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         double amtBorrowed = jsonObject.getDouble("amtBorrowed");
         boolean paidStatus = jsonObject.getBoolean("paidStatus");
+
         Debtor debtor = new Debtor(name, amtBorrowed);
-       
-
+        ve.addDebtor(debtor);
     }
-
-
 
 }
