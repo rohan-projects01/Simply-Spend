@@ -42,7 +42,7 @@ public class TestJsonWriter extends TestJson {
             b = reader.read();
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(0.0, b.getTotalSpent());
-            assertEquals(0.0, b.getRemainingBudget());
+            assertEquals(1000.0, b.getRemainingBudget());
             assertEquals(0, b.getExpenses().size());
 
         } catch (IOException e) {
