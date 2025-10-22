@@ -8,7 +8,7 @@ import model.AbstractExpense;
 
 
 // represents an input handler, gets all user details needed to create an budget.
-// Handles user inputs only!
+// Handles user inputs related to the user's budget. 
 public class BudgetInputHandler {
     private Scanner input;
     private ExpenseInputHandler expenseInputHandler;
@@ -49,10 +49,10 @@ public class BudgetInputHandler {
 
         do {
             chosenType = input.next();
-            if (!chosenType.equals("d") || !chosenType.equals("f")) {
+            if (!chosenType.equals("d") && !chosenType.equals("f")) {
                 System.out.println("Error: choose valid option");
             }
-        } while (!chosenType.equals("d") || !chosenType.equals("f"));
+        } while (!chosenType.equals("d") && !chosenType.equals("f"));
         return chosenType;
     }
 

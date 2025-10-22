@@ -11,7 +11,7 @@ import model.VariableExpense;
 import java.time.LocalDate;
 import java.util.List;
 
-// Budget application
+// Budget application, should only handle I/O
 public class BudgetApp {
     private Scanner input;
     private static Budget budget;
@@ -92,19 +92,16 @@ public class BudgetApp {
 
     // MODIFIES: this
     // EFFECTS: logs an expense for the user and adds it to the list of expenses.
+    // TODO
     private void logExpense() {
-        System.out.println("What type of expense would you like to log? ");
-        System.out.println("\t Variable/Day-to-Day expense: press d ");
-        System.out.println("\t Fixed/Recurring expense: press f ");
-        String expenseType = input.next();
-
+        String expenseType = budgetInputHandler.getExpenseType();
         String name = expenseInputHandler.getExpenseName();
         double price = expenseInputHandler.getExpensePrice();
         LocalDate date = expenseInputHandler.getExpenseDate();
-        List<Debtor> debtors = expenseInputHandler.getExpenseDebtors();
         
         switch (expenseType) {
             case "d":
+                List<Debtor> debtors = expenseInputHandler.getExpenseDebtors();
                 budget.addExpense(VariableExpense.createVariableExpense(price, date, name, debtors));
                 break;
             case "f":
@@ -114,11 +111,9 @@ public class BudgetApp {
                 System.out.println("Invalid option selected, please choose again: ");
                 break;
         }
-
         System.out.println("Your expense has been successfully added! ");
         System.out.println("Your total spend is: $" + budget.getTotalSpent());
         remainingBudget();
-
     }
 
     // REQUIRES: newBudget > 0
@@ -154,7 +149,7 @@ public class BudgetApp {
 
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
-    // values.
+    // values. TODO
     private void removeExpense() {
         budgetInputHandler.removeExpense();
         remainingBudget();
@@ -162,6 +157,7 @@ public class BudgetApp {
 
     // MODIFIES: Expense
     // EFFECTS: removes debtor(s) from the list of debtors of an expense.
+    // update this?
     private void paidByDebtor() {
         AbstractExpense chosenExpense = findExpense();
 
@@ -202,12 +198,13 @@ public class BudgetApp {
 
     }
 
-    // EFFECTS: finds an expense from the list of expenses.
+    // EFFECTS: finds an expense from the list of expenses. TODO
     private AbstractExpense findExpense() {
         viewExpenses();
         return budgetInputHandler.findExpense();
     }
 
+    // WILL BECOME REDUNDANT SOON...
     // returns the budget object created by the user when running budgetApp. 
     public static Budget getBudget() {
         return budget;
