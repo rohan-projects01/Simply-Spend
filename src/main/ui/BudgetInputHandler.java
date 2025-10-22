@@ -7,11 +7,12 @@ import model.AbstractExpense;
 
 
 
-// represents an input handler, gets all user details needed to create an budget, and 
-// add/remove/find expenses in a budget. 
+// represents an input handler, gets all user details needed to create an budget.
+// Handles user inputs only!
 public class BudgetInputHandler {
     private Scanner input;
     private ExpenseInputHandler expenseInputHandler;
+
 
     public BudgetInputHandler(Scanner input, ExpenseInputHandler expenseInputHandler) {
         this.input = input;
@@ -30,12 +31,27 @@ public class BudgetInputHandler {
 
     public double getNewBudget() {
         System.out.println("Enter your new budget below: ");
-        double newBudget = input.nextDouble();
-        while (newBudget <= 0) {
-            System.out.println("Budget must be > 0");
-        }
+        double newBudget;
+        do {
+            newBudget = input.nextDouble();
+            if (newBudget <= 0) {
+                System.out.println("Budget must be > 0");
+            }
+        } while (newBudget <= 0);
         return newBudget;
     }
+
+    public String getExpenseType() {
+        System.out.println("What type of expense would you like to log? ");
+        System.out.println("\t Variable/Day-to-Day expense: press d ");
+        System.out.println("\t Fixed/Recurring expense: press f ");
+        String chosenType = input.next();
+
+
+    
+
+    }
+
 
 
     // EFFECTS: finds an expense from the list of expenses.
@@ -72,5 +88,6 @@ public class BudgetInputHandler {
 
         }
     }
+
    
 }
