@@ -2,12 +2,17 @@ package persistence;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Test;
 
+import model.AbstractExpense;
 import model.Budget;
+import model.Debtor;
+import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
@@ -38,14 +43,45 @@ public class TestJsonWriter extends TestJson {
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(0.0, b.getTotalSpent());
             assertEquals(0, b.getExpenseList().size());
-            
+
         } catch (IOException e) {
-           fail("IOException should not have been thrown...");
+            fail("IOException should not have been thrown...");
         }
     }
 
-    
     @Test
-    void testWriterGeneralBudget() {}
+    void testWriterGeneralBudget() {
+        try {
+            Budget b = new Budget(1000.0);
+            Debtor ben = new Debtor("ben", 10.00);
+            Debtor pranav = new Debtor("pranav", 25.05);
+            Debtor quentin = new Debtor("quentin", 11.11);
+
+            List<Debtor> list = new ArrayList<>();
+            list.add(ben);
+            list.add(pranav);
+            list.add(quentin);
+
+            b.addExpense(VariableExpense.createVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list));
+            b.addExpense(VariableExpense.createVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>()));
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralBudget.json");
+            writer.open();
+            writer.write(b);
+            writer.close();
+
+            JsonReader reader = new JsonReader("./data/testWriterGeneralBudget.json");
+            b = reader.read();
+            assertEquals(1000.0, b.getTotalBudget());
+            assertEquals(0.0, b.getTotalSpent());
+            assertEquals(2, b.getExpenseList().size());
+            List<AbstractExpense> expenses = b.getExpenseList();
+            checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, expenses.get(0));
+            checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), expenses.get(1));
+            
+        } catch (IOException e) {
+            fail("IOException should not have been thrown...");
+        }
+
+    }
 
 }
