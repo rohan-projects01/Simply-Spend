@@ -11,10 +11,11 @@ import model.Budget;
 
 // Represents a reader that reads Budget from JSON data stored in file
 public class JsonReader {
+    private String source;
 
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
-
+        this.source = source;
     } 
 
     // EFFECTS: reads budget from file and returns it;
