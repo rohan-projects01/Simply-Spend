@@ -9,7 +9,7 @@ public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
     private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
-        super(price, date, description); // hasDebtors(true) = may or may not have debtors!
+        super(price, date, description); 
         this.debtors = debtors;
     }
 
