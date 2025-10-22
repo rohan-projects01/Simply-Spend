@@ -28,7 +28,7 @@ public class JsonReader {
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
         this.source = source;
-    } 
+    }
 
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
@@ -39,7 +39,7 @@ public class JsonReader {
 
     }
 
-     // EFFECTS: reads source file as string and returns it
+    // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
 
@@ -50,7 +50,7 @@ public class JsonReader {
 
     }
 
-     // EFFECTS: parses budget from JSON object and returns it 
+    // EFFECTS: parses budget from JSON object and returns it
     private Budget parseBudget(JSONObject jsonObject) {
         double totalBudget = jsonObject.getDouble("totalBudget");
         Budget b = new Budget(totalBudget);
@@ -59,7 +59,7 @@ public class JsonReader {
     }
 
     // MODIFIES: Budget
-    // EFFECTS: parses expenses from JSON object and adds them to Budget 
+    // EFFECTS: parses expenses from JSON object and adds them to Budget
     private void addExpenses(Budget b, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("expenses");
         for (Object json : jsonArray) {
@@ -92,7 +92,7 @@ public class JsonReader {
     private void addDebtors(VariableExpense ve, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("debtors");
 
-        for (Object json :jsonArray) {
+        for (Object json : jsonArray) {
             JSONObject nextDebtor = (JSONObject) json;
             addDebtor(ve, nextDebtor);
         }

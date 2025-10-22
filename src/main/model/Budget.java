@@ -69,13 +69,17 @@ public class Budget implements Writable {
         json.put("totalBudget", totalBudget);
         json.put("totalSpent", totalSpent);
         json.put("remainingBudget", remainingBudget);
-        json.put("expenses", expenses);
+        json.put("expenses", expensesToJson());
         return json;
     }
 
     // EFFECTS: returns expenses in this budget as a JSON array
     private JSONArray expensesToJson() {
-        return null;
+        JSONArray jsonArray = new JSONArray();
 
+        for (AbstractExpense e : expenses) {
+            jsonArray.put(e.toJson());
+        }
+        return jsonArray;
     }
 }
