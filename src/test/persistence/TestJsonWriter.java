@@ -42,7 +42,7 @@ public class TestJsonWriter extends TestJson {
             b = reader.read();
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(0.0, b.getTotalSpent());
-            assertEquals(0, b.getExpenseList().size());
+            assertEquals(0, b.getExpenses().size());
 
         } catch (IOException e) {
             fail("IOException should not have been thrown...");
@@ -73,8 +73,8 @@ public class TestJsonWriter extends TestJson {
             b = reader.read();
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(0.0, b.getTotalSpent());
-            assertEquals(2, b.getExpenseList().size());
-            List<AbstractExpense> expenses = b.getExpenseList();
+            assertEquals(2, b.getExpenses().size());
+            List<AbstractExpense> expenses = b.getExpenses();
             checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, expenses.get(0));
             checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), expenses.get(1));
             

@@ -39,7 +39,7 @@ public class TestBudget {
     void testConstructor(){
         assertEquals(1000, testBudget.getTotalBudget());
         assertEquals(1000, testBudget.getRemainingBudget());
-        assertEquals(0, testBudget.getExpenseList().size());
+        assertEquals(0, testBudget.getExpenses().size());
         assertEquals(0, testBudget.getTotalSpent());
     }
 
@@ -48,8 +48,8 @@ public class TestBudget {
         testBudget.addExpense(A);
         assertEquals(900, testBudget.getRemainingBudget());
         assertEquals(100, testBudget.getTotalSpent());
-        assertEquals(1, testBudget.getExpenseList().size());
-        assertEquals(A, testBudget.getExpenseList().get(0));
+        assertEquals(1, testBudget.getExpenses().size());
+        assertEquals(A, testBudget.getExpenses().get(0));
         assertEquals("Ben", A.getDebtors().get(0).getName());
         assertEquals(10.0, A.getDebtors().get(0).getAmtBorrowed());
         assertEquals("pranav", A.getDebtors().get(1).getName());
@@ -66,9 +66,9 @@ public class TestBudget {
         testBudget.addExpense(B);
         assertEquals(750, testBudget.getRemainingBudget());
         assertEquals(250, testBudget.getTotalSpent());
-        assertEquals(2, testBudget.getExpenseList().size());
-        assertEquals(A, testBudget.getExpenseList().get(0));
-        assertEquals(B, testBudget.getExpenseList().get(1));
+        assertEquals(2, testBudget.getExpenses().size());
+        assertEquals(A, testBudget.getExpenses().get(0));
+        assertEquals(B, testBudget.getExpenses().get(1));
     }
 
     @Test

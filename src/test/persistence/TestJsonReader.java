@@ -33,7 +33,7 @@ public class TestJsonReader extends TestJson {
             Budget b = reader.read();
             assertEquals(1000, b.getTotalBudget());
             assertEquals(0, b.getTotalSpent());
-            assertEquals(0, b.getExpenseList().size());
+            assertEquals(0, b.getExpenses().size());
         } catch (Exception e) {
             fail("Couldn't read from file");
         }
@@ -54,7 +54,7 @@ public class TestJsonReader extends TestJson {
             Budget b = reader.read();
             assertEquals(1000, b.getTotalBudget());
             assertEquals(25.15, b.getTotalSpent());
-            List<AbstractExpense> expenses = b.getExpenseList();
+            List<AbstractExpense> expenses = b.getExpenses();
             assertEquals(2, expenses.size());
             checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, expenses.get(0));
             checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), expenses.get(1));

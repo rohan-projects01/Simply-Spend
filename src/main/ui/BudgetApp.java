@@ -129,7 +129,7 @@ public class BudgetApp {
 
     // EFFECTS: displays the list of expenses to the user.
     private void viewExpenses() {
-        for (AbstractExpense expense : budget.getExpenseList()) {
+        for (AbstractExpense expense : budget.getExpenses()) {
             System.out.println("\nName: " + expense.getDescription());
             System.out.println("Price: $" + expense.getPrice());
             System.out.println("Date: " + expense.getDate());

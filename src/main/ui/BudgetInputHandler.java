@@ -60,7 +60,7 @@ public class BudgetInputHandler {
 
     // EFFECTS: finds an expense from the list of expenses.
     public AbstractExpense findExpense() {
-        Iterator<AbstractExpense> expensesIterator = BudgetApp.getBudget().getExpenseList().iterator();
+        Iterator<AbstractExpense> expensesIterator = BudgetApp.getBudget().getExpenses().iterator();
 
         System.out.println("Enter the expense details below: ");
         String name = expenseInputHandler.getExpenseName();
