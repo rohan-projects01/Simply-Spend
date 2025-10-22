@@ -44,7 +44,10 @@ public class JsonReader {
 
      // EFFECTS: parses budget from JSON object and returns it 
     private Budget parseBudget(JSONObject jsonObject) {
-
+        double totalBudget = jsonObject.getDouble("totalBudget");
+        Budget b = new Budget(totalBudget);
+        addExpenses(b, jsonObject);
+        return b;
     }
 
     // MODIFIES: Budget
