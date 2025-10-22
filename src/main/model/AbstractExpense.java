@@ -12,11 +12,13 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
     protected double price;
     protected LocalDate date;
     protected String description;
+    protected String type;
 
-    public AbstractExpense(double price, LocalDate date, String description) {
+    public AbstractExpense(double price, LocalDate date, String description, String type) {
         this.price = price;
         this.date = date;
         this.description = description;
+        this.type = type;
 
     }
 
