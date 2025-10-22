@@ -4,11 +4,17 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.stream.Stream;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.AbstractExpense;
 import model.Budget;
+import model.Debtor;
+import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
@@ -51,16 +57,47 @@ public class JsonReader {
     }
 
     // MODIFIES: Budget
-    // EFFECTS: parses expenses from JSON object and adds them to workroom 
+    // EFFECTS: parses expenses from JSON object and adds them to Budget 
     private void addExpenses(Budget b, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("expenses");
+        for (Object json : jsonArray) {
+            JSONObject nextExpense = (JSONObject) json;
+            addExpense(b, nextExpense);
+        }
 
     }
 
     // MODIFIES: Budget
-    // EFFECTS: parses an expense from JSON object and adds it to workroom
+    // EFFECTS: parses an expense from JSON object and adds it to Budget
     private void addExpense(Budget b, JSONObject jsonObject) {
+        String description = jsonObject.getString("description");
+        double price = jsonObject.getDouble("price");
+        LocalDate date = LocalDate.parse(jsonObject.getString("date"));
+        VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, null);
+        addDebtors(ve, jsonObject);
+        b.addExpense(ve);
+    }
+
+    // MODIFES: expense
+    // EFFECTS: parses debtors from JSONObject and adds it to Expense.
+    private void addDebtors(AbstractExpense e, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("debtors");
+
+        for (Object json : jsonArray) {
+            JSONObject nextDebtor = (JSONObject) json;
+            addDebtor(e, nextDebtor);
+        }
+    }
+
+    private void addDebtor(AbstractExpense ve, JSONObject jsonObject) {
+        String name = jsonObject.getString("name");
+        double amtBorrowed = jsonObject.getDouble("amtBorrowed");
+        boolean paidStatus = jsonObject.getBoolean("paidStatus");
+        Debtor debtor = new Debtor(name, amtBorrowed);
+       
 
     }
+
 
 
 }

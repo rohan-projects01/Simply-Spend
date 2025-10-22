@@ -2,9 +2,13 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a budget, having a total budget, total spent ($), remanining budget ($)
 // and a list of expenses.
-public class Budget {
+public class Budget implements Writable {
     private Double totalBudget;
     private Double remainingBudget;
     private ArrayList<AbstractExpense> expenses;
@@ -56,5 +60,11 @@ public class Budget {
 
     public Double getTotalSpent() {
         return totalSpent;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 }
