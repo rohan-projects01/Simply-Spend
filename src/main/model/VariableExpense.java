@@ -42,6 +42,11 @@ public class VariableExpense extends AbstractExpense {
         return super.toJson();
     }
 
+    // returns debtors in this expense as a JSON array
+    private JSONArray debtorsToJson() {
+        return null
+    }
+
     
 
     
