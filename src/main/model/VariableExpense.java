@@ -33,4 +33,6 @@ public class VariableExpense extends AbstractExpense {
         return null;
 
     }
+
+    
 }
