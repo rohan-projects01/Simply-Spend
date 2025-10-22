@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -66,5 +67,10 @@ public class Budget implements Writable {
     public JSONObject toJson() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+    }
+
+    // EFFECTS: returns expenses in this budget as a JSON array
+    private JSONArray expensesToJson() {
+
     }
 }
