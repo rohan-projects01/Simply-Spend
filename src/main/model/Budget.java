@@ -65,8 +65,12 @@ public class Budget implements Writable {
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject json = new JSONObject();
+        json.put("totalBudget", totalBudget);
+        json.put("totalSpent", totalSpent);
+        json.put("remainingBudget", remainingBudget);
+        json.put("expenses", expenses);
+        return json;
     }
 
     // EFFECTS: returns expenses in this budget as a JSON array
