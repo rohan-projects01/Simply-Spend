@@ -3,6 +3,8 @@ package model;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.json.JSONObject;
+
 
 // represents a variable of day-to-day expense. Typically something that is not purchased repeatedly over the same time interval. 
 public class VariableExpense extends AbstractExpense {
@@ -33,6 +35,14 @@ public class VariableExpense extends AbstractExpense {
         return null;
 
     }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        return super.toJson();
+    }
+
+    
 
     
 }
