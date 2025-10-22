@@ -1,5 +1,20 @@
 package persistence;
 
-public class TestJsonWriter {
+import org.junit.Test;
+
+public class TestJsonWriter extends TestJson {
+
+    @Test
+    void testWriterInvalidFile() {
+
+    }
+
+    @Test
+    void testWriterEmptyBudget() {
+
+    }
+
+    @Test
+    void testWriterGeneralBudget() {}
 
 }
