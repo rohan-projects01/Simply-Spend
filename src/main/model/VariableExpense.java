@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 
@@ -44,7 +45,7 @@ public class VariableExpense extends AbstractExpense {
 
     // returns debtors in this expense as a JSON array
     private JSONArray debtorsToJson() {
-        return null
+        return null;
     }
 
     

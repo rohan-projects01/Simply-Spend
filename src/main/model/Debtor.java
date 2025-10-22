@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a debtor with a name, an amount owed, and a paid/not paid status. 
-public class Debtor {
+public class Debtor implements Writable{
     private String name;
     private Double amtBorrowed;
     private Boolean paidStatus;
@@ -34,5 +38,13 @@ public class Debtor {
         paidStatus = true;
 
     }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+    }
+
+    
 
 }
