@@ -43,8 +43,12 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("price", price);
+        json.put("date", date);
+        json.put("description", description);
+        json.put("type", type);
+        return json;
     }
 
 
