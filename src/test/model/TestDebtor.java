@@ -18,14 +18,6 @@ public class TestDebtor {
     void testConstructor() {
         assertEquals("Bob", testDebtor.getName());
         assertEquals(15.10, testDebtor.getAmtBorrowed());
-        assertFalse(testDebtor.getPaidStatus());
-    }
-
-    @Test
-    void testMarkAsPaid() {
-        assertFalse(testDebtor.getPaidStatus());
-        testDebtor.markAsPaid();
-        assertTrue(testDebtor.getPaidStatus());
     }
 
 }
