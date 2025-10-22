@@ -1,8 +1,50 @@
 package persistence;
 
+import java.io.IOException;
+
+import org.json.JSONObject;
+
+import model.Budget;
+
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
+// Represents a reader that reads Budget from JSON data stored in file
 public class JsonReader {
+
+    // EFFECTS: constructs reader to read from source file
+    public JsonReader(String source) {
+
+    } 
+
+    // EFFECTS: reads budget from file and returns it;
+    // throws IOException if an error occurs reading data from file
+    public Budget read() throws IOException {
+        return null;
+
+    }
+
+     // EFFECTS: reads source file as string and returns it
+    private String readFile(String source) throws IOException {
+
+    }
+
+     // EFFECTS: parses budget from JSON object and returns it 
+    private Budget parseBudget(JSONObject jsonObject) {
+
+    }
+
+    // MODIFIES: Budget
+    // EFFECTS: parses expenses from JSON object and adds them to workroom 
+    private void addExpenses(Budget b, JSONObject jsonObject) {
+
+    }
+
+    // MODIFIES: Budget
+    // EFFECTS: parses an expense from JSON object and adds it to workroom
+    private void addExpense(Budget b, JSONObject jsonObject) {
+
+    }
+
 
 }

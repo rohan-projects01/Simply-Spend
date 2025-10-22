@@ -6,6 +6,8 @@ import java.io.IOException;
 
 import org.junit.Test;
 
+import model.Budget;
+
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class TestJsonWriter extends TestJson {
@@ -19,11 +21,22 @@ public class TestJsonWriter extends TestJson {
         } catch (IOException e) {
             // expected
         }
-
     }
 
     @Test
     void testWriterEmptyBudget() {
+        try {
+            Budget b = new Budget(1000.0);
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyBudget.json");
+            writer.open();
+            writer.write(b);
+            writer.close();
+
+            JsonReader = new JsonReader()
+            
+        } catch (IOException e) {
+           fail("IOException should not have been thrown...");
+        }
 
     }
 
