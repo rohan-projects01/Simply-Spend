@@ -71,6 +71,7 @@ public class Budget implements Writable {
 
     // EFFECTS: returns expenses in this budget as a JSON array
     private JSONArray expensesToJson() {
+        return null;
 
     }
 }

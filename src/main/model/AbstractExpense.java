@@ -2,9 +2,13 @@ package model;
 
 import java.time.LocalDate;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 
 // represents an abstract expense, with description, price, and date.
-public abstract class AbstractExpense implements ExpenseInterface {
+public abstract class AbstractExpense implements ExpenseInterface, Writable {
     protected double price;
     protected LocalDate date;
     protected String description;
@@ -29,6 +33,12 @@ public abstract class AbstractExpense implements ExpenseInterface {
     @Override
     public double getPrice() {
         return price;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }
