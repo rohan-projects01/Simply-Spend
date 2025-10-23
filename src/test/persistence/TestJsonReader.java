@@ -3,6 +3,7 @@ package persistence;
 import org.junit.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +43,7 @@ public class TestJsonReader extends TestJson {
 
     @Test
     public void testReaderGeneralBudget() {
+        
         JsonReader reader = new JsonReader("./data/testReaderGeneralBudget.json");
         Debtor ben = new Debtor("ben", 10.00);
         Debtor pranav = new Debtor("pranav", 25.05);
@@ -62,6 +64,7 @@ public class TestJsonReader extends TestJson {
             checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), "Variable", expenses.get(1));
 
         } catch (Exception e) {
+            System.out.println(e);
             fail("Couldn't read from file");
         }
 
