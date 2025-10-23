@@ -45,7 +45,7 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("price", price);
-        json.put("date", date);
+        json.put("date", date.toString());
         json.put("description", description);
         json.put("type", type);
         return json;
