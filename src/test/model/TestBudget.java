@@ -105,6 +105,22 @@ public class TestBudget {
     }
 
     @Test
+    void testFindExpense() {
+        testBudget.addExpense(A);
+        testBudget.addExpense(B);
+
+        assertEquals(100, testBudget.getExpenses().get(0).getPrice());
+        assertEquals(LocalDate.now(), testBudget.getExpenses().get(0).getDate());
+        assertEquals("bread", testBudget.getExpenses().get(0).getDescription());
+
+        assertEquals(A, testBudget.findExpense(100, LocalDate.now(), "bread"));
+        assertNull(testBudget.findExpense(15.14, LocalDate.of(2005, 03, 17), "candy"));
+        assertNull(testBudget.findExpense(50,LocalDate.of(2004, 01, 01) , "bread"));
+        assertNull(testBudget.findExpense(100,LocalDate.of(2004, 01, 01) , "bread"));
+
+    }
+
+    @Test
     void testToJson() {
         List<AbstractExpense> expenses = new ArrayList<>();
         expenses.add(A);

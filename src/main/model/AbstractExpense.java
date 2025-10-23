@@ -51,6 +51,4 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
         return json;
     }
 
-
-
 }
