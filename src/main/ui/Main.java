@@ -2,8 +2,8 @@ package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class Main {
-    @ExcludeFromJacocoGeneratedReport
     public static void main(String[] args) {
         new BudgetApp();
         

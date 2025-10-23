@@ -12,6 +12,9 @@ Anyone who has any expenses of any kind can use SimplySpend to keep track of and
 
 
 **User Stories**:
+
+Phase 1 - User stories
+
 - As a user, I want to be able to add multiple expense, with price, date, and description to my budget.  
 
 - As a user, I want to be able to view the list of my expenses, along with their date of purchase, amount in dollars($), and its description. 
@@ -35,11 +38,12 @@ Phase 2 - User stories
 
 - As a user, I want to be able to add a debtor, someone whose expense i paid for, with their name, and exactly how much money they borrowed from me. 
 
+- As a user, I want to be able to save my budget file. 
+
+- As a user, I want to be able to reload my budget file and continue adding expenses. 
+
+
+Phase 3 - User stories
+
 - As a user, I want to be able to add fixed or recurring expenses that will automatically add themselves to my budget on specified interval (ex: netflix) -> in progress
-
-- As a user, I want to be able to save my budget file. -> in progress
-
-- As a user, I want to be able to reload my budget file and continue adding expenses. -> in progress
-
-
   
