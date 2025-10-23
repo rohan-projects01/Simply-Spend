@@ -220,7 +220,7 @@ public class BudgetApp {
         return budgetInputHandler.findExpense();
     }
 
-    // WILL BECOME REDUNDANT SOON...
+
     // returns the budget object created by the user when running budgetApp. 
     public static Budget getBudget() {
         return budget;
