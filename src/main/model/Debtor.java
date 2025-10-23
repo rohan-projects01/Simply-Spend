@@ -2,6 +2,7 @@ package model;
 
 import org.json.JSONObject;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import persistence.Writable;
 
 // Represents a debtor with a name, an amount owed, and a paid/not paid status. 
@@ -33,6 +34,7 @@ public class Debtor implements Writable{
         return json;
     }
 
+    @ExcludeFromJacocoGeneratedReport
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -42,6 +44,7 @@ public class Debtor implements Writable{
         return result;
     }
 
+    @ExcludeFromJacocoGeneratedReport
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
