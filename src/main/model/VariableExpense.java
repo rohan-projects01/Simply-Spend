@@ -12,6 +12,7 @@ import org.json.JSONObject;
 public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
+    // constructs a new VariableExpense object, with a price,date, description, and list of debtors. 
     private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
         super(price, date, description, "Variable");
         this.debtors = debtors;
