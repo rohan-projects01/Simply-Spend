@@ -1,0 +1,34 @@
+{
+    "totalSpent": 115.15,
+    "totalBudget": 1000,
+    "remainingBudget": 884.85,
+    "expenses": [
+        {
+            "date": "2000-01-01",
+            "price": 100,
+            "description": "bread",
+            "debtors": [
+                {
+                    "name": "ben",
+                    "amtBorrowed": 10
+                },
+                {
+                    "name": "pranav",
+                    "amtBorrowed": 25.05
+                },
+                {
+                    "name": "quentin",
+                    "amtBorrowed": 11.11
+                }
+            ],
+            "type": "Variable"
+        },
+        {
+            "date": "2025-10-22",
+            "price": 15.15,
+            "description": "candy",
+            "debtors": [],
+            "type": "Variable"
+        }
+    ]
+}
