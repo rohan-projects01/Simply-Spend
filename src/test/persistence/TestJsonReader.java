@@ -65,7 +65,7 @@ public class TestJsonReader extends TestJson {
             List<AbstractExpense> expenses = b.getExpenses();
             assertEquals(2, expenses.size());
             checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, "Variable", expenses.get(0));
-            checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(), "Variable", expenses.get(1));
+            checkVariableExpense(15.15, LocalDate.of(2025, 10, 22), "candy", new ArrayList<>(), "Variable", expenses.get(1));
 
         } catch (Exception e) {
             System.out.println(e);
