@@ -1,5 +1,6 @@
 package model;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -57,6 +58,23 @@ public class TestVariableExpense {
         VariableExpense testVariableExpense = VariableExpense.createVariableExpense(100.00, LocalDate.now(), "bread", list);
         assertEquals("ben", testVariableExpense.findDebtor("ben").getName());
         assertNull(testVariableExpense.findDebtor("debtorA"));
+    }
+
+    @Test
+    void testToJson() {
+        VariableExpense ve = VariableExpense.createVariableExpense(100.00, LocalDate.now(), "bread", list);
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("price", 100);
+        jsonObject.put("date", LocalDate.now().toString());
+        jsonObject.put("description", "bread");
+        jsonObject.put("type", "Variable");
+        jsonObject.put("debtors", list);
+
+        assertEquals(jsonObject.getDouble("price"), ve.toJson().getDouble("price"));
+        assertEquals(jsonObject.getString("description"), ve.toJson().getString("description"));
+        assertEquals(jsonObject.getString("type"), ve.toJson().getString("type"));
+        assertEquals(jsonObject.getString("date"), ve.toJson().getString("date"));
+        assertEquals(jsonObject.getJSONArray("debtors").toList(), ve.toJson().getJSONArray("debtors").toList());
     }
 
 }
