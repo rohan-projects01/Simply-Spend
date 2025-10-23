@@ -19,6 +19,7 @@ public class BudgetApp {
     private Double warningAmt;
     private ExpenseInputHandler expenseInputHandler;
     private BudgetInputHandler budgetInputHandler;
+    private Object jsonWriter;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -96,16 +97,6 @@ public class BudgetApp {
                 System.out.println("Invalid option selected, please choose again: ");
                 break;
         }
-    }
-
-    private void loadBudget() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadBudget'");
-    }
-
-    private void saveBudget() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveBudget'");
     }
 
     // MODIFIES: this
@@ -226,6 +217,24 @@ public class BudgetApp {
     // returns the budget object created by the user when running budgetApp. 
     public static Budget getBudget() {
         return budget;
+    }
+
+    // MODIFIES; this
+    // EFFECTS: loads budget from file.
+    private void loadBudget() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'loadBudget'");
+    }
+
+    // MODIFIES; this
+    // EFFECTS: saves budget to file.
+    private void saveBudget() {
+        try {
+            jsonWriter.open();
+
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
     }
 
 }
