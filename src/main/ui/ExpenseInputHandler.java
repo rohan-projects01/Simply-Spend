@@ -97,7 +97,6 @@ public class ExpenseInputHandler {
             while (true) {
                 System.out.println("Amt borrowed: ");
                 debtorAmtBorrowed = input.nextDouble();
-                @SuppressWarnings("unused") // surspressed warning here. The dummyValue is needed!
                 String dummyDebtor = input.nextLine();
                 if (debtorAmtBorrowed <= 0) {
                     System.out.println("Invalid amt borrowed");

@@ -79,8 +79,8 @@ public class JsonReader {
         JSONArray jsonArray = jsonObject.getJSONArray("debtors");
         List<Debtor> debtors = new ArrayList<>();
         for (Object json : jsonArray) {
-            JSONObject JsonDebtor = (JSONObject) json;
-            debtors.add(createDebtor(JsonDebtor));
+            JSONObject jsonDebtor = (JSONObject) json;
+            debtors.add(createDebtor(jsonDebtor));
         }
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors);
         b.addExpense(ve);
@@ -94,9 +94,9 @@ public class JsonReader {
 
     // MODIFIES: Debtor
     // EFFECTS: parses a debtor from JSON object and returns it. 
-    private Debtor createDebtor(JSONObject JsonDebtor) {
-        String name = JsonDebtor.getString("name");
-        double amtBorrowed = JsonDebtor.getDouble("amtBorrowed");
+    private Debtor createDebtor(JSONObject jsonDebtor) {
+        String name = jsonDebtor.getString("name");
+        double amtBorrowed = jsonDebtor.getDouble("amtBorrowed");
         Debtor debtor = new Debtor(name, amtBorrowed);
         return debtor;
     }

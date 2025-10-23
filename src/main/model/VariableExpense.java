@@ -6,29 +6,31 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-
-// represents a variable of day-to-day expense. Typically something that is not purchased repeatedly over the same time interval. 
+// represents a variable of day-to-day expense. 
+// Typically something that is not purchased repeatedly over the same time interval. 
 // with an already set list of debtors by the time the object is created!
 public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
     private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
-        super(price, date, description, "Variable"); 
+        super(price, date, description, "Variable");
         this.debtors = debtors;
     }
 
     // MODIFIES: this
     // EFFECTS: static factory method to create new VariableExpense object
-    public static VariableExpense createVariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
+    public static VariableExpense createVariableExpense(double price,
+            LocalDate date, String description, List<Debtor> debtors) {
         return new VariableExpense(price, date, description, debtors);
     }
-    
+
     public List<Debtor> getDebtors() {
         return debtors;
-    } 
+    }
 
-    // EFFECTS: finds and returns chosen debtor from list of debtors, returns null otherwise. 
-    public  Debtor findDebtor(String debtorName) {
+    // EFFECTS: finds and returns chosen debtor from list of debtors, returns null
+    // otherwise.
+    public Debtor findDebtor(String debtorName) {
         for (Debtor debtor : debtors) {
             if (debtor.getName().equals(debtorName)) {
                 return debtor;
@@ -53,5 +55,5 @@ public class VariableExpense extends AbstractExpense {
             jsonArray.put(d.toJson());
         }
         return jsonArray;
-    } 
+    }
 }
