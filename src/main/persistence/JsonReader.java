@@ -77,10 +77,10 @@ public class JsonReader {
         double price = jsonObject.getDouble("price");
         LocalDate date = LocalDate.parse(jsonObject.getString("date"));
 
-        JSONArray debtorObjects = jsonObject.getJSONArray("debtors");
+        JSONArray jsonArray = jsonObject.getJSONArray("debtors");
         List<Debtor> debtors = new ArrayList<>();
-        for (Object obj : debtorObjects) {
-            JSONObject JsonDebtor = (JSONObject) obj;
+        for (Object json : jsonArray) {
+            JSONObject JsonDebtor = (JSONObject) json;
             debtors.add(createDebtor(JsonDebtor));
         }
 
