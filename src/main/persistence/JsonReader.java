@@ -14,7 +14,7 @@ import org.json.JSONObject;
 
 import model.Budget;
 import model.Debtor;
-import model.FixedExpense;
+//import model.FixedExpense;
 import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
@@ -82,14 +82,14 @@ public class JsonReader {
             JSONObject JsonDebtor = (JSONObject) json;
             debtors.add(createDebtor(JsonDebtor));
         }
+        VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors);
+        b.addExpense(ve);
 
-        if (type.equalsIgnoreCase("Variable")) {
-            VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors);
-            b.addExpense(ve);
-        } else {
-            FixedExpense fe = FixedExpense.createFixedExpense(price, date, description);
-            b.addExpense(fe);
-        }
+        // if (type.equalsIgnoreCase("Variable")) {
+        //      variableExpense...
+        // } else {
+        //     fixedExpense...
+        // }
     }
 
     // MODIFIES: Debtor

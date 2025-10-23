@@ -6,7 +6,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
-import model.FixedExpense;
+//import model.FixedExpense;
 import model.VariableExpense;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -123,7 +123,7 @@ public class BudgetApp {
                 budget.addExpense(VariableExpense.createVariableExpense(price, date, name, debtors));
                 break;
             case "f":
-                budget.addExpense(FixedExpense.createFixedExpense(price, date, name));
+                // budget.addExpense(FixedExpense.createFixedExpense(price, date, name));
                 break;
             default:
                 System.out.println("Invalid option selected, please choose again: ");
