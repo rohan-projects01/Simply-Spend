@@ -14,6 +14,7 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
     protected String description;
     protected String type;
 
+    // EFFECTS: constructs an AbstractExpense object with a price, date, type of expense, and description
     public AbstractExpense(double price, LocalDate date, String description, String type) {
         this.price = price;
         this.date = date;
