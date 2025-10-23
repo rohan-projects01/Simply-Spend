@@ -8,7 +8,6 @@ import model.AbstractExpense;
 import model.Budget;
 
 
-
 // represents an input handler, gets all user details needed to create an budget.
 // Handles user inputs related to the user's budget. 
 @ExcludeFromJacocoGeneratedReport
@@ -59,8 +58,6 @@ public class BudgetInputHandler {
         return chosenType;
     }
 
-
-
     // EFFECTS: finds an expense from the list of expenses.
     public AbstractExpense findExpense(Budget budget) {
 
@@ -86,6 +83,4 @@ public class BudgetInputHandler {
 
         }
     }
-
-   
 }
