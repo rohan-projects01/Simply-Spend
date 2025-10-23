@@ -46,4 +46,6 @@ Phase 2 - User stories
 Phase 3 - User stories
 
 - As a user, I want to be able to add fixed or recurring expenses that will automatically add themselves to my budget on specified interval (ex: netflix) -> in progress
+
+- As a user, I want to be able to tag each expense I add to my budget with a broad category (ex: food, entertainment, utilities etc..) -> in progress
   
