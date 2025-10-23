@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import org.json.JSONArray;
@@ -41,6 +42,20 @@ public class Budget implements Writable {
         expenses.remove(expense); 
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
+    }
+
+    // EFFECTS: finds and returns chosen expense from list of expenses, returns null
+    // otherwise.
+    public AbstractExpense findExpense(double price, LocalDate date, String description) {
+        for (AbstractExpense expense : expenses) {
+            if (description.equals(expense.getDescription())
+                    && price == expense.getPrice()
+                    && date.isEqual(expense.getDate())) {
+                return expense;
+            }   
+        }
+        return null;
+
     }
 
     public Double getTotalBudget() {
