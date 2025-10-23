@@ -109,9 +109,6 @@ public class ExpenseInputHandler {
         return debtors;
     }
 
-
-    // MOVE TO EXPENSE SERVICE CLASS
-
     // EFFECTS: converts string date format DD-MM-YYYY to LocalDate format.
     private LocalDate stringToDate(String chosenDate) {
         LocalDate date;

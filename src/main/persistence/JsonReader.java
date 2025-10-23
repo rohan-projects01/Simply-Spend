@@ -12,7 +12,6 @@ import java.util.stream.Stream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
 import model.FixedExpense;
