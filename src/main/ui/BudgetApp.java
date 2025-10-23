@@ -55,6 +55,8 @@ public class BudgetApp {
         System.out.println("\tTo edit your total budget: press e ");
         System.out.println("\tTo remove an expense: press r ");
         System.out.println("\tIf you have been paid by a debtor(s): press p");
+        System.out.println("\tTo save Budget to file: press s");
+        System.out.println("\tTo load Budget from file: press z");
         System.out.println("\tTo quit: press q \n");
     }
 
