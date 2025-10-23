@@ -110,7 +110,6 @@ public class BudgetApp {
 
     // MODIFIES: this
     // EFFECTS: logs an expense for the user and adds it to the list of expenses.
-    // TODO
     private void logExpense() {
         String expenseType = budgetInputHandler.getExpenseType();
         String name = expenseInputHandler.getExpenseName();
@@ -167,7 +166,6 @@ public class BudgetApp {
 
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
-    // values. TODO
     private void removeExpense() {
         budgetInputHandler.removeExpense();
         remainingBudget();
@@ -216,7 +214,7 @@ public class BudgetApp {
 
     }
 
-    // EFFECTS: finds an expense from the list of expenses. TODO
+    // EFFECTS: finds an expense from the list of expenses.
     private AbstractExpense findExpense() {
         viewExpenses();
         return budgetInputHandler.findExpense();
