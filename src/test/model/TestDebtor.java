@@ -2,10 +2,13 @@ package model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestTemplate;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.json.JSONObject;
 
 @ExcludeFromJacocoGeneratedReport
 public class TestDebtor {
@@ -23,4 +26,13 @@ public class TestDebtor {
         assertEquals(15.10, testDebtor.getAmtBorrowed());
     }
 
+    @Test
+    void testToJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", "Bob");
+        jsonObject.put("amtBorrowed", 15.10);
+        
+        assertEquals(jsonObject.getString("name"), testDebtor.toJson().getString("name"));
+        assertEquals(jsonObject.getDouble("amtBorrowed"), testDebtor.toJson().getDouble("amtBorrowed"));
+    } 
 }
