@@ -2,7 +2,7 @@
     "expenses" : [
         {
             "price":"10",
-            "date":"01-01-2000",
+            "date":"2000-01-01",
             "description":"bread",
             "type":"Variable",
             "debtors":[
@@ -24,7 +24,7 @@
         },
         {
             "price":"15.15",
-            "date":"10-22-2025",
+            "date":"2025-10-22",
             "description":"candy",
             "type":"Variable",
             "debtors":[]
