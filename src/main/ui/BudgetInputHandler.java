@@ -71,16 +71,6 @@ public class BudgetInputHandler {
         LocalDate date = expenseInputHandler.getExpenseDate();
 
         return BudgetApp.getBudget().findExpense(price, date, name);
-
-        // while (expensesIterator.hasNext()) {
-        //     AbstractExpense expense = expensesIterator.next();
-        //     if (name.equals(expense.getDescription())
-        //             && price == expense.getPrice()
-        //             && date.isEqual(expense.getDate())) {
-        //         return expense;
-        //     }
-        // }
-       // return null;
     }
 
     // MODIFIES: this
