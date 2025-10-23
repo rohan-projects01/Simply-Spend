@@ -1,5 +1,6 @@
 package model;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -101,5 +102,25 @@ public class TestBudget {
         assertEquals(1000, testBudget.getTotalBudget());
         testBudget.setTotalBudget(1500.0);
         assertEquals(1500, testBudget.getTotalBudget());
+    }
+
+    @Test
+    void testToJson() {
+        List<AbstractExpense> expenses = new ArrayList<>();
+        expenses.add(A);
+        expenses.add(B);
+        testBudget.addExpense(A);
+        testBudget.addExpense(B);
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("totalBudget", 1000);
+        jsonObject.put("totalSpent", 250);
+        jsonObject.put("remainingBudget", 750);
+        jsonObject.put("expenses", expenses);
+
+        assertEquals(jsonObject.getDouble("totalBudget"), testBudget.toJson().getDouble("totalBudget"));
+        assertEquals(jsonObject.getDouble("totalSpent"), testBudget.toJson().getDouble("totalSpent"));
+        assertEquals(jsonObject.getDouble("remainingBudget"), testBudget.toJson().getDouble("remainingBudget"));
+        assertEquals(jsonObject.getJSONArray("expenses").toList(), testBudget.toJson().getJSONArray("expenses").toList());
     }
 }
