@@ -1,0 +1,21 @@
+{
+    "totalSpent": 10,
+    "totalBudget": 1000,
+    "remainingBudget": 990,
+    "expenses": [{
+        "date": "2000-01-01",
+        "price": 10,
+        "description": "bread",
+        "debtors": [
+            {
+                "name": "ben",
+                "amtBorrowed": 10
+            },
+            {
+                "name": "pdawg",
+                "amtBorrowed": 1.15
+            }
+        ],
+        "type": "Variable"
+    }]
+}
