@@ -38,12 +38,6 @@ public class VariableExpense extends AbstractExpense {
 
     }
 
-    // MODIFIES: this
-    // EFFECTS: adds a debtor to the list of debtors
-    public void addDebtor(Debtor debtor) {
-        debtors.add(debtor);
-    }
-
     @Override
     public JSONObject toJson() {
         JSONObject json = super.toJson();
