@@ -77,35 +77,18 @@ public class JsonReader {
         double price = jsonObject.getDouble("price");
         LocalDate date = LocalDate.parse(jsonObject.getString("date"));
 
+        List<Object> debtorObjects = jsonObject.getJSONArray("debtors").toList();
+        List<Debtor> debtors = new ArrayList<>();
+        for (Object obj : debtorObjects) {
+            debtors.add((Debtor) obj);
+        }
+
         if (type.equalsIgnoreCase("Variable")) {
-            VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, null);
-            addDebtors(ve, jsonObject);
+            VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors);
             b.addExpense(ve);
         } else {
             FixedExpense fe = FixedExpense.createFixedExpense(price, date, description);
             b.addExpense(fe);
         }
     }
-
-    // MODIFIES: VariableExpense
-    // EFFECTS: parses debtors from JSON object and adds it to Expense
-    private void addDebtors(VariableExpense ve, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("debtors");
-
-        for (Object json : jsonArray) {
-            JSONObject nextDebtor = (JSONObject) json;
-            addDebtor(ve, nextDebtor);
-        }
-    }
-
-    // MODIFIES: VariableExpense
-    // EFFECTS: parses a debtor from JSON object and adds it to VariableExpense
-    private void addDebtor(VariableExpense ve, JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        double amtBorrowed = jsonObject.getDouble("amtBorrowed");
-
-        Debtor debtor = new Debtor(name, amtBorrowed);
-        ve.addDebtor(debtor);
-    }
-
 }
