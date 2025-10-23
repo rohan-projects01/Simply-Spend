@@ -1,6 +1,6 @@
 package persistence;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
