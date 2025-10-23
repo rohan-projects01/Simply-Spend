@@ -3,12 +3,14 @@ import java.time.LocalDate;
 import java.util.Iterator;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 
 
 
 // represents an input handler, gets all user details needed to create an budget.
 // Handles user inputs related to the user's budget. 
+@ExcludeFromJacocoGeneratedReport
 public class BudgetInputHandler {
     private Scanner input;
     private ExpenseInputHandler expenseInputHandler;

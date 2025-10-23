@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 // Budget application, should only handle I/O
+@ExcludeFromJacocoGeneratedReport
 public class BudgetApp {
     private Scanner input;
     private static Budget budget;

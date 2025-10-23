@@ -3,12 +3,14 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+@ExcludeFromJacocoGeneratedReport
 public class TestVariableExpense {
     private Debtor ben;
     private Debtor pranav;

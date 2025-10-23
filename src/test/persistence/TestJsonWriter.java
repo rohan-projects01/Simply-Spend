@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.junit.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
@@ -16,6 +17,7 @@ import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+@ExcludeFromJacocoGeneratedReport
 public class TestJsonWriter extends TestJson {
 
     @Test

@@ -6,9 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Debtor;
 
 // represents an input handler, gets all user details needed to create an expense, 
+@ExcludeFromJacocoGeneratedReport
 public class ExpenseInputHandler {
     private Scanner input;
 
