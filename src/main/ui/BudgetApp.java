@@ -7,9 +7,11 @@ import model.Budget;
 import model.Debtor;
 import model.FixedExpense;
 import model.VariableExpense;
+import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -22,6 +24,7 @@ public class BudgetApp {
     private ExpenseInputHandler expenseInputHandler;
     private BudgetInputHandler budgetInputHandler;
     private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
 
     // EFFECTS: Runs the application.
@@ -229,7 +232,7 @@ public class BudgetApp {
             jsonWriter.open();
             jsonWriter.write(budget);
             jsonWriter.close();
-            System.out.println("Saved Budget to" + JSON_STORE);
+            System.out.println("Saved Budget to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write file: " + JSON_STORE);
         }
@@ -238,9 +241,12 @@ public class BudgetApp {
     // MODIFIES; this
     // EFFECTS: loads budget from file.
     private void loadBudget() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadBudget'");
+        try {
+            budget = jsonReader.read();
+            System.out.println("Loaded budget from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
-
 
 }
