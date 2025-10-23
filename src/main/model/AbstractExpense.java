@@ -42,6 +42,7 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
     }
 
     @Override
+    // EFFECTS: converts AbstractExpense object to a JSONObject.
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("price", price);
