@@ -42,13 +42,14 @@ public class VariableExpense extends AbstractExpense {
     }
 
     @Override
+    // EFFECTS: converts VariableExpense object to a JSONObject. 
     public JSONObject toJson() {
         JSONObject json = super.toJson();
         json.put("debtors", debtorsToJson());
         return json;
     }
 
-    // returns debtors in this expense as a JSON array
+    // EFFECTS: returns debtors in this expense as a JSON array
     private JSONArray debtorsToJson() {
         JSONArray jsonArray = new JSONArray();
 
