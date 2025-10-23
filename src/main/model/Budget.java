@@ -79,6 +79,7 @@ public class Budget implements Writable {
     }
 
     @Override
+    // EFFECTS: converts budget object to a JSONObject.
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("totalBudget", totalBudget);
