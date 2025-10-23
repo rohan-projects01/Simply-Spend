@@ -83,6 +83,12 @@ public class BudgetApp {
             case "p":
                 paidByDebtor();  
                 break;
+            case "s":
+                saveBudget();
+                break;
+            case "z":
+                loadBudget();
+                break;
             case "q":
                 continueRunning = false;
                 break;
@@ -90,6 +96,16 @@ public class BudgetApp {
                 System.out.println("Invalid option selected, please choose again: ");
                 break;
         }
+    }
+
+    private void loadBudget() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'loadBudget'");
+    }
+
+    private void saveBudget() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'saveBudget'");
     }
 
     // MODIFIES: this
