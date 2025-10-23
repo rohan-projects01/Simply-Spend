@@ -11,7 +11,6 @@ public class Debtor implements Writable {
     private Double amtBorrowed;
 
     // EFFECTS: creates a new debtor with a name, and an amtBorrowed from the user of the budgetApp.
-    // and a false paid status. 
     public Debtor(String name, double amtBorrowed) {
         this.name = name;
         this.amtBorrowed = amtBorrowed;
@@ -27,6 +26,7 @@ public class Debtor implements Writable {
     }
 
     @Override
+    // EFFECTS: converts debtor to a JSONObject. 
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);
