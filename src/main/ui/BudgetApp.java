@@ -20,7 +20,7 @@ import java.util.List;
 @ExcludeFromJacocoGeneratedReport
 public class BudgetApp {
     private Scanner input;
-    private static Budget budget;
+    private Budget budget;
     private boolean continueRunning;
     private Double warningAmt;
     private ExpenseInputHandler expenseInputHandler;
@@ -167,7 +167,7 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     private void removeExpense() {
-        budgetInputHandler.removeExpense();
+        budgetInputHandler.removeExpense(budget);
         remainingBudget();
     }
 
@@ -217,13 +217,7 @@ public class BudgetApp {
     // EFFECTS: finds an expense from the list of expenses.
     private AbstractExpense findExpense() {
         viewExpenses();
-        return budgetInputHandler.findExpense();
-    }
-
-
-    // returns the budget object created by the user when running budgetApp. 
-    public static Budget getBudget() {
-        return budget;
+        return budgetInputHandler.findExpense(budget);
     }
 
     // MODIFIES; this

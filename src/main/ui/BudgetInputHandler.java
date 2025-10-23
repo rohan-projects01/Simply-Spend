@@ -1,11 +1,11 @@
 package ui;
 
 import java.time.LocalDate;
-import java.util.Iterator;
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
+import model.Budget;
 
 
 
@@ -62,28 +62,27 @@ public class BudgetInputHandler {
 
 
     // EFFECTS: finds an expense from the list of expenses.
-    public AbstractExpense findExpense() {
-        Iterator<AbstractExpense> expensesIterator = BudgetApp.getBudget().getExpenses().iterator();
+    public AbstractExpense findExpense(Budget budget) {
 
         System.out.println("Enter the expense details below: ");
         String name = expenseInputHandler.getExpenseName();
         double price = expenseInputHandler.getExpensePrice();
         LocalDate date = expenseInputHandler.getExpenseDate();
 
-        return BudgetApp.getBudget().findExpense(price, date, name);
+        return budget.findExpense(price, date, name);
     }
 
     // MODIFIES: this
     // EFFECTS: removes an expense from list of expenses, updates all other relevant
     // values.
-    public void removeExpense() {
-        AbstractExpense chosenExpense = findExpense();
+    public void removeExpense(Budget budget) {
+        AbstractExpense chosenExpense = findExpense(budget);
         if (chosenExpense == null) {
             System.out.println("The expense you are looking for cannot be found. \n");
         } else {
-            BudgetApp.getBudget().removeExpense(chosenExpense);
+            budget.removeExpense(chosenExpense);
             System.out.println("Expense successfully removed!");
-            System.out.println("Your new total spent is: $" + BudgetApp.getBudget().getTotalSpent());
+            System.out.println("Your new total spent is: $" + budget.getTotalSpent());
 
         }
     }
