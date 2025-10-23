@@ -1,6 +1,5 @@
 package persistence;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,6 +8,9 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Debtor;
 import model.VariableExpense;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
