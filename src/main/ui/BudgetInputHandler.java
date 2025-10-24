@@ -16,6 +16,8 @@ public class BudgetInputHandler {
     private ExpenseInputHandler expenseInputHandler;
 
 
+    // EFFECTS: constructs an inputHandler with an input, and an expenseInputHandler to perform
+    // user input related operations on the Budget. 
     public BudgetInputHandler(Scanner input, ExpenseInputHandler expenseInputHandler) {
         this.input = input;
         this.expenseInputHandler = expenseInputHandler;

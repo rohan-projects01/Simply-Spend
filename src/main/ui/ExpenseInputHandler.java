@@ -14,6 +14,8 @@ import model.Debtor;
 public class ExpenseInputHandler {
     private Scanner input;
 
+    // EFFECTS: constructs an inputHandler with an input to perform
+    // user input related operations on an Expense. 
     public ExpenseInputHandler(Scanner input) {
         this.input = input;
     }
