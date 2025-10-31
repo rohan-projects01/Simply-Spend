@@ -1,24 +1,21 @@
 package ui;
 
-import javax.swing.JFrame;
+import java.awt.CardLayout;
 import java.awt.Color;
 import javax.swing.*;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame{
     private JFrame frame;
+    private CardLayout cardLayout;
+    private JPanel cardPanel;
 
 
     public BudgetAppUI() {
         frame = new JFrame();
         initJFrame();
-        initPages();
+        initCards();
     }
-
-
-
-
-
 
 
 
@@ -34,7 +31,9 @@ public class BudgetAppUI extends JFrame{
 
     // EFFECTS: initalises cards to be used in cardLayout container to represent multiple windows 
     // for users to navigate to. 
-    private void initPages() {
+    private void initCards() {
+      //  cardLayout = new CardLayout();
+      //  cardPanel = new JPanel(cardLayout);
 
     }
 
