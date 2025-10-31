@@ -21,7 +21,7 @@ import java.util.List;
 
 // Budget application, should only handle I/O
 @ExcludeFromJacocoGeneratedReport
-public class BudgetApp extends JFrame {
+public class BudgetApp {
     private Scanner input;
     private Budget budget;
     private boolean continueRunning;
@@ -31,7 +31,7 @@ public class BudgetApp extends JFrame {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
-    private JFrame frame;
+
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -40,10 +40,8 @@ public class BudgetApp extends JFrame {
         budgetInputHandler = new BudgetInputHandler(input, expenseInputHandler);
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        //runBudgetApp();
+        runBudgetApp();
 
-        frame = new JFrame();
-        initJFrame();
     }
 
     // MODIFIES: this
@@ -249,14 +247,6 @@ public class BudgetApp extends JFrame {
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
-    }
-
-
-    // EFFECTS: sets boundaries, and location for JFrame window
-    private void initJFrame() {
-        frame.setSize(1200, 1000);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
     }
 
 }
