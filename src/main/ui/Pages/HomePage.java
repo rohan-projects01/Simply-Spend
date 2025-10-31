@@ -1,4 +1,4 @@
-package ui.Pages;
+package ui.pages;
 
 public class HomePage {
 
