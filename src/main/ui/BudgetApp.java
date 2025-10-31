@@ -13,7 +13,7 @@ import model.VariableExpense;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
-import java.awt.Dimension;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDate;
