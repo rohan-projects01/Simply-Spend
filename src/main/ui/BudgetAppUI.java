@@ -1,12 +1,14 @@
 package ui;
 
 import javax.swing.JFrame;
+import java.awt.Color;
+import javax.swing.*;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame{
     private JFrame frame;
 
-    
+
     public BudgetAppUI() {
         frame = new JFrame();
         initJFrame();

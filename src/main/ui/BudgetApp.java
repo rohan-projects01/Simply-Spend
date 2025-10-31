@@ -2,7 +2,6 @@ package ui;
 
 import java.util.Scanner;
 
-import javax.swing.JFrame;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
