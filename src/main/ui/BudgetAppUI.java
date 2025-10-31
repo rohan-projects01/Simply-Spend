@@ -12,6 +12,7 @@ public class BudgetAppUI extends JFrame{
     public BudgetAppUI() {
         frame = new JFrame();
         initJFrame();
+        initPages();
     }
 
 
@@ -29,6 +30,12 @@ public class BudgetAppUI extends JFrame{
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    // EFFECTS: initalises cards to be used in cardLayout container to represent multiple windows 
+    // for users to navigate to. 
+    private void initPages() {
+
     }
 
 }
