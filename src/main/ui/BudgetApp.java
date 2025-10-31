@@ -2,6 +2,8 @@ package ui;
 
 import java.util.Scanner;
 
+import javax.swing.JFrame;
+
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
@@ -11,6 +13,7 @@ import model.VariableExpense;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
+import java.awt.Dimension;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -18,7 +21,7 @@ import java.util.List;
 
 // Budget application, should only handle I/O
 @ExcludeFromJacocoGeneratedReport
-public class BudgetApp {
+public class BudgetApp extends JFrame {
     private Scanner input;
     private Budget budget;
     private boolean continueRunning;
@@ -28,6 +31,7 @@ public class BudgetApp {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
+    private JFrame frame;
 
     // EFFECTS: Runs the application.
     public BudgetApp() {
@@ -36,7 +40,10 @@ public class BudgetApp {
         budgetInputHandler = new BudgetInputHandler(input, expenseInputHandler);
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        runBudgetApp();
+        //runBudgetApp();
+
+        frame = new JFrame();
+        initJFrame();
     }
 
     // MODIFIES: this
@@ -242,6 +249,14 @@ public class BudgetApp {
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
+    }
+
+
+    // EFFECTS: sets boundaries, and location for JFrame window
+    private void initJFrame() {
+        frame.setSize(1200, 1000);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 
 }
