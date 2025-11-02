@@ -22,7 +22,7 @@ public class BudgetAppUI extends JFrame {
     private JPanel cardPanel;
     private final int BUTTON_WIDTH = 130;
     private final int BUTTON_HEIGHT = 47;
-    private static Color customGreen = new Color(21, 71, 52);
+    public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
 
     // constructor sets up JFrame and navBar to switch between cards in application, common
@@ -68,9 +68,9 @@ public class BudgetAppUI extends JFrame {
         JButton saveOrLoadButton = new JButton("Save/Load");
         JButton profileButton = new JButton("Profile");
 
-        buttons.add(homeButton);
-        buttons.add(expensesButton);
         buttons.add(saveOrLoadButton);
+        buttons.add(expensesButton);
+        buttons.add(homeButton);
         buttons.add(profileButton);
 
         setButtonSizes(buttons);
