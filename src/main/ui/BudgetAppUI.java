@@ -2,6 +2,10 @@ package ui;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+
 import javax.swing.*;
 
 import ui.pages.ExpensesCard;
@@ -14,6 +18,8 @@ public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
+    private final int BUTTON_WIDTH = 100;
+    private final int BUTTON_HEIGHT = 45;
 
     public BudgetAppUI() {
         frame = new JFrame();
@@ -54,7 +60,14 @@ public class BudgetAppUI extends JFrame {
         JButton saveOrLoadButton = new JButton("Save/Load");
         JButton profileButton = new JButton("Profile");
 
-        JPanel navBar = new JPanel();
+        homeButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
+        expensesButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
+        saveOrLoadButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
+        profileButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
+
+       
+
+        JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 85, 20));
         navBar.add(saveOrLoadButton);
         navBar.add(expensesButton);
         navBar.add(homeButton);
@@ -62,5 +75,4 @@ public class BudgetAppUI extends JFrame {
 
         frame.add(navBar, BorderLayout.SOUTH);
     }
-
 }
