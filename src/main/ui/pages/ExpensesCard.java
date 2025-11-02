@@ -1,5 +1,7 @@
 package ui.pages;
 
-public class ExpensesCard {
+import javax.swing.JPanel;
+
+public class ExpensesCard extends JPanel {
 
 }

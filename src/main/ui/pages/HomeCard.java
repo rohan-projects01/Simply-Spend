@@ -1,5 +1,7 @@
 package ui.pages;
 
-public class HomeCard {
+import javax.swing.JPanel;
+
+public class HomeCard extends JPanel {
 
 }

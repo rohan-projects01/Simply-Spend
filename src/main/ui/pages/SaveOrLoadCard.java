@@ -1,5 +1,7 @@
 package ui.pages;
 
-public class SaveOrLoadCard {
+import javax.swing.JPanel;
+
+public class SaveOrLoadCard extends JPanel {
 
 }
