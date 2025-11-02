@@ -1,9 +1,12 @@
 package ui;
 
+import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import javax.swing.*;
 
+import ui.pages.ExpensesCard;
 import ui.pages.HomeCard;
+import ui.pages.SaveOrLoadCard;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame{
@@ -36,10 +39,10 @@ public class BudgetAppUI extends JFrame{
         cardPanel = new JPanel(cardLayout);
 
         cardPanel.add(new HomeCard(), "HomeCard");
-        
+        cardPanel.add(new ExpensesCard(), "ExpensesCard");
+        cardPanel.add(new SaveOrLoadCard(), "SaveOrLoadCard");
 
-
-
+        frame.add(cardPanel, BorderLayout.CENTER);
     }
 
 }
