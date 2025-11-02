@@ -10,10 +10,10 @@ import java.util.List;
 
 import javax.swing.*;
 
-import ui.pages.ExpensesCard;
-import ui.pages.HomeCard;
-import ui.pages.ProfileCard;
-import ui.pages.SaveOrLoadCard;
+import ui.cards.ExpensesCard;
+import ui.cards.HomeCard;
+import ui.cards.ProfileCard;
+import ui.cards.SaveOrLoadCard;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame {
@@ -25,13 +25,13 @@ public class BudgetAppUI extends JFrame {
     private Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
 
+    // constructor sets up JFrame and navBar to switch between cards in application, common
+    // to all views. 
     public BudgetAppUI() {
         frame = new JFrame();
-        initJFrame();
         initCards();
+        initJFrame();
         initNavBar();
-        initInfoBar();
-        initRecentExpensesWindow();
     }
 
     // EFFECTS: sets boundaries, location, and closing instructions for JFrame
@@ -39,7 +39,7 @@ public class BudgetAppUI extends JFrame {
     private void initJFrame() {
         frame.setSize(1200, 1000);
         frame.setLocationRelativeTo(null);
-       // cardLayout.show(cardPanel, "HomeCard");
+        cardLayout.show(cardPanel, "HomeCard");
         frame.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -79,37 +79,13 @@ public class BudgetAppUI extends JFrame {
         navBar.setBackground(customGreen);
         addButtonsToNavBar(navBar, buttons);
 
-        homeButton.addActionListener(e -> cardLayout.show(navBar, "HomeCard"));
-        expensesButton.addActionListener(e -> cardLayout.show(navBar, "ExpensesCard"));
-        saveOrLoadButton.addActionListener(e -> cardLayout.show(navBar, "SaveOrLoadCard"));
-        profileButton.addActionListener(e -> cardLayout.show(navBar, "ProfileCard"));
+        homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
+        expensesButton.addActionListener(e -> cardLayout.show(cardPanel, "ExpensesCard"));
+        saveOrLoadButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveOrLoadCard"));
+        profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
         frame.add(navBar, BorderLayout.SOUTH);
     }
-
-    // EFFECTS: creates the info bar at the top of the app 
-    private void initInfoBar() {
-
-    }
-
-    // EFFECTS: creates the panel where recent expenses will be displayed
-    private void initRecentExpensesWindow() {
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // EFFECTS: sets sizes of buttons
     private void setButtonSizes(List<JButton> buttons) {

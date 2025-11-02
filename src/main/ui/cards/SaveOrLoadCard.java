@@ -1,4 +1,4 @@
-package ui.pages;
+package ui.cards;
 
 import javax.swing.JPanel;
 
