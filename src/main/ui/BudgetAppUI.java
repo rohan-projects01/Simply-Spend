@@ -18,8 +18,9 @@ public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
-    private final int BUTTON_WIDTH = 100;
-    private final int BUTTON_HEIGHT = 45;
+    private final int BUTTON_WIDTH = 130;
+    private final int BUTTON_HEIGHT = 47;
+    private Color customGreen = new Color(21, 71, 52);
 
     public BudgetAppUI() {
         frame = new JFrame();
@@ -64,10 +65,10 @@ public class BudgetAppUI extends JFrame {
         expensesButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
         saveOrLoadButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
         profileButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-
        
 
-        JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 85, 20));
+        JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 95, 20));
+        navBar.setBackground(customGreen);
         navBar.add(saveOrLoadButton);
         navBar.add(expensesButton);
         navBar.add(homeButton);
