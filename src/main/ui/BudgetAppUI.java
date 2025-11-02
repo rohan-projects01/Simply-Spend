@@ -30,6 +30,8 @@ public class BudgetAppUI extends JFrame {
         initJFrame();
         initCards();
         initNavBar();
+        initInfoBar();
+        initRecentExpensesWindow();
     }
 
     // EFFECTS: sets boundaries, location, and closing instructions for JFrame
@@ -84,6 +86,28 @@ public class BudgetAppUI extends JFrame {
 
         frame.add(navBar, BorderLayout.SOUTH);
     }
+
+    // EFFECTS: creates the info bar at the top of the app 
+    private void initInfoBar() {
+
+    }
+
+    // EFFECTS: creates the panel where recent expenses will be displayed
+    private void initRecentExpensesWindow() {
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
