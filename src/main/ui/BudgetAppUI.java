@@ -1,7 +1,6 @@
 package ui;
 
 import java.awt.CardLayout;
-import java.awt.Color;
 import javax.swing.*;
 
 // Represents the application's main window frame.
