@@ -66,13 +66,17 @@ public class BudgetAppUI extends JFrame {
         saveOrLoadButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
         profileButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
        
-
         JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 95, 20));
         navBar.setBackground(customGreen);
         navBar.add(saveOrLoadButton);
         navBar.add(expensesButton);
         navBar.add(homeButton);
         navBar.add(profileButton);
+
+        homeButton.addActionListener(e -> cardLayout.show(navBar, "HomeCard"));
+        expensesButton.addActionListener(e -> cardLayout.show(navBar, "ExpensesCard"));
+        saveOrLoadButton.addActionListener(e -> cardLayout.show(navBar, "SaveOrLoadCard"));
+        profileButton.addActionListener(e -> cardLayout.show(navBar, "ProfileCard"));
 
         frame.add(navBar, BorderLayout.SOUTH);
     }
