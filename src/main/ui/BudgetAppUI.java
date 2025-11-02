@@ -5,6 +5,8 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.*;
 
@@ -21,6 +23,7 @@ public class BudgetAppUI extends JFrame {
     private final int BUTTON_WIDTH = 130;
     private final int BUTTON_HEIGHT = 47;
     private Color customGreen = new Color(21, 71, 52);
+    private List<JButton> buttons;
 
     public BudgetAppUI() {
         frame = new JFrame();
@@ -56,10 +59,22 @@ public class BudgetAppUI extends JFrame {
     // EFFECTS: creates a menu bar with buttons corresponding to each card panel for
     // user to switch to multiple views in the application.
     private void initNavBar() {
+        buttons = new ArrayList<>();
+
         JButton homeButton = new JButton("Home");
         JButton expensesButton = new JButton("Expenses");
         JButton saveOrLoadButton = new JButton("Save/Load");
         JButton profileButton = new JButton("Profile");
+
+        buttons.add(homeButton);
+        buttons.add(expensesButton);
+        buttons.add(saveOrLoadButton);
+        buttons.add(profileButton);
+
+        setButtonSizes(buttons);
+        addButtonsToNavBar(buttons);
+        setButtonActionListener(buttons);
+
 
         homeButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
         expensesButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
