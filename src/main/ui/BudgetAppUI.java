@@ -19,8 +19,8 @@ public class BudgetAppUI extends JFrame{
         frame = new JFrame();
         initJFrame();
         initCards();
+        initMenuButtons();
     }
-
 
 
 
@@ -43,6 +43,12 @@ public class BudgetAppUI extends JFrame{
         cardPanel.add(new SaveOrLoadCard(), "SaveOrLoadCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
+    }
+
+    // EFFECTS: initialises the menu buttons corresponding to each card so that user can switch to the
+    // respective card in the view.
+    private void initMenuButtons() {
+
     }
 
 }
