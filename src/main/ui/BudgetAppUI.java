@@ -6,34 +6,34 @@ import javax.swing.*;
 
 import ui.pages.ExpensesCard;
 import ui.pages.HomeCard;
+import ui.pages.ProfileCard;
 import ui.pages.SaveOrLoadCard;
 
 // Represents the application's main window frame.
-public class BudgetAppUI extends JFrame{
+public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
-
 
     public BudgetAppUI() {
         frame = new JFrame();
         initJFrame();
         initCards();
-        initMenuButtons();
+        initNavBar();
     }
 
-
-
-     // EFFECTS: sets boundaries, location, and closing instructions for JFrame window
+    // EFFECTS: sets boundaries, location, and closing instructions for JFrame
+    // window
     private void initJFrame() {
         frame.setSize(1200, 1000);
         frame.setLocationRelativeTo(null);
+        cardLayout.show(cardPanel, "HomeCard");
         frame.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    // EFFECTS: initalises cards to be used in cardLayout container to represent multiple windows 
-    // for users to navigate to. 
+    // EFFECTS: initalises cards to be used in cardLayout container to represent
+    // multiple windows for users to navigate to, to the JFrame.
     private void initCards() {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
@@ -41,14 +41,26 @@ public class BudgetAppUI extends JFrame{
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveOrLoadCard(), "SaveOrLoadCard");
+        cardPanel.add(new ProfileCard(), "ProfileCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
     }
 
-    // EFFECTS: initialises the menu buttons corresponding to each card so that user can switch to the
-    // respective card in the view.
-    private void initMenuButtons() {
+    // EFFECTS: creates a menu bar with buttons corresponding to each card panel for
+    // user to switch to multiple views in the application.
+    private void initNavBar() {
+        JButton homeButton = new JButton("Home");
+        JButton expensesButton = new JButton("Expenses");
+        JButton saveOrLoadButton = new JButton("Save/Load");
+        JButton profileButton = new JButton("Profile");
 
+        JPanel navBar = new JPanel();
+        navBar.add(saveOrLoadButton);
+        navBar.add(expensesButton);
+        navBar.add(homeButton);
+        navBar.add(profileButton);
+
+        frame.add(navBar, BorderLayout.SOUTH);
     }
 
 }
