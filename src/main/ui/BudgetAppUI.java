@@ -27,7 +27,7 @@ public class BudgetAppUI extends JFrame {
     private void initJFrame() {
         frame.setSize(1200, 1000);
         frame.setLocationRelativeTo(null);
-        cardLayout.show(cardPanel, "HomeCard");
+       // cardLayout.show(cardPanel, "HomeCard");
         frame.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
