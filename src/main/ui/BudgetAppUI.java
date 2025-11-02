@@ -72,21 +72,10 @@ public class BudgetAppUI extends JFrame {
         buttons.add(profileButton);
 
         setButtonSizes(buttons);
-        addButtonsToNavBar(buttons);
-        setButtonActionListener(buttons);
 
-
-        homeButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-        expensesButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-        saveOrLoadButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-        profileButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-       
         JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 95, 20));
         navBar.setBackground(customGreen);
-        navBar.add(saveOrLoadButton);
-        navBar.add(expensesButton);
-        navBar.add(homeButton);
-        navBar.add(profileButton);
+        addButtonsToNavBar(navBar, buttons);
 
         homeButton.addActionListener(e -> cardLayout.show(navBar, "HomeCard"));
         expensesButton.addActionListener(e -> cardLayout.show(navBar, "ExpensesCard"));
@@ -100,16 +89,15 @@ public class BudgetAppUI extends JFrame {
 
     // EFFECTS: sets sizes of buttons
     private void setButtonSizes(List<JButton> buttons) {
-
+        for (JButton button : buttons) {
+            button.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
+        }
     }
 
     // EFFECTS: adds buttons to navigation bar
-    private void addButtonsToNavBar(List<JButton> buttons) {
-
-    }
-
-    // EFFECTS: adds action listening "mouse click" to buttons
-    private void setButtonActionListener(List<JButton> buttons) {
-
+    private void addButtonsToNavBar(JPanel navBar, List<JButton> buttons) {
+        for (JButton button : buttons) {
+            navBar.add(button);
+        }
     }
 }
