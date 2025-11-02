@@ -95,4 +95,21 @@ public class BudgetAppUI extends JFrame {
 
         frame.add(navBar, BorderLayout.SOUTH);
     }
+
+
+
+    // EFFECTS: sets sizes of buttons
+    private void setButtonSizes(List<JButton> buttons) {
+
+    }
+
+    // EFFECTS: adds buttons to navigation bar
+    private void addButtonsToNavBar(List<JButton> buttons) {
+
+    }
+
+    // EFFECTS: adds action listening "mouse click" to buttons
+    private void setButtonActionListener(List<JButton> buttons) {
+
+    }
 }
