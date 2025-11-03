@@ -2,11 +2,13 @@ package ui.cards;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.Border;
 
 import model.Budget;
 import ui.BudgetAppUI;
@@ -23,29 +25,29 @@ public class HomeCard extends JPanel {
         this.setLayout(new BorderLayout());
         this.budget = budget;
         createCentrePanel();
-        initInfoBar();
+        initInfoBar(budget);
         initExpensesGraph();
         initRecentExpensesWindow();
         this.add(centrePanel, BorderLayout.CENTER);
     }
 
     // EFFECTS: creates info bar showing date and total budget etc..
-    private void initInfoBar() {
+    private void initInfoBar(Budget budget) {
         infoBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
         infoBar.setBackground(BudgetAppUI.customGreen);
      
-        initBudgetInfo();
+        initBudgetInfo(budget);
 
         this.add(infoBar, BorderLayout.NORTH);
     }
 
     // EFFECTS: creates panel showing a list of the most recent expenses
     private void initRecentExpensesWindow() {
-        JPanel recentExpensesWindow = new JPanel();
+        JPanel recentExpensesWindow = new JPanel(new FlowLayout(FlowLayout.LEFT));
         recentExpensesWindow.add(new JLabel("Recent Expenses: "));
         recentExpensesWindow.setBorder(BorderFactory.createEmptyBorder(150, 0, 0, 0));
 
-        
+
 
         centrePanel.add(recentExpensesWindow);
     }
@@ -61,12 +63,15 @@ public class HomeCard extends JPanel {
     }
 
     // creates the budget info panel displayed at top right of home page.
-    private void initBudgetInfo() {
+    private void initBudgetInfo(Budget budget) {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
+
+        JLabel totalBudget = new JLabel("$ Total Budget:   " + budget.getTotalBudget());
+        JLabel remainingBudget = new JLabel("$ Remaining Budget:   " + budget.getRemainingBudget());
         
-        budgetInfoPanel.add(new JLabel("$ Total Budget: "));
-        budgetInfoPanel.add(new JLabel("$ Remaining Budget: "));
+        budgetInfoPanel.add(totalBudget);
+        budgetInfoPanel.add(remainingBudget);
 
         infoBar.add(budgetInfoPanel);
     }
@@ -75,5 +80,11 @@ public class HomeCard extends JPanel {
     private void createCentrePanel() {
         centrePanel = new JPanel();
         centrePanel.setLayout(new BoxLayout(centrePanel, BoxLayout.Y_AXIS));
+    }
+
+    // EFFECTS: creates Jlabels for total and remainingBudget to show the 
+    // respective info cleanly.
+    private void createBudgetLabels() {
+
     }
 }
