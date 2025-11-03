@@ -18,6 +18,7 @@ public class HomeCard extends JPanel {
     private JPanel infoBar;
     private Budget budget;
     private JPanel centrePanel;
+
     
     // constructs the info bar at the top, recent expenses window and 
     // expenses graph 
@@ -67,11 +68,12 @@ public class HomeCard extends JPanel {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
-        JLabel totalBudget = new JLabel("$ Total Budget:   " + budget.getTotalBudget());
-        JLabel remainingBudget = new JLabel("$ Remaining Budget:   " + budget.getRemainingBudget());
-        
-        budgetInfoPanel.add(totalBudget);
-        budgetInfoPanel.add(remainingBudget);
+        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " + budget.getTotalBudget());
+        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + budget.getRemainingBudget());
+
+
+        budgetInfoPanel.add(totalBudgetLabel);
+        budgetInfoPanel.add(remainingBudgetLabel);
 
         infoBar.add(budgetInfoPanel);
     }
@@ -82,9 +84,4 @@ public class HomeCard extends JPanel {
         centrePanel.setLayout(new BoxLayout(centrePanel, BoxLayout.Y_AXIS));
     }
 
-    // EFFECTS: creates Jlabels for total and remainingBudget to show the 
-    // respective info cleanly.
-    private void createBudgetLabels() {
-
-    }
 }
