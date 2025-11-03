@@ -3,11 +3,9 @@ package ui.cards;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 
-
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 
 import ui.BudgetAppUI;
 
@@ -20,8 +18,8 @@ public class HomeCard extends JPanel {
     public HomeCard() {
         this.setLayout(new BorderLayout());
         initInfoBar();
-     //   initRecentExpensesWindow();
-       // initExpensesGraph();
+        initRecentExpensesWindow();
+        initExpensesGraph();
     }
 
     // EFFECTS: creates info bar showing date and total budget etc..
@@ -30,6 +28,7 @@ public class HomeCard extends JPanel {
         infoBar.setBackground(BudgetAppUI.customGreen);
      
         initBudgetInfo();
+
         this.add(infoBar, BorderLayout.NORTH);
     }
 
@@ -38,12 +37,8 @@ public class HomeCard extends JPanel {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
         
-
         budgetInfoPanel.add(new JLabel("$ Total Budget: "));
         budgetInfoPanel.add(new JLabel("$ Remaining Budget: "));
-
-
-
 
         infoBar.add(budgetInfoPanel);
 
