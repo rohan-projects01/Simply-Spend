@@ -46,6 +46,7 @@ public class HomeCard extends JPanel {
         recentExpensesWindow.add(new JLabel("Recent Expenses: "));
         recentExpensesWindow.setBorder(BorderFactory.createEmptyBorder(150, 0, 0, 0));
 
+        createExpensesTable(;)
 
 
         centrePanel.add(recentExpensesWindow);
@@ -80,6 +81,11 @@ public class HomeCard extends JPanel {
     private void createCentrePanel() {
         centrePanel = new JPanel();
         centrePanel.setLayout(new BoxLayout(centrePanel, BoxLayout.Y_AXIS));
+    }
+
+    // EFFECTS: creates JTable of expenses made by user.
+    private void createExpensesTable() {
+        
     }
 
 }
