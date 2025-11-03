@@ -1,7 +1,6 @@
 package ui.cards;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.FlowLayout;
 
 import javax.swing.BorderFactory;
@@ -23,10 +22,11 @@ public class HomeCard extends JPanel {
     public HomeCard(Budget budget) {
         this.setLayout(new BorderLayout());
         this.budget = budget;
-        initInfoBar();
-        initRecentExpensesWindow();
-        initExpensesGraph();
         createCentrePanel();
+        initInfoBar();
+        initExpensesGraph();
+        initRecentExpensesWindow();
+        this.add(centrePanel, BorderLayout.CENTER);
     }
 
     // EFFECTS: creates info bar showing date and total budget etc..
@@ -42,13 +42,10 @@ public class HomeCard extends JPanel {
     // EFFECTS: creates panel showing a list of the most recent expenses
     private void initRecentExpensesWindow() {
         JPanel recentExpensesWindow = new JPanel();
-        recentExpensesWindow.setLayout(new BorderLayout());
-      
-
-        recentExpensesWindow.add(new JLabel("Recent Expenses: "), BorderLayout.WEST);
+        recentExpensesWindow.add(new JLabel("Recent Expenses: "));
         recentExpensesWindow.setBorder(BorderFactory.createEmptyBorder(150, 0, 0, 0));
 
-
+        
 
         centrePanel.add(recentExpensesWindow);
     }
@@ -56,7 +53,11 @@ public class HomeCard extends JPanel {
 
     // EFFECTS: creates a graph of expenses segregated by category
     private void initExpensesGraph() {
-        
+        JPanel expensesGraph = new JPanel();
+        expensesGraph.add(new JLabel("GRAPH HERE..."));
+
+    
+        centrePanel.add(expensesGraph);
     }
 
     // creates the budget info panel displayed at top right of home page.
@@ -74,7 +75,5 @@ public class HomeCard extends JPanel {
     private void createCentrePanel() {
         centrePanel = new JPanel();
         centrePanel.setLayout(new BoxLayout(centrePanel, BoxLayout.Y_AXIS));
-        this.add(centrePanel, BorderLayout.CENTER);
     }
-
 }
