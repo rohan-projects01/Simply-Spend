@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import org.json.JSONObject;
 
 import model.Budget;
+import model.User;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo 
@@ -33,8 +34,8 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of Budget instance to destination file where we are
     // writing to. 
-    public void write(Budget b) {
-        JSONObject json = b.toJson();
+    public void write(User u) {
+        JSONObject json = u.toJson();
         saveToFile(json.toString(TAB));
 
     }
