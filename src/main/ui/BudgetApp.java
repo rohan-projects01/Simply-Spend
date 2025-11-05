@@ -39,6 +39,7 @@ public class BudgetApp {
         budgetInputHandler = new BudgetInputHandler(input, expenseInputHandler);
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
+        
         runBudgetApp();
 
     }
@@ -47,6 +48,7 @@ public class BudgetApp {
     // EFFECTS: processes the user's input and lets them set an initial budget.
     private void runBudgetApp() {
         System.out.println("Welcome to Simply Spend!");
+
         budget = new Budget(budgetInputHandler.getTotalBudget());
         warningAmt = budgetInputHandler.getWarningAmt();
 
