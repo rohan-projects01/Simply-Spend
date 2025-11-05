@@ -25,8 +25,5 @@ public class TestUser {
         assertEquals(1000.0, testUser.getBudget().getRemainingBudget());
         assertEquals(0.0, testUser.getBudget().getTotalSpent());
     }
-
-
-
-
+    
 }
