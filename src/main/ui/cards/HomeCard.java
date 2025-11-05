@@ -11,15 +11,12 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-import model.AbstractExpense;
 import model.Budget;
-import model.VariableExpense;
 import ui.BudgetAppUI;
 
 // represents the home page of the application
 public class HomeCard extends JPanel {
     private JPanel infoBar;
-    private Budget budget;
     private JPanel centrePanel;
     private DefaultTableModel modelTable;
 
@@ -27,7 +24,6 @@ public class HomeCard extends JPanel {
     // expenses graph
     public HomeCard(Budget budget) {
         this.setLayout(new BorderLayout());
-        this.budget = budget;
         createCentrePanel();
         initInfoBar(budget);
         initExpensesGraph();

@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.AbstractExpense;
-import model.Budget;
 import model.Debtor;
 import model.User;
 
