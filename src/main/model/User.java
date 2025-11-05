@@ -40,9 +40,11 @@ public class User implements Writable {
         JSONObject json = new JSONObject();
         json.put("username", username);
         json.put("password", password);
-        json.put("budget", budget);
-
+        if (budget == null) {
+            json.put("budget", JSONObject.NULL);
+        } else {
+            json.put("budget", budget.toJson());
+        }
         return json;
     }
-
 }

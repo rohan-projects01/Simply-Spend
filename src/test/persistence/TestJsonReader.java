@@ -13,6 +13,7 @@ import java.util.List;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
+import model.User;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
@@ -23,7 +24,7 @@ public class TestJsonReader extends TestJson {
     public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            Budget b = reader.read();
+            User u = reader.read();
             fail("IOException expected...");
         } catch (Exception e) {
             // expected.
@@ -34,11 +35,10 @@ public class TestJsonReader extends TestJson {
     public void testReaderEmptyBudget() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyBudget.json");
         try {
-            Budget b = reader.read();
-            assertEquals(1000, b.getTotalBudget());
-            assertEquals(0, b.getTotalSpent());
-            assertEquals(1000, b.getRemainingBudget());
-            assertEquals(0, b.getExpenses().size());
+            User u = reader.read();
+            assertEquals("rohan", u.getUsername());
+            assertEquals("budget123!", u.getPassword());
+            assertNull(u.getBudget());
         } catch (Exception e) {
             fail("Couldn't read from file");
         }
@@ -57,7 +57,7 @@ public class TestJsonReader extends TestJson {
         list.add(pranav);
         list.add(quentin);
         try {
-            Budget b = reader.read();
+            User u = reader.read();
             assertEquals(1000, b.getTotalBudget());
             assertEquals(25.15, b.getTotalSpent());
             assertEquals(974.85, b.getRemainingBudget());
