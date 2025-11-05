@@ -12,9 +12,22 @@ public class User {
         this.username = username;
         this.password = password;
         this.budget = null;
-
     }
 
+    public String getUsername() {
+        return username;
+    }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public Budget getBudget() {
+        return budget;
+    }
+
+    public void setBudget(Budget budget) {
+        this.budget = budget;
+    }
 
 }
