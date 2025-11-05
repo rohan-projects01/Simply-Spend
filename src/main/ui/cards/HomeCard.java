@@ -7,11 +7,13 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
 import model.Budget;
+import model.VariableExpense;
 import ui.BudgetAppUI;
 
 // represents the home page of the application
@@ -48,9 +50,9 @@ public class HomeCard extends JPanel {
         JPanel recentExpensesWindow = new JPanel(new BorderLayout());
         recentExpensesWindow.add(new JLabel("Recent Expenses: "), BorderLayout.CENTER);
         recentExpensesWindow.setBorder(BorderFactory.createEmptyBorder(150, 0, 0, 0));
-        JTable table = createExpensesTable();
+    
 
-        recentExpensesWindow.add(table, BorderLayout.SOUTH);
+       // recentExpensesWindow.add(table, BorderLayout.SOUTH);
         centrePanel.add(recentExpensesWindow);
     }
 
@@ -84,7 +86,7 @@ public class HomeCard extends JPanel {
     }
 
     // EFFECTS: creates JTable of expenses made by user.
-    private JTable createExpensesTable() {
+    private JScrollPane createExpensesTable() {
         String[] columnNames = {
                 "Name: ",
                 "Price: $",
@@ -95,22 +97,9 @@ public class HomeCard extends JPanel {
 
         modelTable = new DefaultTableModel(columnNames, 0);
         JTable expensesTable = new JTable(modelTable);
+        JScrollPane scrollPane = new JScrollPane(expensesTable);
 
-        updateTable();
-        return expensesTable;
+        return scrollPane;
     }
-
-    public void updateTable() {
-        modelTable.setRowCount(0);
-
-        for (AbstractExpense expense : budget.getExpenses()) {
-            modelTable.insertRow(0, new Object[] {
-                expense.getDescription(),
-                Double.toString(expense.getPrice()),
-                expense.getDate().toString(),
-                "empty",
-                "empty"
-            });
-        }
-    }
+ 
 }
