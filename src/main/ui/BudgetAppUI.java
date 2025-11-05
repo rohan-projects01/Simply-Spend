@@ -19,7 +19,7 @@ import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
-import ui.cards.SaveOrLoadCard;
+import ui.cards.SaveCard;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame {
@@ -68,7 +68,7 @@ public class BudgetAppUI extends JFrame {
         cardPanel.add(new LoginCard(), "LoginCard");
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
-        cardPanel.add(new SaveOrLoadCard(), "SaveOrLoadCard");
+        cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
@@ -81,10 +81,10 @@ public class BudgetAppUI extends JFrame {
 
         JButton homeButton = new JButton("Home");
         JButton expensesButton = new JButton("Expenses");
-        JButton saveOrLoadButton = new JButton("Save/Load");
+        JButton saveButton = new JButton("Save");
         JButton profileButton = new JButton("Profile");
 
-        buttons.add(saveOrLoadButton);
+        buttons.add(saveButton);
         buttons.add(expensesButton);
         buttons.add(homeButton);
         buttons.add(profileButton);
@@ -97,7 +97,7 @@ public class BudgetAppUI extends JFrame {
 
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         expensesButton.addActionListener(e -> cardLayout.show(cardPanel, "ExpensesCard"));
-        saveOrLoadButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveOrLoadCard"));
+        saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
         navBar.setVisible(false);
@@ -120,6 +120,7 @@ public class BudgetAppUI extends JFrame {
 
     public void setUser(User user) {
         this.user = user;
+        loadUser();
         cardLayout.show(cardPanel, "HomeCard");
         navBar.setVisible(true);
     }
