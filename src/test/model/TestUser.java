@@ -5,6 +5,9 @@ import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class TestUser {
     private User testUser;
 
@@ -32,14 +35,16 @@ public class TestUser {
     void testToJson() {
         Budget budget = new Budget(1250.0);
         testUser.setBudget(budget);
-        JSONObject json = new JSONObject();
-        json.put("username", "Rohan");
-        json.put("password", "Budget123!");
-        json.put("budget", budget);
+        JSONObject json = testUser.toJson();
 
-        assertEquals(json.getString("username"), testUser.toJson().getString("username"));
-        assertEquals(json.getString("password"), testUser.toJson().getString("password"));
-        assertEquals(json.get("budget"), testUser.toJson().get("budget"));
+        assertEquals("Rohan", json.getString("username"));
+        assertEquals("Budget123!", json.getString("password"));
+        assertFalse(json.isNull("budget"));
+
+        JSONObject b = json.getJSONObject("budget");
+        assertEquals(1250.0, b.get("totalBudget"));
+        assertEquals(1250.0, b.get("remainingBudget"));
+        assertEquals(0.0, b.get("totalSpent"));
     }
     
 }
