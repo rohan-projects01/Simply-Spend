@@ -55,7 +55,10 @@ public class JsonReader {
         String username = jsonObject.getString("username");
         String password = jsonObject.getString("password");
         User u = new User(username, password);
-        addBudget(u, jsonObject);
+
+        if (!jsonObject.isNull("budget")) {
+            addBudget(u, jsonObject);
+        }
         return u;
     }
 
@@ -97,14 +100,14 @@ public class JsonReader {
         b.addExpense(ve);
 
         // if (type.equalsIgnoreCase("Variable")) {
-        //      variableExpense...
+        // variableExpense...
         // } else {
-        //     fixedExpense...
+        // fixedExpense...
         // }
     }
 
     // MODIFIES: Debtor
-    // EFFECTS: parses a debtor from JSON object and returns it. 
+    // EFFECTS: parses a debtor from JSON object and returns it.
     private Debtor createDebtor(JSONObject jsonDebtor) {
         String name = jsonDebtor.getString("name");
         double amtBorrowed = jsonDebtor.getDouble("amtBorrowed");

@@ -19,7 +19,7 @@ public class Budget implements Writable {
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
     // and an empty list of expenses and totalSpent of zero dollars.
-    public Budget(Double totalBudget) {
+    public Budget(Double totalBudget) { // should be able to start them with zero now!
         this.totalBudget = totalBudget;
         remainingBudget = this.totalBudget;
         this.expenses = new ArrayList<>();
