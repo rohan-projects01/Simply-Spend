@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import model.Budget;
 import model.Debtor;
+import model.User;
 //import model.FixedExpense;
 import model.VariableExpense;
 
@@ -49,7 +50,12 @@ public class JsonReader {
 
     }
 
-    // EFFECTS: parses budget from JSON object and returns it
+    // EFFECTS: parses user from JSON object and returns it
+    private User parseUser(JSONObject jsonObject) {
+        
+    }
+
+    // EFFECTS: parses budget from JSON object and it to User.
     private Budget parseBudget(JSONObject jsonObject) {
         double totalBudget = jsonObject.getDouble("totalBudget");
         Budget b = new Budget(totalBudget);
