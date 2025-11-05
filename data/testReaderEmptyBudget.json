@@ -1,6 +1,5 @@
 {
-    "expenses": [],
-    "totalBudget": "1000",
-    "totalSpent": "0",
-    "remainingBudget": "1000"
+    "password": "budget123!",
+    "username": "rohan",
+    "budget": null
 }

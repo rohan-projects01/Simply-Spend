@@ -57,7 +57,8 @@ public class JsonReader {
         User u = new User(username, password);
 
         if (!jsonObject.isNull("budget")) {
-            addBudget(u, jsonObject);
+            JSONObject jsonBudget = jsonObject.getJSONObject("budget");
+            addBudget(u, jsonBudget);
         }
         return u;
     }

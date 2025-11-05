@@ -58,10 +58,10 @@ public class TestJsonReader extends TestJson {
         list.add(quentin);
         try {
             User u = reader.read();
-            assertEquals(1000, b.getTotalBudget());
-            assertEquals(25.15, b.getTotalSpent());
-            assertEquals(974.85, b.getRemainingBudget());
-            List<AbstractExpense> expenses = b.getExpenses();
+            assertEquals(1000, u.getBudget().getTotalBudget());
+            assertEquals(25.15, u.getBudget().getTotalSpent());
+            assertEquals(974.85, u.getBudget().getRemainingBudget());
+            List<AbstractExpense> expenses = u.getBudget().getExpenses();
             assertEquals(2, expenses.size());
             checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, "Variable", expenses.get(0));
             checkVariableExpense(15.15, LocalDate.of(2025, 10, 22), "candy", new ArrayList<>(), "Variable", expenses.get(1));
