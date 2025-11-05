@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 import persistence.Writable;
 
 // Represents a user, with a username, password, and budget associated with them.
@@ -30,6 +32,12 @@ public class User implements Writable {
 
     public void setBudget(Budget budget) {
         this.budget = budget;
+    }
+
+    @Override
+    // EFFECTS: converts user object to JSON object
+    public JSONObject toJson() {
+        
     }
 
 }
