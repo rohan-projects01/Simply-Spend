@@ -1,7 +1,9 @@
 package model;
 
+import persistence.Writable;
+
 // Represents a user, with a username, password, and budget associated with them.
-public class User {
+public class User implements Writable {
     private String username;
     private String password;
     private Budget budget;
