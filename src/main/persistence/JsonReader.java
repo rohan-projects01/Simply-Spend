@@ -52,16 +52,20 @@ public class JsonReader {
 
     // EFFECTS: parses user from JSON object and returns it
     private User parseUser(JSONObject jsonObject) {
-        return null;
-        
+        String username = jsonObject.getString("username");
+        String password = jsonObject.getString("password");
+        User u = new User(username, password);
+        addBudget(u, jsonObject);
+        return u;
     }
 
+    // MODIFIES: user
     // EFFECTS: parses budget from JSON object and it to User.
-    private Budget parseBudget(JSONObject jsonObject) {
+    private void addBudget(User u, JSONObject jsonObject) {
         double totalBudget = jsonObject.getDouble("totalBudget");
         Budget b = new Budget(totalBudget);
         addExpenses(b, jsonObject);
-        return b;
+        u.setBudget(b);
     }
 
     // MODIFIES: Budget
