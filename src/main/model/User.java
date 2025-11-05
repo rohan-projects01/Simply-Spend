@@ -37,7 +37,12 @@ public class User implements Writable {
     @Override
     // EFFECTS: converts user object to JSON object
     public JSONObject toJson() {
-        
+        JSONObject json = new JSONObject();
+        json.put("username", username);
+        json.put("password", password);
+        json.put("budget", budget);
+
+        return json;
     }
 
 }
