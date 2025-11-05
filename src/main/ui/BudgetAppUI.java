@@ -10,9 +10,10 @@ import java.util.List;
 
 import javax.swing.*;
 
-import model.Budget;
+
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
+import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
 import ui.cards.SaveOrLoadCard;
 
@@ -25,13 +26,12 @@ public class BudgetAppUI extends JFrame {
     private final int BUTTON_HEIGHT = 47;
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
-    private final Budget budget;
+
 
     // constructor sets up JFrame and navBar to switch between cards in application, common
     // to all views. 
     public BudgetAppUI() {
         frame = new JFrame();
-        this.budget = new Budget(null);
         initCards();
         initJFrame();
         initNavBar();
@@ -42,7 +42,7 @@ public class BudgetAppUI extends JFrame {
     private void initJFrame() {
         frame.setSize(1200, 1000);
         frame.setLocationRelativeTo(null);
-        cardLayout.show(cardPanel, "HomeCard");
+        cardLayout.show(cardPanel, "LoginCard");
         frame.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -53,7 +53,8 @@ public class BudgetAppUI extends JFrame {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
 
-        cardPanel.add(new HomeCard(budget), "HomeCard");
+        cardPanel.add(new LoginCard(), "LoginCard");
+        cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveOrLoadCard(), "SaveOrLoadCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");

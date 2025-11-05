@@ -22,21 +22,21 @@ public class HomeCard extends JPanel {
 
     // constructs the info bar at the top, recent expenses window and
     // expenses graph
-    public HomeCard(Budget budget) {
+    public HomeCard() {
         this.setLayout(new BorderLayout());
         createCentrePanel();
-        initInfoBar(budget);
+        initInfoBar();
         initExpensesGraph();
         initRecentExpensesWindow();
         this.add(centrePanel, BorderLayout.CENTER);
     }
 
     // EFFECTS: creates info bar showing date and total budget etc..
-    private void initInfoBar(Budget budget) {
+    private void initInfoBar() {
         infoBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
         infoBar.setBackground(BudgetAppUI.customGreen);
 
-        initBudgetInfo(budget);
+        initBudgetInfo();
 
         this.add(infoBar, BorderLayout.NORTH);
     }
@@ -61,12 +61,12 @@ public class HomeCard extends JPanel {
     }
 
     // creates the budget info panel displayed at top right of home page.
-    private void initBudgetInfo(Budget budget) {
+    private void initBudgetInfo() {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
-        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " + budget.getTotalBudget());
-        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + budget.getRemainingBudget());
+        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " );
+        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " );
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);
