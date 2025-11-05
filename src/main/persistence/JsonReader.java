@@ -32,10 +32,10 @@ public class JsonReader {
 
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Budget read() throws IOException {
+    public User read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseBudget(jsonObject);
+        return parseUser(jsonObject);
 
     }
 
@@ -52,6 +52,7 @@ public class JsonReader {
 
     // EFFECTS: parses user from JSON object and returns it
     private User parseUser(JSONObject jsonObject) {
+        return null;
         
     }
 

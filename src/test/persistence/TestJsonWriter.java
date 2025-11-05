@@ -13,6 +13,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
+import model.User;
 import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
@@ -34,18 +35,18 @@ public class TestJsonWriter extends TestJson {
     @Test
     public void testWriterEmptyBudget() {
         try {
-            Budget b = new Budget(1000.0);
+            //Budget b = new Budget(1000.0);
+            User u = new User("rohan", "budget123!");
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyBudget.json");
             writer.open();
-            writer.write(b);
+            writer.write(u);
             writer.close();
 
             JsonReader reader = new JsonReader("./data/testWriterEmptyBudget.json");
-            b = reader.read();
-            assertEquals(1000.0, b.getTotalBudget());
-            assertEquals(0.0, b.getTotalSpent());
-            assertEquals(1000.0, b.getRemainingBudget());
-            assertEquals(0, b.getExpenses().size());
+            u = reader.read();
+            assertEquals("rohan", u.getUsername());
+            assertEquals("budget123!", u.getPassword());
+            assertNull(u.getBudget());
 
         } catch (IOException e) {
             fail("IOException should not have been thrown...");
@@ -55,6 +56,7 @@ public class TestJsonWriter extends TestJson {
     @Test
     public void testWriterGeneralBudget() {
         try {
+            User u = new User("rohan", "budget123!");
             Budget b = new Budget(1000.0);
             Debtor ben = new Debtor("ben", 10.00);
             Debtor pranav = new Debtor("pranav", 25.05);
@@ -65,15 +67,20 @@ public class TestJsonWriter extends TestJson {
             list.add(pranav);
             list.add(quentin);
 
+            u.setBudget(b);
+
             b.addExpense(VariableExpense.createVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list));
             b.addExpense(VariableExpense.createVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>()));
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralBudget.json");
             writer.open();
-            writer.write(b);
+            writer.write(u);
             writer.close();
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralBudget.json");
-            b = reader.read();
+            u = reader.read();
+            assertEquals("rohan", u.getUsername());
+            assertEquals("budget123!", u.getPassword());
+            assertEquals(b, u.getBudget());
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(115.15, b.getTotalSpent());
             assertEquals(884.85, b.getRemainingBudget());

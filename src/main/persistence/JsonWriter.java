@@ -5,8 +5,6 @@ import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
 import org.json.JSONObject;
-
-import model.Budget;
 import model.User;
 
 // Referenced from the JsonSerialization Demo
