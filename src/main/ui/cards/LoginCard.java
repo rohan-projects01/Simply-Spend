@@ -1,6 +1,8 @@
 package ui.cards;
 
-public class LoginCard {
+import javax.swing.JPanel;
+
+public class LoginCard extends JPanel {
 
     public LoginCard(){}
 
