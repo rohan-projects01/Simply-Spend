@@ -5,12 +5,16 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
 
-
+import model.User;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
@@ -26,11 +30,19 @@ public class BudgetAppUI extends JFrame {
     private final int BUTTON_HEIGHT = 47;
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
+    private JPanel navBar;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/budget.json";
+    private User user;
 
-
-    // constructor sets up JFrame and navBar to switch between cards in application, common
-    // to all views. 
+    // constructor sets up JFrame and navBar to switch between cards in application,
+    // common
+    // to all views.
     public BudgetAppUI() {
+        this.user = null;
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
         initCards();
         initJFrame();
@@ -79,7 +91,7 @@ public class BudgetAppUI extends JFrame {
 
         setButtonSizes(buttons);
 
-        JPanel navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 95, 20));
+        navBar = new JPanel(new FlowLayout(FlowLayout.CENTER, 95, 20));
         navBar.setBackground(customGreen);
         addButtonsToNavBar(navBar, buttons);
 
@@ -88,6 +100,7 @@ public class BudgetAppUI extends JFrame {
         saveOrLoadButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveOrLoadCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
+        navBar.setVisible(false);
         frame.add(navBar, BorderLayout.SOUTH);
     }
 
@@ -104,4 +117,35 @@ public class BudgetAppUI extends JFrame {
             navBar.add(button);
         }
     }
+
+    public void setUser(User user) {
+        this.user = user;
+        cardLayout.show(cardPanel, "HomeCard");
+        navBar.setVisible(true);
+    }
+
+    // MODIFIES; this
+    // EFFECTS: saves budget to file.
+    private void saveUser() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(user);
+            jsonWriter.close();
+            System.out.println("Saved user to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES; this
+    // EFFECTS: loads budget from file.
+    private void loadUser() {
+        try {
+            user = jsonReader.read();
+            System.out.println("Loaded user from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
 }
