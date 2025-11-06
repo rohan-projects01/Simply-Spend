@@ -57,6 +57,12 @@ public class LoginCard extends JPanel {
         this.add(rightPanel);
     }
 
+    // EFFECTS: creates the username label and text field for user to enter their
+    // username. 
+    private JPanel createUsernamePanel() {
+    
+    }
+
     // EFFECTS: creates JPanel for login form, setting its layout manager, and borders.
     private JPanel createRightPanel() {
         JPanel rightPanel = new JPanel();
