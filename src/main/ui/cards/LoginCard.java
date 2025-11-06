@@ -19,6 +19,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 // Represents the login/signup page of the application
@@ -43,19 +44,29 @@ public class LoginCard extends JPanel {
 
     // EFFECTS: creates the right hand side of the screen: the login form.
     private void initRightPanel() {
-        JPanel rightPanel = new JPanel();
+        JPanel rightPanel = createRightPanel();
 
+        JLabel loginLabel = new JLabel("LOGIN", SwingConstants.CENTER);
+        loginLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 50));
+        loginLabel.setAlignmentX(CENTER_ALIGNMENT);
+        rightPanel.add(loginLabel);
+
+        JPanel usernamePanel = createUsernamePanel();
+        
+
+        this.add(rightPanel);
+    }
+
+    // EFFECTS: creates JPanel for login form, setting its layout manager, and borders.
+    private JPanel createRightPanel() {
+        JPanel rightPanel = new JPanel();
+        rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
+        
         Border raisedbevel = BorderFactory.createRaisedBevelBorder();
         Border loweredbevel = BorderFactory.createLoweredBevelBorder();
         rightPanel.setBorder(BorderFactory.createCompoundBorder(raisedbevel, loweredbevel));
 
-        JLabel loginLabel = new JLabel("LOGIN");
-        loginLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 50));
-        rightPanel.add(loginLabel);
-
-        
-
-        this.add(rightPanel);
+        return rightPanel;
     }
 
 
