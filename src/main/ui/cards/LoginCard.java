@@ -53,15 +53,11 @@ public class LoginCard extends JPanel {
         loginLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 50));
         rightPanel.add(loginLabel);
 
-        createUserValidationFields();
+        
 
         this.add(rightPanel);
     }
 
-    private void createUserValidationFields() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'initUserValidationFields'");
-    }
 
 
 
