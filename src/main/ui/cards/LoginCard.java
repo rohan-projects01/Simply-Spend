@@ -13,6 +13,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -50,17 +51,56 @@ public class LoginCard extends JPanel {
         loginLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 50));
         loginLabel.setAlignmentX(CENTER_ALIGNMENT);
         rightPanel.add(loginLabel);
+        rightPanel.add(Box.createVerticalStrut(100));
 
         JPanel usernamePanel = createUsernamePanel();
-        
+        rightPanel.add(usernamePanel);
+        rightPanel.add(Box.createVerticalStrut(50));
+
+        JPanel passwordPanel = createPasswordPanel();
+        rightPanel.add(passwordPanel);
 
         this.add(rightPanel);
+    }
+
+    private JPanel createPasswordPanel() {
+        JPanel passwordPanel = new JPanel();
+        passwordPanel.setLayout(new BoxLayout(passwordPanel, BoxLayout.Y_AXIS));
+        passwordPanel.setAlignmentX(CENTER_ALIGNMENT);
+
+        JLabel passwordLabel = new JLabel("Password: ");
+        passwordLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
+        passwordLabel.setAlignmentX(LEFT_ALIGNMENT);
+
+        JPasswordField passwordField = new JPasswordField();
+        passwordField.setAlignmentX(LEFT_ALIGNMENT);
+        passwordField.setMaximumSize(new Dimension(1000, 50));
+
+        passwordPanel.add(passwordLabel);
+        passwordPanel.add(passwordField);
+
+        return passwordPanel;
     }
 
     // EFFECTS: creates the username label and text field for user to enter their
     // username. 
     private JPanel createUsernamePanel() {
-    
+        JPanel usernamePanel = new JPanel();
+        usernamePanel.setLayout(new BoxLayout(usernamePanel, BoxLayout.Y_AXIS));
+        usernamePanel.setAlignmentX(CENTER_ALIGNMENT);
+
+        JLabel usernameLabel = new JLabel("Username: ");
+        usernameLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
+        usernameLabel.setAlignmentX(LEFT_ALIGNMENT);
+
+        JTextField usernameField = new JTextField();
+        usernameField.setAlignmentX(LEFT_ALIGNMENT);
+        usernameField.setMaximumSize(new Dimension(1000, 50));
+
+        usernamePanel.add(usernameLabel);
+        usernamePanel.add(usernameField);
+
+        return usernamePanel;
     }
 
     // EFFECTS: creates JPanel for login form, setting its layout manager, and borders.
