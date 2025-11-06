@@ -115,7 +115,4 @@ public class LoginCard extends JPanel {
         return rightPanel;
     }
 
-
-
-
 }
