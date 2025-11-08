@@ -16,6 +16,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
+
 // Represents the login/signup page of the application
 public class LoginCard extends JPanel {
 
