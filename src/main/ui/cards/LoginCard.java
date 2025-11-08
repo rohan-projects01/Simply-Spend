@@ -26,8 +26,8 @@ public class LoginCard extends JPanel {
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
-      //  initLogInButton(); -> start here, create new button classes to implement functionality! (Abstract class to handle user input fields)
-      //  initSignUpButton();
+        initLogInButton();
+        initSignUpButton();
     }
 
     // EFFECTS: creates the left hand side of the screen, mainly the image and
@@ -111,5 +111,19 @@ public class LoginCard extends JPanel {
 
         return rightPanel;
     }
+
+    // EFFECTS: creates a log in button that when clicked will perform the login process
+    // login if user has an account, error otherwise.
+    private void initLogInButton() {
+        
+    }
+
+    // EFFECTS: creates a sign up button that when clicked will perform the user account creation 
+    // process.
+    private void initSignUpButton() {
+        
+    }
+
+
 
 }
