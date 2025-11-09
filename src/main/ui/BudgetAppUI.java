@@ -5,7 +5,6 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +30,7 @@ public class BudgetAppUI extends JFrame {
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
     private JPanel navBar;
-    private JsonWriter jsonWriter;
+   // private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
     private User user;
@@ -41,7 +40,7 @@ public class BudgetAppUI extends JFrame {
     // to all views.
     public BudgetAppUI() {
         this.user = null;
-        jsonWriter = new JsonWriter(JSON_STORE);
+    //    jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
         initCards();
@@ -125,18 +124,18 @@ public class BudgetAppUI extends JFrame {
         navBar.setVisible(true);
     }
 
-    // MODIFIES; this
-    // EFFECTS: saves budget to file.
-    private void saveUser() {
-        try {
-            jsonWriter.open();
-            jsonWriter.write(user);
-            jsonWriter.close();
-            System.out.println("Saved user to " + JSON_STORE);
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to write file: " + JSON_STORE);
-        }
-    }
+    // // MODIFIES; this
+    // // EFFECTS: saves budget to file.
+    // private void saveUser() {
+    //     try {
+    //         jsonWriter.open();
+    //         jsonWriter.write(user);
+    //         jsonWriter.close();
+    //         System.out.println("Saved user to " + JSON_STORE);
+    //     } catch (FileNotFoundException e) {
+    //         System.out.println("Unable to write file: " + JSON_STORE);
+    //     }
+    // }
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.

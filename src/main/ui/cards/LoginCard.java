@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
-
+import java.io.IOException;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -17,14 +17,21 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
+import model.User;
+import persistence.JsonReader;
+
 
 
 // Represents the login/signup page of the application
 public class LoginCard extends JPanel {
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/budget.json";
+   // private User user;
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
     public LoginCard() {
+        jsonReader = new JsonReader(JSON_STORE);
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
@@ -58,17 +65,26 @@ public class LoginCard extends JPanel {
         rightPanel.add(passwordPanel);
 
         JButton loginButton = new JButton();
-        loginButton.addActionListener(e -> authenticateUser());
+       // loginButton.addActionListener(e -> authenticateUser());
 
         this.add(rightPanel);
     }
 
 
-    // EFFECTS: checks if user exists, if so logs them in (loads their data),
-    // if not throws InvalidUserException
-    private void authenticateUser() {
+    // // EFFECTS: checks if user exists, if so logs them in (loads their data),
+    // // if not throws InvalidUserException
+    // private void authenticateUser() {
+    //     try {
+    //         user = jsonReader.read();
+    //         System.out.println("Loaded user from " + JSON_STORE);
+    //     } catch (IOException e) {
+    //         System.out.println("Unable to read from file: " + JSON_STORE);
+    //     }
+
+
+
        
-    }
+    // }
 
 
 
@@ -126,5 +142,16 @@ public class LoginCard extends JPanel {
 
         return rightPanel;
     }
+
+    // // MODIFIES; this
+    // // EFFECTS: loads budget from file.
+    // private void loadUser() {
+    //     try {
+    //         user = jsonReader.read();
+    //         System.out.println("Loaded user from " + JSON_STORE);
+    //     } catch (IOException e) {
+    //         System.out.println("Unable to read from file: " + JSON_STORE);
+    //     }
+    // }
 
 }
