@@ -23,28 +23,38 @@ public class Users implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a user to the list of users
+    // EFFECTS: adds a user to the list of users 
     public void addUser(User user) {
-
+        users.add(user);
     }
 
     // EFFECTS: checks if given user is in the list of current users
     public Boolean authenticateUser(String username, String password) {
+        for (User user : users) {
+            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                return true;
+            }
+        }
         return false;
-
     }
 
     @Override
     // EFFECTS: converts users object to JsonObject
     public JSONObject toJson() {
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("users", usersToJson());
+        return json;
     }
 
 
     // EFFECTS: returns users in this application as a JSON array
-    public JSONArray usersToJson() {
-        return null;
+    private JSONArray usersToJson() {
+        JSONArray jsonArray = new JSONArray();
 
+        for (User user : users) {
+            jsonArray.put(user.toJson());
+        }
+        return jsonArray;
     }
 
 
