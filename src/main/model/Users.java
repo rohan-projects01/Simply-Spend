@@ -13,7 +13,7 @@ import persistence.Writable;
 public class Users implements Writable {
     private List<User> users;
 
-    // constructs a list of users...
+    // constructs an empty list of users...
     public Users() {
         users = new ArrayList<>();
     }
@@ -24,7 +24,7 @@ public class Users implements Writable {
 
     // MODIFIES: this
     // EFFECTS: adds a user to the list of users
-    public void addUser() {
+    public void addUser(User user) {
 
     }
 
