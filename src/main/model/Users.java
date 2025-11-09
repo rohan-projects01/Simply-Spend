@@ -57,11 +57,4 @@ public class Users implements Writable {
         return jsonArray;
     }
 
-    
-
-
-
-
-
-
 }
