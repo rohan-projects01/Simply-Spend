@@ -18,6 +18,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 
+
 // Represents the login/signup page of the application
 public class LoginCard extends JPanel {
 
@@ -27,8 +28,6 @@ public class LoginCard extends JPanel {
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
-        initLogInButton();
-        initSignUpButton();
     }
 
     // EFFECTS: creates the left hand side of the screen, mainly the image and
@@ -58,8 +57,23 @@ public class LoginCard extends JPanel {
         JPanel passwordPanel = createPasswordPanel();
         rightPanel.add(passwordPanel);
 
+        JButton loginButton = new JButton();
+        loginButton.addActionListener(e -> authenticateUser());
+
         this.add(rightPanel);
     }
+
+
+    // EFFECTS: checks if user exists, if so logs them in (loads their data),
+    // if not throws InvalidUserException
+    private void authenticateUser() {
+       
+    }
+
+
+
+
+
 
     private JPanel createPasswordPanel() {
         JPanel passwordPanel = new JPanel();
@@ -112,19 +126,5 @@ public class LoginCard extends JPanel {
 
         return rightPanel;
     }
-
-    // EFFECTS: creates a log in button that when clicked will perform the login process
-    // login if user has an account, error otherwise.
-    private void initLogInButton() {
-        
-    }
-
-    // EFFECTS: creates a sign up button that when clicked will perform the user account creation 
-    // process.
-    private void initSignUpButton() {
-        
-    }
-
-
 
 }
