@@ -80,7 +80,6 @@ public class TestJsonWriter extends TestJson {
             u = reader.read();
             assertEquals("rohan", u.getUsername());
             assertEquals("budget123!", u.getPassword());
-           // assertEquals(b, u.getBudget()); -> override hashcode, equals to fix this!
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(115.15, b.getTotalSpent());
             assertEquals(884.85, b.getRemainingBudget());

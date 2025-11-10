@@ -117,12 +117,12 @@ public class BudgetAppUI extends JFrame {
         }
     }
 
-    public void setUser(User user) {
-        this.user = user;
-        loadUser();
-        cardLayout.show(cardPanel, "HomeCard");
-        navBar.setVisible(true);
-    }
+    // public void setUser(User user) {
+    //     this.user = user;
+    //     loadUser();
+    //     cardLayout.show(cardPanel, "HomeCard");
+    //     navBar.setVisible(true);
+    // }
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
@@ -139,13 +139,13 @@ public class BudgetAppUI extends JFrame {
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.
-    private void loadUser() {
-        try {
-            user = jsonReader.read();
-            System.out.println("Loaded user from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
-    }
+    // private void loadUser() {
+    //     try {
+    //         user = jsonReader.read();
+    //         System.out.println("Loaded user from " + JSON_STORE);
+    //     } catch (IOException e) {
+    //         System.out.println("Unable to read from file: " + JSON_STORE);
+    //     }
+    // }
 
 }
