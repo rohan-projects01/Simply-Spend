@@ -38,6 +38,11 @@ public class Users implements Writable {
         return false;
     }
 
+    // EFFECTS: finds a user from list of users or returns null otherwise
+    public User findUser(String username, String password) {
+        return null;
+    }
+
     @Override
     // EFFECTS: converts users object to JsonObject
     public JSONObject toJson() {
