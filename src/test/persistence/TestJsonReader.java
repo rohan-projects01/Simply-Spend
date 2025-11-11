@@ -12,7 +12,7 @@ import java.util.List;
 
 import model.AbstractExpense;
 import model.Debtor;
-import model.User;
+import model.Users;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
@@ -23,7 +23,7 @@ public class TestJsonReader extends TestJson {
     public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            User u = reader.read();
+            Users users = reader.read();
             fail("IOException expected...");
         } catch (Exception e) {
             // expected.
@@ -34,10 +34,10 @@ public class TestJsonReader extends TestJson {
     public void testReaderEmptyBudget() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyBudget.json");
         try {
-            User u = reader.read();
-            assertEquals("rohan", u.getUsername());
-            assertEquals("budget123!", u.getPassword());
-            assertNull(u.getBudget());
+            Users users = reader.read();
+            assertEquals("rohan", users.getUsers().get(0).getUsername());
+            assertEquals("budget123!", users.getUsers().get(0).getPassword());
+            assertNull(users.getUsers().get(0).getBudget());
         } catch (Exception e) {
             fail("Couldn't read from file");
         }
@@ -55,12 +55,13 @@ public class TestJsonReader extends TestJson {
         list.add(ben);
         list.add(pranav);
         list.add(quentin);
+        
         try {
-            User u = reader.read();
-            assertEquals(1000, u.getBudget().getTotalBudget());
-            assertEquals(25.15, u.getBudget().getTotalSpent());
-            assertEquals(974.85, u.getBudget().getRemainingBudget());
-            List<AbstractExpense> expenses = u.getBudget().getExpenses();
+            Users users = reader.read();
+            assertEquals(1000, users.getUsers().get(0).getBudget().getTotalBudget());
+            assertEquals(25.15, users.getUsers().get(0).getBudget().getTotalSpent());
+            assertEquals(974.85, users.getUsers().get(0).getBudget().getRemainingBudget());
+            List<AbstractExpense> expenses = users.getUsers().get(0).getBudget().getExpenses();
             assertEquals(2, expenses.size());
             checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, "Variable", expenses.get(0));
             checkVariableExpense(15.15, LocalDate.of(2025, 10, 22), "candy", new ArrayList<>(), "Variable", expenses.get(1));
