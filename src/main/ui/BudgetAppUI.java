@@ -31,17 +31,17 @@ public class BudgetAppUI extends JFrame {
     private List<JButton> buttons;
     private JPanel navBar;
    // private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
+  //  private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
-    private User user;
+   // private User user;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common
     // to all views.
     public BudgetAppUI() {
-        this.user = null;
+     //   this.user = null;
     //    jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
+     //   jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
         initCards();
         initJFrame();
