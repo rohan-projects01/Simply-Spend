@@ -33,10 +33,10 @@ public class JsonReader {
 
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public User read() throws IOException {
+    public Users read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseUser(jsonObject);
+        return parseUsers(jsonObject);
 
     }
 
@@ -53,11 +53,17 @@ public class JsonReader {
 
     // EFFECTS: parses users from JSON object and returns it
     private Users parseUsers(JSONObject jsonObject) {
-        
+        Users users = new Users();
+        JSONArray jsonArray = jsonObject.getJSONArray("users");
+        for (Object json : jsonArray) {
+            JSONObject nextUser = (JSONObject) json;
+            addUser(users, nextUser);
+        }
+        return users; 
     }
 
     // EFFECTS: parses user from JSON object and returns it
-    private User parseUser(JSONObject jsonObject) {
+    private void addUser(Users users, JSONObject jsonObject) {
         String username = jsonObject.getString("username");
         String password = jsonObject.getString("password");
         User u = new User(username, password);
@@ -66,7 +72,7 @@ public class JsonReader {
             JSONObject jsonBudget = jsonObject.getJSONObject("budget");
             addBudget(u, jsonBudget);
         }
-        return u;
+        users.addUser(u);
     }
 
     // MODIFIES: user
