@@ -12,6 +12,7 @@ import java.util.List;
 import javax.swing.*;
 
 import model.User;
+import model.Users;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.cards.ExpensesCard;
@@ -31,9 +32,9 @@ public class BudgetAppUI extends JFrame {
     private List<JButton> buttons;
     private JPanel navBar;
    // private JsonWriter jsonWriter;
-  //  private JsonReader jsonReader;
+    private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
-   // private User user;
+    private Users users;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common
@@ -41,7 +42,7 @@ public class BudgetAppUI extends JFrame {
     public BudgetAppUI() {
      //   this.user = null;
     //    jsonWriter = new JsonWriter(JSON_STORE);
-     //   jsonReader = new JsonReader(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
         initCards();
         initJFrame();
@@ -139,13 +140,13 @@ public class BudgetAppUI extends JFrame {
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.
-    // private void loadUser() {
-    //     try {
-    //         user = jsonReader.read();
-    //         System.out.println("Loaded user from " + JSON_STORE);
-    //     } catch (IOException e) {
-    //         System.out.println("Unable to read from file: " + JSON_STORE);
-    //     }
-    // }
+    private void loadUsers() {
+        try {
+            users = jsonReader.read();
+            System.out.println("Loaded user from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
 
 }
