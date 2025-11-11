@@ -14,6 +14,7 @@ import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
 import model.User;
+import model.Users;
 import model.VariableExpense;
 
 // Referenced from the JsonSerialization Demo
@@ -35,18 +36,19 @@ public class TestJsonWriter extends TestJson {
     @Test
     public void testWriterEmptyBudget() {
         try {
-            //Budget b = new Budget(1000.0);
-            User u = new User("rohan", "budget123!");
+            Users users = new Users();
+            users.addUser(new User("rohan", "budget123!"));
+
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyBudget.json");
             writer.open();
-            writer.write(u);
+            writer.write(users);
             writer.close();
 
             JsonReader reader = new JsonReader("./data/testWriterEmptyBudget.json");
-            u = reader.read();
-            assertEquals("rohan", u.getUsername());
-            assertEquals("budget123!", u.getPassword());
-            assertNull(u.getBudget());
+            users = reader.read();
+            assertEquals("rohan", users.getUsers().get(0).getUsername());
+            assertEquals("budget123!", users.getUsers().get(0).getPassword());
+            assertNull(users.getUsers().get(0).getBudget());
 
         } catch (IOException e) {
             fail("IOException should not have been thrown...");
@@ -56,9 +58,11 @@ public class TestJsonWriter extends TestJson {
     @Test
     public void testWriterGeneralBudget() {
         try {
+            Users users = new Users();
             User u = new User("rohan", "budget123!");
             Budget b = new Budget(1000.0);
             u.setBudget(b);
+            users.addUser(u);
 
             Debtor ben = new Debtor("ben", 10.00);
             Debtor pranav = new Debtor("pranav", 25.05);
@@ -73,13 +77,13 @@ public class TestJsonWriter extends TestJson {
             b.addExpense(VariableExpense.createVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>()));
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralBudget.json");
             writer.open();
-            writer.write(u);
+            writer.write(users);
             writer.close();
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralBudget.json");
-            u = reader.read();
-            assertEquals("rohan", u.getUsername());
-            assertEquals("budget123!", u.getPassword());
+            users = reader.read();
+            assertEquals("rohan", users.getUsers().get(0).getUsername());
+            assertEquals("budget123!", users.getUsers().get(0).getPassword());
             assertEquals(1000.0, b.getTotalBudget());
             assertEquals(115.15, b.getTotalSpent());
             assertEquals(884.85, b.getRemainingBudget());

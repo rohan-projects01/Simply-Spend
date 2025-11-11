@@ -1,4 +1,4 @@
-{
+{"users": [{
     "password": "budget123!",
     "username": "rohan",
     "budget": {
@@ -27,7 +27,7 @@
                 "type": "Variable"
             },
             {
-                "date": "2025-11-05",
+                "date": "2025-11-11",
                 "price": 15.15,
                 "description": "candy",
                 "debtors": [],
@@ -35,4 +35,4 @@
             }
         ]
     }
-}
+}]}

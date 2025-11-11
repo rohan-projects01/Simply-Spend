@@ -1,5 +1,5 @@
-{
+{"users": [{
     "password": "budget123!",
     "username": "rohan",
     "budget": null
-}
+}]}
