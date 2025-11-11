@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.io.IOException;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -65,26 +64,17 @@ public class LoginCard extends JPanel {
         rightPanel.add(passwordPanel);
 
         JButton loginButton = new JButton();
-       // loginButton.addActionListener(e -> authenticateUser());
-
+        loginButton.addActionListener(e -> checkLogin());
         this.add(rightPanel);
     }
 
+    // EFFECTS: checks if user's credentials exist in list of users,
+    // and are the correct values or not. 
+    private void checkLogin() {
+        
 
-    // // EFFECTS: checks if user exists, if so logs them in (loads their data),
-    // // if not throws InvalidUserException
-    // private void authenticateUser() {
-    //     try {
-    //         user = jsonReader.read();
-    //         System.out.println("Loaded user from " + JSON_STORE);
-    //     } catch (IOException e) {
-    //         System.out.println("Unable to read from file: " + JSON_STORE);
-    //     }
+    }
 
-
-
-       
-    // }
 
 
 
