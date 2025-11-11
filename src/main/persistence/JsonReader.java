@@ -15,6 +15,7 @@ import org.json.JSONObject;
 import model.Budget;
 import model.Debtor;
 import model.User;
+import model.Users;
 //import model.FixedExpense;
 import model.VariableExpense;
 
@@ -48,6 +49,11 @@ public class JsonReader {
         }
         return contentBuilder.toString();
 
+    }
+
+    // EFFECTS: parses users from JSON object and returns it
+    private Users parseUsers(JSONObject jsonObject) {
+        
     }
 
     // EFFECTS: parses user from JSON object and returns it
