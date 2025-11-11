@@ -24,14 +24,12 @@ import persistence.JsonReader;
 
 // Represents the login/signup page of the application
 public class LoginCard extends JPanel {
-    private JsonReader jsonReader;
-    private static final String JSON_STORE = "./data/budget.json";
-   // private User user;
+    private Users users;
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
     public LoginCard(Users users) {
-        jsonReader = new JsonReader(JSON_STORE);
+        this.users = users;
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
