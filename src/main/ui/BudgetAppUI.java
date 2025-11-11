@@ -43,6 +43,7 @@ public class BudgetAppUI extends JFrame {
      //   this.user = null;
     //    jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
+        loadUsers();
         frame = new JFrame();
         initCards();
         initJFrame();
@@ -65,7 +66,7 @@ public class BudgetAppUI extends JFrame {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
 
-        cardPanel.add(new LoginCard(), "LoginCard");
+        cardPanel.add(new LoginCard(users), "LoginCard");
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");

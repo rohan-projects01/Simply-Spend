@@ -17,6 +17,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 import model.User;
+import model.Users;
 import persistence.JsonReader;
 
 
@@ -29,7 +30,7 @@ public class LoginCard extends JPanel {
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
-    public LoginCard() {
+    public LoginCard(Users users) {
         jsonReader = new JsonReader(JSON_STORE);
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
@@ -71,7 +72,7 @@ public class LoginCard extends JPanel {
     // EFFECTS: checks if user's credentials exist in list of users,
     // and are the correct values or not. 
     private void checkLogin() {
-        
+
 
     }
 
