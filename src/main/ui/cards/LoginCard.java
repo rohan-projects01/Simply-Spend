@@ -16,9 +16,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
-import model.User;
 import model.Users;
-import persistence.JsonReader;
 
 
 
@@ -40,8 +38,7 @@ public class LoginCard extends JPanel {
     private void initLeftPanel() {
         JPanel leftPanel = new JPanel();
         leftPanel.setBackground(new Color(19, 51, 112));
-
-
+        
         this.add(leftPanel);
     }
 
@@ -63,13 +60,13 @@ public class LoginCard extends JPanel {
         rightPanel.add(passwordPanel);
 
         JButton loginButton = new JButton();
-        loginButton.addActionListener(e -> checkLogin());
+        loginButton.addActionListener(e -> checkLogin(users));
         this.add(rightPanel);
     }
 
     // EFFECTS: checks if user's credentials exist in list of users,
     // and are the correct values or not. 
-    private void checkLogin() {
+    private void checkLogin(Users users) {
 
 
     }
