@@ -1,11 +1,18 @@
 package ui;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.GridLayout;
 
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.border.Border;
 
 import model.Users;
 
@@ -34,11 +41,52 @@ public abstract class Account extends JPanel {
 
     // EFFECTS: creates the right hand side of the screen: the login form.
     private void initRightPanel() {
+        JPanel rightPanel = new JPanel();
+        setPanelFeatures(rightPanel);
+        setTitle(rightPanel);
+
 
 
     }
 
 
-    
 
+    // EFFECTS: sets title for JPanel
+    private void setTitle(JPanel panel) {
+        JLabel titleLabel = new JLabel(getTitle(), SwingConstants.CENTER);
+        titleLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 50));
+        titleLabel.setAlignmentX(CENTER_ALIGNMENT);
+        panel.add(titleLabel);
+        panel.add(Box.createVerticalStrut(100));
+    }
+
+    // EFFECTS: sets border layout and compound border for a given panel
+    private void setPanelFeatures(JPanel panel) {
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        Border raisedbevel = BorderFactory.createRaisedBevelBorder();
+        Border loweredbevel = BorderFactory.createLoweredBevelBorder();
+        panel.setBorder(BorderFactory.createCompoundBorder(raisedbevel, loweredbevel));
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    protected abstract String getTitle();
 }
+
