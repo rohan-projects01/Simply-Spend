@@ -43,10 +43,10 @@ public class BudgetAppUI extends JFrame {
     public BudgetAppUI() {
     //    jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        loadUsers();
         frame = new JFrame();
         initCards();
         initJFrame();
+        loadUsers();
         initNavBar();
     }
 
