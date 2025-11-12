@@ -65,7 +65,7 @@ public class LoginCard extends JPanel {
         rightPanel.add(Box.createVerticalStrut(50));
 
         rightPanel.add(createPasswordPanel());
-        rightPanel.add(Box.createVerticalStrut(20));
+        rightPanel.add(Box.createVerticalStrut(30));
 
         rightPanel.add(loginButtonPanel());
         
@@ -143,10 +143,12 @@ public class LoginCard extends JPanel {
 
 
     private JPanel loginButtonPanel() {
-        JPanel loginButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JPanel loginButtonPanel = new JPanel();
+        loginButtonPanel.setLayout(new BoxLayout(loginButtonPanel, BoxLayout.Y_AXIS));
+        loginButtonPanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JButton loginButton = new JButton("Login");
-        loginButton.setPreferredSize(new Dimension(BudgetAppUI.BUTTON_WIDTH, BudgetAppUI.BUTTON_HEIGHT));
+        loginButton.setMaximumSize(new Dimension(160, 60));
         loginButton.addActionListener(e -> checkLogin(users));
 
         loginButtonPanel.add(loginButton);
