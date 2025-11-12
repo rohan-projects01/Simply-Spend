@@ -10,6 +10,7 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -80,7 +81,7 @@ public class LoginCard extends JPanel {
             User currentUser = users.findUser(username, password);
             BudgetAppUI.setUser(currentUser);
         } else {
-            // do this
+           JOptionPane.showMessageDialog(this, "Invalid credentials entered...");
         }
     }
 
