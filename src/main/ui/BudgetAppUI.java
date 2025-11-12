@@ -141,6 +141,10 @@ public class BudgetAppUI extends JFrame {
         cardLayout.show(cardPanel, "HomeCard");
     }
 
+    public void showSignupCard() {
+        cardLayout.show(cardPanel, "SignupCard");
+    }
+
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
     // private void saveUser() {
