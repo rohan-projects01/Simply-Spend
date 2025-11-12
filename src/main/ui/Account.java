@@ -1,6 +1,7 @@
 package ui;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
 
@@ -45,11 +46,22 @@ public abstract class Account extends JPanel {
         setPanelFeatures(rightPanel);
         setTitle(rightPanel);
 
+        usernameField = new JTextField();
+        rightPanel.add(createInputPanel("Username: ", usernameField));
+
+        passwordField = new JPasswordField();
+        rightPanel.add(createInputPanel("Password: ", passwordField));
+
 
 
     }
 
 
+
+    private JPanel createInputPanel(String label, JTextField inputField) {
+        JPanel inputPanel = new JPanel();
+        
+    }
 
     // EFFECTS: sets title for JPanel
     private void setTitle(JPanel panel) {
