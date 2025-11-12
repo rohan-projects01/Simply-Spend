@@ -49,18 +49,18 @@ public abstract class Account extends JPanel {
 
         usernameField = new JTextField();
         rightPanel.add(createInputPanel("Username: ", usernameField));
-        rightPanel.add(Box.createVerticalStrut(50));
+        rightPanel.add(Box.createVerticalStrut(getFieldSeperation())); //50
 
         passwordField = new JPasswordField();
         rightPanel.add(createInputPanel("Password: ", passwordField));
-        rightPanel.add(Box.createVerticalStrut(40));
+        rightPanel.add(Box.createVerticalStrut(getFieldSeperation())); //40
 
         hookMethod(rightPanel);
 
         JButton submitButton = new JButton(getButtonTitle());
         setButtonFeatures(submitButton);
         rightPanel.add(submitButton);
-        rightPanel.add(Box.createVerticalStrut(300));
+        rightPanel.add(Box.createVerticalStrut(getFormSeperation())); // 300
 
         JPanel promptPanel = getPromptPanel();
         rightPanel.add(promptPanel);
@@ -112,6 +112,8 @@ public abstract class Account extends JPanel {
         panel.setBorder(BorderFactory.createCompoundBorder(raisedbevel, loweredbevel));
     }
 
+    protected abstract int getFormSeperation();
+    protected abstract int getFieldSeperation();
     protected void hookMethod(JPanel panel){}
     protected abstract void handleAction();
     protected abstract String getButtonTitle();

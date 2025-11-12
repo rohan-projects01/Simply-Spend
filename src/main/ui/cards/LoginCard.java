@@ -65,4 +65,14 @@ public class LoginCard extends Account {
         return signupButttonPanel;
     }
 
+    @Override
+    protected int getFormSeperation() {
+        return 300;
+    }
+
+    @Override
+    protected int getFieldSeperation() {
+        return 40;
+    }
+
 }

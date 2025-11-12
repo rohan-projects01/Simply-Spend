@@ -61,13 +61,23 @@ public class SignupCard extends Account {
     private void createWarningAmt(JPanel panel) {
         warningAmtField = new JTextField();
         panel.add(createInputPanel("Low Warning Amount: ", warningAmtField));
-        panel.add(Box.createVerticalStrut(10));
+        panel.add(Box.createVerticalStrut(40));
     }
 
     private void createBudget(JPanel panel) {
         budgetField = new JTextField();
         panel.add(createInputPanel("Total Budget: ", budgetField));
-        panel.add(Box.createVerticalStrut(10));
+        panel.add(Box.createVerticalStrut(40));
+    }
+
+    @Override
+    protected int getFormSeperation() {
+        return 100;
+    }
+
+    @Override
+    protected int getFieldSeperation() {
+        return 40;
     }
 
 }
