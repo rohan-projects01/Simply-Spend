@@ -67,8 +67,8 @@ public class HomeCard extends JPanel {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
-        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " );
-        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " );
+        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
+        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);

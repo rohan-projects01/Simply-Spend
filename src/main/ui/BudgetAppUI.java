@@ -70,7 +70,6 @@ public class BudgetAppUI extends JFrame {
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
         cardPanel.add(new SignupCard(this, users), "SignupCard");
-        cardPanel.add(new HomeCard(currUser), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
@@ -140,6 +139,7 @@ public class BudgetAppUI extends JFrame {
 
     // EFFECTS: sets homeCard as current view
     public void showHomeCard() {
+        cardPanel.add(new HomeCard(currUser), "HomeCard");
         navBar.setVisible(true);
         cardLayout.show(cardPanel, "HomeCard");
     }
