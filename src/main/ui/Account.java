@@ -1,7 +1,6 @@
 package ui;
 
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -61,9 +60,11 @@ public abstract class Account extends JPanel {
         rightPanel.add(submitButton);
         rightPanel.add(Box.createVerticalStrut(300));
 
+        JPanel promptPanel = getPromptPanel();
+        rightPanel.add(promptPanel);
+
         this.add(rightPanel);
     }
-
 
 
     // EFFECTS: sets the features of the submit button and what it does.
@@ -113,5 +114,6 @@ public abstract class Account extends JPanel {
     protected abstract void handleAction();
     protected abstract String getButtonTitle();
     protected abstract String getTitle();
+    protected abstract JPanel getPromptPanel();
 }
 
