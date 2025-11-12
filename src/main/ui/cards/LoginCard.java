@@ -75,8 +75,18 @@ public class LoginCard extends JPanel {
     }
 
     private JPanel signupButtonPanel() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'signupButtonPanel'");
+        JPanel signupButttonPanel = new JPanel();
+        signupButttonPanel.setLayout(new BoxLayout(signupButttonPanel, BoxLayout.Y_AXIS));
+        signupButttonPanel.setAlignmentX(LEFT_ALIGNMENT);
+
+        JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
+        JButton signupButton = new JButton();
+        signupButton.addActionListener(e -> main.showSignupCard());
+
+        signupButttonPanel.add(promptLabel);
+        signupButttonPanel.add(signupButton);
+
+        return signupButttonPanel;
     }
 
     // EFFECTS: checks if user's credentials exist in list of users,
