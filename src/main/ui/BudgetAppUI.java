@@ -20,6 +20,7 @@ import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
 import ui.cards.SaveCard;
+import ui.cards.SignupCard;
 
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame {
@@ -68,6 +69,7 @@ public class BudgetAppUI extends JFrame {
         cardPanel = new JPanel(cardLayout);
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
+        cardPanel.add(new SignupCard(), "SignupCard");
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
@@ -140,6 +142,7 @@ public class BudgetAppUI extends JFrame {
     public void showHomeCard() {
         cardLayout.show(cardPanel, "HomeCard");
     }
+
 
     public void showSignupCard() {
         cardLayout.show(cardPanel, "SignupCard");
