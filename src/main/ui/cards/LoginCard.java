@@ -85,6 +85,7 @@ public class LoginCard extends JPanel {
             User currentUser = users.findUser(username, password);
             main.setUser(currentUser);
             main.showHomeCard();
+            
         } else {
            JOptionPane.showMessageDialog(this, "Invalid credentials entered...");
         }
@@ -141,16 +142,5 @@ public class LoginCard extends JPanel {
 
         return rightPanel;
     }
-
-    // // MODIFIES; this
-    // // EFFECTS: loads budget from file.
-    // private void loadUser() {
-    //     try {
-    //         user = jsonReader.read();
-    //         System.out.println("Loaded user from " + JSON_STORE);
-    //     } catch (IOException e) {
-    //         System.out.println("Unable to read from file: " + JSON_STORE);
-    //     }
-    // }
 
 }

@@ -41,13 +41,13 @@ public class BudgetAppUI extends JFrame {
     // common
     // to all views.
     public BudgetAppUI() {
+        jsonReader = new JsonReader(JSON_STORE);
+        loadUsers();
         this.currUser = null;
     //    jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
         initCards();
         initJFrame();
-        loadUsers();
         initNavBar();
     }
 
@@ -130,7 +130,7 @@ public class BudgetAppUI extends JFrame {
     private void loadUsers() {
         try {
             users = jsonReader.read();
-            System.out.println("Loaded user from " + JSON_STORE);
+            System.out.println("Loaded users from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
