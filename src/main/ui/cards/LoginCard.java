@@ -18,6 +18,7 @@ import javax.swing.border.Border;
 
 import model.User;
 import model.Users;
+import ui.BudgetAppUI;
 
 
 
@@ -77,6 +78,7 @@ public class LoginCard extends JPanel {
 
         if (users.authenticateUser(username, password)) {
             User currentUser = users.findUser(username, password);
+            BudgetAppUI.setUser(currentUser);
         } else {
             // do this
         }
