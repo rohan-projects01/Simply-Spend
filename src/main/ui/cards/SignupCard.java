@@ -29,4 +29,9 @@ public class SignupCard extends Account {
         return "SIGN UP";
     }
 
+    @Override
+    protected JPanel getPromptPanel() {
+        return new JPanel();
+    }
+
 }

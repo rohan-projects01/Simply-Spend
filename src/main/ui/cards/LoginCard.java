@@ -1,6 +1,10 @@
 package ui.cards;
 
+
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 import model.User;
 import model.Users;
@@ -44,16 +48,18 @@ public class LoginCard extends Account {
         return "LOGIN";
     }
 
-    // private JPanel signupButtonPanel() {
-    // JPanel signupButttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    @Override
+    protected JPanel getPromptPanel() {
+        JPanel signupButttonPanel = new JPanel();
 
-    // JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
-    // JButton signupButton = new JButton("Sign up");
-    // signupButton.addActionListener(e -> main.showSignupCard());
+        JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
+        JButton signupButton = new JButton("Sign up");
+        signupButton.addActionListener(e -> main.showSignupCard());
 
-    // signupButttonPanel.add(promptLabel);
-    // signupButttonPanel.add(signupButton);
+        signupButttonPanel.add(promptLabel);
+        signupButttonPanel.add(signupButton);
+ 
+        return signupButttonPanel;
+    }
 
-    // return signupButttonPanel;
-    // }
 }
