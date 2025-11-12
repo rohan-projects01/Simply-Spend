@@ -1,6 +1,7 @@
 package ui.cards;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -68,8 +69,14 @@ public class LoginCard extends JPanel {
         rightPanel.add(Box.createVerticalStrut(30));
 
         rightPanel.add(loginButtonPanel());
+        rightPanel.add(signupButtonPanel());
         
         this.add(rightPanel);
+    }
+
+    private JPanel signupButtonPanel() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'signupButtonPanel'");
     }
 
     // EFFECTS: checks if user's credentials exist in list of users,
