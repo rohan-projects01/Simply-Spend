@@ -40,6 +40,11 @@ public class Users implements Writable {
 
     // EFFECTS: finds a user from list of users or returns null otherwise
     public User findUser(String username, String password) {
+        for (User user : users) {
+            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                return user;
+            }
+        }
         return null;
     }
 

@@ -16,6 +16,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
+import model.User;
 import model.Users;
 
 
@@ -23,6 +24,9 @@ import model.Users;
 // Represents the login/signup page of the application
 public class LoginCard extends JPanel {
     private Users users;
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
@@ -67,12 +71,16 @@ public class LoginCard extends JPanel {
     // EFFECTS: checks if user's credentials exist in list of users,
     // and are the correct values or not. 
     private void checkLogin(Users users) {
+        String username = usernameField.getText();
+        char[] psChars = passwordField.getPassword();
+        String password = new String(psChars);
 
-
+        if (users.authenticateUser(username, password)) {
+            User currentUser = users.findUser(username, password);
+        } else {
+            // do this
+        }
     }
-
-
-
 
 
 
@@ -86,7 +94,7 @@ public class LoginCard extends JPanel {
         passwordLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
         passwordLabel.setAlignmentX(LEFT_ALIGNMENT);
 
-        JPasswordField passwordField = new JPasswordField();
+        passwordField = new JPasswordField();
         passwordField.setAlignmentX(LEFT_ALIGNMENT);
         passwordField.setMaximumSize(new Dimension(1000, 50));
 
@@ -107,7 +115,7 @@ public class LoginCard extends JPanel {
         usernameLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
         usernameLabel.setAlignmentX(LEFT_ALIGNMENT);
 
-        JTextField usernameField = new JTextField();
+        usernameField = new JTextField();
         usernameField.setAlignmentX(LEFT_ALIGNMENT);
         usernameField.setMaximumSize(new Dimension(1000, 50));
 
