@@ -143,11 +143,12 @@ public class BudgetAppUI extends JFrame {
         cardLayout.show(cardPanel, "HomeCard");
     }
 
-
+    // EFFECTS: sets SignupCard as current view
     public void showSignupCard() {
         cardLayout.show(cardPanel, "SignupCard");
     }
 
+    // EFFECTS: sets LoginCard as current view
     public void showLoginCard() {
         cardLayout.show(cardPanel, "LoginCard");
     }
