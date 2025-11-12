@@ -140,6 +140,7 @@ public class BudgetAppUI extends JFrame {
 
     // EFFECTS: sets homeCard as current view
     public void showHomeCard() {
+        navBar.setVisible(true);
         cardLayout.show(cardPanel, "HomeCard");
     }
 

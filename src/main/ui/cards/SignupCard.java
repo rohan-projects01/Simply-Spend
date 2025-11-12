@@ -4,9 +4,12 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import model.Budget;
+import model.User;
 import model.Users;
 import ui.Account;
 import ui.BudgetAppUI;
@@ -15,7 +18,6 @@ import ui.BudgetAppUI;
 // password and sets a total budget and low warning amount as well.
 public class SignupCard extends Account {
     private JTextField budgetField;
-    private JTextField warningAmtField;
 
     public SignupCard(BudgetAppUI main, Users users) {
         super(main, users);
@@ -23,7 +25,23 @@ public class SignupCard extends Account {
 
     @Override
     protected void handleAction() {
-        //
+        String username = usernameField.getText();
+        char[] psChars = passwordField.getPassword();
+        String password = new String(psChars);
+        Double totalBudget = Double.parseDouble(budgetField.getText());
+
+        // if no user exists -> create one...
+        if (!users.authenticateUser(username, password)) {
+            User newUser = new User(username, password);
+            newUser.setBudget(new Budget(totalBudget));
+            users.addUser(newUser);
+            main.setUser(newUser);
+            main.showHomeCard();
+        } else {
+            JOptionPane.showMessageDialog(this, "Account already exists...");
+            usernameField.setText("");
+            passwordField.setText("");
+        }
     }
 
     @Override
@@ -55,14 +73,14 @@ public class SignupCard extends Account {
     @Override
     protected void hookMethod(JPanel panel) {
         createBudget(panel);
-        createWarningAmt(panel);
+       // createWarningAmt(panel);
     }
 
-    private void createWarningAmt(JPanel panel) {
-        warningAmtField = new JTextField();
-        panel.add(createInputPanel("Low Warning Amount: ", warningAmtField));
-        panel.add(Box.createVerticalStrut(40));
-    }
+    // private void createWarningAmt(JPanel panel) {
+    //     warningAmtField = new JTextField();
+    //     panel.add(createInputPanel("Low Warning Amount: ", warningAmtField));
+    //     panel.add(Box.createVerticalStrut(40));
+    // }
 
     private void createBudget(JPanel panel) {
         budgetField = new JTextField();
