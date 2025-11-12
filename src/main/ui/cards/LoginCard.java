@@ -149,17 +149,17 @@ public class LoginCard extends JPanel {
     }
 
 
-    private JPanel loginButtonPanel() {
-        JPanel loginButtonPanel = new JPanel();
-        loginButtonPanel.setLayout(new BoxLayout(loginButtonPanel, BoxLayout.Y_AXIS));
-        loginButtonPanel.setAlignmentX(CENTER_ALIGNMENT);
-
+    private JButton loginButtonPanel() {
+       // JPanel loginButtonPanel = new JPanel();
+      //  loginButtonPanel.setLayout(new BoxLayout(loginButtonPanel, BoxLayout.Y_AXIS));
         JButton loginButton = new JButton("Login");
+        loginButton.setAlignmentX(CENTER_ALIGNMENT);
+
         loginButton.setMaximumSize(new Dimension(160, 60));
         loginButton.addActionListener(e -> checkLogin(users));
 
-        loginButtonPanel.add(loginButton);
-        return loginButtonPanel;
+       // loginButtonPanel.add(loginButton);
+        return loginButton;
     }
 
     private JPanel signupButtonPanel() {
