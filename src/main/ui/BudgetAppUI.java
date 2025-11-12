@@ -35,12 +35,13 @@ public class BudgetAppUI extends JFrame {
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
     private Users users;
-    private static User currUser = null;
+    private User currUser;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common
     // to all views.
-    public BudgetAppUI() {
+    public BudgetAppUI(User currUser) {
+        this.currUser = currUser;
     //    jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         frame = new JFrame();
@@ -120,7 +121,7 @@ public class BudgetAppUI extends JFrame {
     }
 
     // EFFECTS: sets given user as current user of application
-    public static void setUser(User user) {
+    public void setUser(User user) {
         currUser = user;
     }
 
@@ -129,7 +130,7 @@ public class BudgetAppUI extends JFrame {
     private void loadUsers() {
         try {
             users = jsonReader.read();
-            System.out.println("Loaded user from " + JSON_STORE);
+            System.out.println("Loaded users from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
