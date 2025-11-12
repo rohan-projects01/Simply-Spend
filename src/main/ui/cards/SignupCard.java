@@ -1,9 +1,11 @@
 package ui.cards;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import model.Users;
 import ui.Account;
@@ -12,6 +14,8 @@ import ui.BudgetAppUI;
 // Represents a signup screen for user to create an account, with username
 // password and sets a total budget and low warning amount as well.
 public class SignupCard extends Account {
+    private JTextField budgetField;
+    private JTextField warningAmtField;
 
     public SignupCard(BudgetAppUI main, Users users) {
         super(main, users);
@@ -19,7 +23,7 @@ public class SignupCard extends Account {
 
     @Override
     protected void handleAction() {
-        // create user account
+        //
     }
 
     @Override
@@ -47,5 +51,24 @@ public class SignupCard extends Account {
  
         return loginButtonPanel;
     }
+
+    @Override
+    protected void hookMethod(JPanel panel) {
+        createBudget(panel);
+        createWarningAmt(panel);
+    }
+
+    private void createWarningAmt(JPanel panel) {
+        warningAmtField = new JTextField();
+        panel.add(createInputPanel("Low Warning Amount: ", warningAmtField));
+        panel.add(Box.createVerticalStrut(10));
+    }
+
+    private void createBudget(JPanel panel) {
+        budgetField = new JTextField();
+        panel.add(createInputPanel("Total Budget: ", budgetField));
+        panel.add(Box.createVerticalStrut(10));
+    }
+
 
 }
