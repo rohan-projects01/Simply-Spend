@@ -2,6 +2,7 @@ package ui;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 
@@ -60,7 +61,20 @@ public abstract class Account extends JPanel {
 
     private JPanel createInputPanel(String label, JTextField inputField) {
         JPanel inputPanel = new JPanel();
-        
+        inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
+        inputField.setAlignmentX(CENTER_ALIGNMENT);
+
+        JLabel inputLabel = new JLabel(label);
+        inputLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
+        inputLabel.setAlignmentX(LEFT_ALIGNMENT);
+
+        inputField.setAlignmentX(LEFT_ALIGNMENT);
+        inputField.setMaximumSize(new Dimension(1000, 50));
+
+        inputPanel.add(inputLabel);
+        inputPanel.add(inputField);
+
+        return inputPanel;
     }
 
     // EFFECTS: sets title for JPanel
