@@ -65,8 +65,10 @@ public class LoginCard extends JPanel {
         JPanel passwordPanel = createPasswordPanel();
         rightPanel.add(passwordPanel);
 
-        JButton loginButton = new JButton();
+        JButton loginButton = new JButton("Login");
         loginButton.addActionListener(e -> checkLogin(users));
+        rightPanel.add(loginButton);
+
         this.add(rightPanel);
     }
 
@@ -84,9 +86,6 @@ public class LoginCard extends JPanel {
            JOptionPane.showMessageDialog(this, "Invalid credentials entered...");
         }
     }
-
-
-
 
     private JPanel createPasswordPanel() {
         JPanel passwordPanel = new JPanel();
