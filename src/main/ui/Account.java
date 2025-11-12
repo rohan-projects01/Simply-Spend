@@ -20,7 +20,7 @@ public abstract class Account extends JPanel {
         this.users = users;
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
-      //  initRightPanel();
+        initRightPanel();
     }
 
     // EFFECTS: creates the left hand side of the screen, mainly the image and
@@ -30,6 +30,12 @@ public abstract class Account extends JPanel {
         leftPanel.setBackground(new Color(19, 51, 112));
         
         this.add(leftPanel);
+    }
+
+    // EFFECTS: creates the right hand side of the screen: the login form.
+    private void initRightPanel() {
+
+
     }
 
 
