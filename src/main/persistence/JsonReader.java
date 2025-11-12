@@ -37,7 +37,6 @@ public class JsonReader {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseUsers(jsonObject);
-
     }
 
     // EFFECTS: reads source file as string and returns it
