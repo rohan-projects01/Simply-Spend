@@ -90,7 +90,7 @@ public class SignupCard extends Account {
 
     @Override
     protected int getFormSeperation() {
-        return 100;
+        return 180;
     }
 
     @Override
