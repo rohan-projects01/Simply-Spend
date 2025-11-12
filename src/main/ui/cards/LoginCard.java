@@ -69,24 +69,10 @@ public class LoginCard extends JPanel {
         rightPanel.add(Box.createVerticalStrut(30));
 
         rightPanel.add(loginButtonPanel());
+        rightPanel.add(Box.createVerticalStrut(300));
         rightPanel.add(signupButtonPanel());
         
         this.add(rightPanel);
-    }
-
-    private JPanel signupButtonPanel() {
-        JPanel signupButttonPanel = new JPanel();
-        signupButttonPanel.setLayout(new BoxLayout(signupButttonPanel, BoxLayout.Y_AXIS));
-        signupButttonPanel.setAlignmentX(LEFT_ALIGNMENT);
-
-        JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
-        JButton signupButton = new JButton();
-        signupButton.addActionListener(e -> main.showSignupCard());
-
-        signupButttonPanel.add(promptLabel);
-        signupButttonPanel.add(signupButton);
-
-        return signupButttonPanel;
     }
 
     // EFFECTS: checks if user's credentials exist in list of users,
@@ -108,6 +94,8 @@ public class LoginCard extends JPanel {
         }
     }
 
+    // EFFECTS: creates the password panel and password field for user to enter
+    // their password
     private JPanel createPasswordPanel() {
         JPanel passwordPanel = new JPanel();
         passwordPanel.setLayout(new BoxLayout(passwordPanel, BoxLayout.Y_AXIS));
@@ -172,5 +160,19 @@ public class LoginCard extends JPanel {
 
         loginButtonPanel.add(loginButton);
         return loginButtonPanel;
+    }
+
+    private JPanel signupButtonPanel() {
+        JPanel signupButttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
+
+        JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
+        JButton signupButton = new JButton("Sign up");
+        signupButton.addActionListener(e -> main.showSignupCard());
+
+        signupButttonPanel.add(promptLabel);
+        signupButttonPanel.add(signupButton);
+
+        return signupButttonPanel;
     }
 }
