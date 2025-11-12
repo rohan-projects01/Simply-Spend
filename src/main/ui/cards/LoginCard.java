@@ -1,6 +1,7 @@
 package ui.cards;
 
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -51,8 +52,10 @@ public class LoginCard extends Account {
     @Override
     protected JPanel getPromptPanel() {
         JPanel signupButttonPanel = new JPanel();
+        signupButttonPanel.setLayout(new BoxLayout(signupButttonPanel, BoxLayout.X_AXIS));
+        signupButttonPanel.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel promptLabel = new JLabel("Don't have an account? Sign up here: ");
+        JLabel promptLabel = new JLabel("Don't have an account? Sign up here:");
         JButton signupButton = new JButton("Sign up");
         signupButton.addActionListener(e -> main.showSignupCard());
 
