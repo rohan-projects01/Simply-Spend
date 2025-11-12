@@ -35,6 +35,7 @@ public class BudgetAppUI extends JFrame {
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
     private Users users;
+    private static User currUser;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common
@@ -119,12 +120,10 @@ public class BudgetAppUI extends JFrame {
         }
     }
 
-    // public void setUser(User user) {
-    //     this.user = user;
-    //     loadUser();
-    //     cardLayout.show(cardPanel, "HomeCard");
-    //     navBar.setVisible(true);
-    // }
+    // EFFECTS: sets given user as current user of application
+    public static void setUser(User user) {
+        currUser = user;
+    }
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
