@@ -69,7 +69,7 @@ public class BudgetAppUI extends JFrame {
         cardPanel = new JPanel(cardLayout);
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
-        cardPanel.add(new SignupCard(), "SignupCard");
+        cardPanel.add(new SignupCard(this, users), "SignupCard");
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
