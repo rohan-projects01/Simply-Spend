@@ -125,6 +125,17 @@ public class BudgetAppUI extends JFrame {
         currUser = user;
     }
 
+    // MODIFIES; this
+    // EFFECTS: loads budget from file.
+    private void loadUsers() {
+        try {
+            users = jsonReader.read();
+            System.out.println("Loaded user from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
     // private void saveUser() {
@@ -137,16 +148,5 @@ public class BudgetAppUI extends JFrame {
     //         System.out.println("Unable to write file: " + JSON_STORE);
     //     }
     // }
-
-    // MODIFIES; this
-    // EFFECTS: loads budget from file.
-    private void loadUsers() {
-        try {
-            users = jsonReader.read();
-            System.out.println("Loaded user from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
-    }
 
 }
