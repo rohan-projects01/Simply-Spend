@@ -86,6 +86,8 @@ public class LoginCard extends JPanel {
             
         } else {
            JOptionPane.showMessageDialog(this, "Invalid credentials entered...");
+           usernameField.setText("");
+           passwordField.setText("");
         }
     }
 
