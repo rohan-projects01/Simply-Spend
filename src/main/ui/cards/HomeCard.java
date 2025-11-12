@@ -1,7 +1,9 @@
 package ui.cards;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -39,6 +41,8 @@ public class HomeCard extends JPanel {
         infoBar.setBackground(BudgetAppUI.customGreen);
 
         initBudgetInfo();
+        // JLabel welcomeLabel = new JLabel("Welcome! " + currUser.getUsername());
+        // infoBar.add(welcomeLabel, FlowLayout.CENTER);
 
         this.add(infoBar, BorderLayout.NORTH);
     }
@@ -68,7 +72,11 @@ public class HomeCard extends JPanel {
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
         JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
+        totalBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+
         JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
+        remainingBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);
