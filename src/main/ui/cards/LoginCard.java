@@ -2,6 +2,7 @@ package ui.cards;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 
@@ -142,13 +143,13 @@ public class LoginCard extends JPanel {
 
 
     private JPanel loginButtonPanel() {
+        JPanel loginButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-
-
-        
         JButton loginButton = new JButton("Login");
         loginButton.setPreferredSize(new Dimension(BudgetAppUI.BUTTON_WIDTH, BudgetAppUI.BUTTON_HEIGHT));
         loginButton.addActionListener(e -> checkLogin(users));
 
+        loginButtonPanel.add(loginButton);
+        return loginButtonPanel;
     }
 }
