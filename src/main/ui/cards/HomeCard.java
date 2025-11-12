@@ -11,6 +11,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import model.User;
 import ui.BudgetAppUI;
 
 // represents the home page of the application
@@ -18,10 +19,12 @@ public class HomeCard extends JPanel {
     private JPanel infoBar;
     private JPanel centrePanel;
     private DefaultTableModel modelTable;
+    private User currUser;
 
     // constructs the info bar at the top, recent expenses window and
     // expenses graph
-    public HomeCard() {
+    public HomeCard(User currUser) {
+        this.currUser = currUser;
         this.setLayout(new BorderLayout());
         createCentrePanel();
         initInfoBar();
