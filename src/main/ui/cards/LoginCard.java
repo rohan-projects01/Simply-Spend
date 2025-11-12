@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.io.IOException;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -19,6 +20,7 @@ import javax.swing.border.Border;
 
 import model.User;
 import model.Users;
+import persistence.JsonReader;
 import ui.BudgetAppUI;
 
 
@@ -28,11 +30,14 @@ public class LoginCard extends JPanel {
     private Users users;
     private JTextField usernameField;
     private JPasswordField passwordField;
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/budget.json";
 
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
     public LoginCard(Users users) {
+        jsonReader = new JsonReader(JSON_STORE);
         this.users = users;
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
@@ -139,15 +144,15 @@ public class LoginCard extends JPanel {
         return rightPanel;
     }
 
-    // // MODIFIES; this
-    // // EFFECTS: loads budget from file.
-    // private void loadUser() {
-    //     try {
-    //         user = jsonReader.read();
-    //         System.out.println("Loaded user from " + JSON_STORE);
-    //     } catch (IOException e) {
-    //         System.out.println("Unable to read from file: " + JSON_STORE);
-    //     }
-    // }
+    // MODIFIES; this
+    // EFFECTS: loads budget from file.
+    private void loadUsers() {
+        try {
+            users = jsonReader.read();
+            System.out.println("Loaded users from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
 
 }

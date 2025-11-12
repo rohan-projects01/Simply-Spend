@@ -34,7 +34,6 @@ public class BudgetAppUI extends JFrame {
    // private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private static final String JSON_STORE = "./data/budget.json";
-    private Users users;
     private User currUser;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
@@ -47,7 +46,7 @@ public class BudgetAppUI extends JFrame {
         frame = new JFrame();
         initCards();
         initJFrame();
-        loadUsers();
+      //  loadUsers();
         initNavBar();
     }
 
@@ -67,7 +66,7 @@ public class BudgetAppUI extends JFrame {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
 
-        cardPanel.add(new LoginCard(users), "LoginCard");
+      //  cardPanel.add(new LoginCard(), "LoginCard");
         cardPanel.add(new HomeCard(), "HomeCard");
         cardPanel.add(new ExpensesCard(), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
@@ -125,16 +124,16 @@ public class BudgetAppUI extends JFrame {
         currUser = user;
     }
 
-    // MODIFIES; this
-    // EFFECTS: loads budget from file.
-    private void loadUsers() {
-        try {
-            users = jsonReader.read();
-            System.out.println("Loaded users from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
-    }
+    // // MODIFIES; this
+    // // EFFECTS: loads budget from file.
+    // private void loadUsers() {
+    //     try {
+    //         users = jsonReader.read();
+    //         System.out.println("Loaded users from " + JSON_STORE);
+    //     } catch (IOException e) {
+    //         System.out.println("Unable to read from file: " + JSON_STORE);
+    //     }
+    // }
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
