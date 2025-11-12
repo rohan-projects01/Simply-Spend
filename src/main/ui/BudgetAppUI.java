@@ -26,8 +26,8 @@ public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
-    private final int BUTTON_WIDTH = 130;
-    private final int BUTTON_HEIGHT = 47;
+    public static final int BUTTON_WIDTH = 130;
+    public static final int BUTTON_HEIGHT = 47;
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
     private JPanel navBar;
