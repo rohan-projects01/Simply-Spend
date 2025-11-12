@@ -55,6 +55,8 @@ public abstract class Account extends JPanel {
         rightPanel.add(createInputPanel("Password: ", passwordField));
         rightPanel.add(Box.createVerticalStrut(40));
 
+        hookMethod(rightPanel);
+
         JButton submitButton = new JButton(getButtonTitle());
         setButtonFeatures(submitButton);
         rightPanel.add(submitButton);
@@ -66,7 +68,6 @@ public abstract class Account extends JPanel {
         this.add(rightPanel);
     }
 
-
     // EFFECTS: sets the features of the submit button and what it does.
     private void setButtonFeatures(JButton submitButton) {
         submitButton.setAlignmentX(CENTER_ALIGNMENT);
@@ -76,7 +77,7 @@ public abstract class Account extends JPanel {
 
 
     // EFFECTS: creates a panel for user to enter the required info
-    private JPanel createInputPanel(String label, JTextField inputField) {
+    protected JPanel createInputPanel(String label, JTextField inputField) {
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
         inputPanel.setAlignmentX(CENTER_ALIGNMENT);
@@ -111,6 +112,7 @@ public abstract class Account extends JPanel {
         panel.setBorder(BorderFactory.createCompoundBorder(raisedbevel, loweredbevel));
     }
 
+    protected void hookMethod(JPanel panel){}
     protected abstract void handleAction();
     protected abstract String getButtonTitle();
     protected abstract String getTitle();

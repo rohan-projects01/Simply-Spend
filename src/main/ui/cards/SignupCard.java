@@ -70,5 +70,4 @@ public class SignupCard extends Account {
         panel.add(Box.createVerticalStrut(10));
     }
 
-
 }
