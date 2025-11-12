@@ -54,12 +54,15 @@ public class JsonReader {
     // EFFECTS: parses users from JSON object and returns it
     private Users parseUsers(JSONObject jsonObject) {
         Users users = new Users();
-        JSONArray jsonArray = jsonObject.getJSONArray("users");
-        for (Object json : jsonArray) {
-            JSONObject nextUser = (JSONObject) json;
-            addUser(users, nextUser);
+
+        if (jsonObject.has("users")) {
+            JSONArray jsonArray = jsonObject.getJSONArray("users");
+            for (Object json : jsonArray) {
+                JSONObject nextUser = (JSONObject) json;
+                addUser(users, nextUser);
+            }
         }
-        return users; 
+        return users;
     }
 
     // EFFECTS: parses user from JSON object and returns it
