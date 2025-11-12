@@ -9,6 +9,7 @@ import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -49,27 +50,42 @@ public abstract class Account extends JPanel {
 
         usernameField = new JTextField();
         rightPanel.add(createInputPanel("Username: ", usernameField));
+        rightPanel.add(Box.createVerticalStrut(50));
 
         passwordField = new JPasswordField();
         rightPanel.add(createInputPanel("Password: ", passwordField));
+        rightPanel.add(Box.createVerticalStrut(40));
 
+        JButton submitButton = new JButton(getButtonTitle());
+        setButtonFeatures(submitButton);
+        rightPanel.add(submitButton);
+        rightPanel.add(Box.createVerticalStrut(300));
 
-
+        this.add(rightPanel);
     }
 
 
 
+    // EFFECTS: sets the features of the submit button and what it does.
+    private void setButtonFeatures(JButton submitButton) {
+        submitButton.setAlignmentX(CENTER_ALIGNMENT);
+        submitButton.setMaximumSize(new Dimension(160, 50));
+        submitButton.addActionListener(e -> handleAction());
+    }
+
+
+    // EFFECTS: creates a panel for user to enter the required info
     private JPanel createInputPanel(String label, JTextField inputField) {
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
-        inputField.setAlignmentX(CENTER_ALIGNMENT);
+        inputPanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JLabel inputLabel = new JLabel(label);
         inputLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 20));
         inputLabel.setAlignmentX(LEFT_ALIGNMENT);
 
+        inputField.setMaximumSize(new Dimension(1000, 45));
         inputField.setAlignmentX(LEFT_ALIGNMENT);
-        inputField.setMaximumSize(new Dimension(1000, 50));
 
         inputPanel.add(inputLabel);
         inputPanel.add(inputField);
@@ -94,25 +110,8 @@ public abstract class Account extends JPanel {
         panel.setBorder(BorderFactory.createCompoundBorder(raisedbevel, loweredbevel));
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    protected abstract void handleAction();
+    protected abstract String getButtonTitle();
     protected abstract String getTitle();
 }
 
