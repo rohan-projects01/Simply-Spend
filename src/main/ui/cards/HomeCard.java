@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -16,6 +17,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
+import model.Debtor;
 import model.User;
 import model.VariableExpense;
 import ui.BudgetAppUI;
@@ -118,12 +120,18 @@ public class HomeCard extends JPanel {
         List<AbstractExpense> expenses = currUser.getBudget().getExpenses();
 
         for (AbstractExpense e : expenses) {
+            List<String> debtorNames = new ArrayList<>();
             VariableExpense ex = (VariableExpense) e;
+
+            for (Debtor d : ex.getDebtors()) {
+                debtorNames.add(d.getName());
+            }
+            
             Object[] row = {
                 ex.getDescription(),
                 ex.getPrice(),
                 ex.getDate(),
-                ex.getDebtors(),
+                debtorNames
             };
             modelTable.addRow(row);
         }
