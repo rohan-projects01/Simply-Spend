@@ -1,2 +1,42 @@
 {
+    "users": [
+        {
+            "password": "budget123!",
+            "username": "rohan",
+            "budget": {
+                "expenses": [
+                    {
+                        "price": "10",
+                        "date": "2000-01-01",
+                        "description": "bread",
+                        "type": "Variable",
+                        "debtors": [
+                            {
+                                "name": "ben",
+                                "amtBorrowed": "10"
+                            },
+                            {
+                                "name": "pranav",
+                                "amtBorrowed": "25.05"
+                            },
+                            {
+                                "name": "quentin",
+                                "amtBorrowed": "11.11"
+                            }
+                        ]
+                    },
+                    {
+                        "price": "15.15",
+                        "date": "2025-10-22",
+                        "description": "candy",
+                        "type": "Variable",
+                        "debtors": []
+                    }
+                ],
+                "totalBudget": "1000",
+                "totalSpent": "25.15",
+                "remainingBudget": "974.85"
+            }
+        }
+    ]
 }
