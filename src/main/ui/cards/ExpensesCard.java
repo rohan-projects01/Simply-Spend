@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import com.github.lgooddatepicker.components.DatePicker;
 
 import ui.BudgetAppUI;
 
@@ -38,7 +39,7 @@ public class ExpensesCard extends JPanel {
         panelWrapper = new JPanel();
         formPanel = new JPanel(new GridLayout(0, 2));
         formPanel.setBackground(Color.lightGray);
-        formPanel.setPreferredSize(new Dimension(400, 700));
+        formPanel.setPreferredSize(new Dimension(500, 100)); // change this accordingly design!
         formPanel.setBorder(BorderFactory.createRaisedBevelBorder());
         panelWrapper.add(formPanel);
         
@@ -55,8 +56,13 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates the date picker for user to choose the date the expense
     // was purchased
+    // Referenced from LGoodDatePicker
+    // https://github.com/LGoodDatePicker/LGoodDatePicker 
     private void setDate() {
-
+        JLabel date = new JLabel("Date: ");
+        DatePicker datePicker = new DatePicker();
+        formPanel.add(date);
+        formPanel.add(datePicker);
     }
 
     // EFFECTS: creates the textfield for user to enter the price of their expense
