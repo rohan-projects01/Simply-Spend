@@ -61,7 +61,10 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates the textfield for user to enter the price of their expense
     private void setPrice() {
-
+        JLabel price = new JLabel("Price: ");
+        JTextField priceField = new JTextField();
+        formPanel.add(price);
+        formPanel.add(priceField);
     }
 
     // EFFECTS: creates the textfield for user to enter name of expense
