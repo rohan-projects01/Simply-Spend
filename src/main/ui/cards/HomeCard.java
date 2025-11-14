@@ -2,8 +2,10 @@ package ui.cards;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -13,7 +15,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import model.AbstractExpense;
 import model.User;
+import model.VariableExpense;
 import ui.BudgetAppUI;
 
 // represents the home page of the application
@@ -22,6 +26,7 @@ public class HomeCard extends JPanel {
     private JPanel centrePanel;
     private DefaultTableModel modelTable;
     private User currUser;
+    private JScrollPane scrollPane;
 
     // constructs the info bar at the top, recent expenses window and
     // expenses graph
@@ -31,6 +36,7 @@ public class HomeCard extends JPanel {
         createCentrePanel();
         initInfoBar();
         initExpensesGraph();
+        createExpensesTable();
         initRecentExpensesWindow();
         this.add(centrePanel, BorderLayout.CENTER);
     }
@@ -41,8 +47,6 @@ public class HomeCard extends JPanel {
         infoBar.setBackground(BudgetAppUI.customGreen);
 
         initBudgetInfo();
-        // JLabel welcomeLabel = new JLabel("Welcome! " + currUser.getUsername());
-        // infoBar.add(welcomeLabel, FlowLayout.CENTER);
 
         this.add(infoBar, BorderLayout.NORTH);
     }
@@ -50,11 +54,10 @@ public class HomeCard extends JPanel {
     // EFFECTS: creates panel showing a list of the most recent expenses
     private void initRecentExpensesWindow() {
         JPanel recentExpensesWindow = new JPanel(new BorderLayout());
-        recentExpensesWindow.add(new JLabel("Recent Expenses: "), BorderLayout.CENTER);
-        recentExpensesWindow.setBorder(BorderFactory.createEmptyBorder(150, 0, 0, 0));
     
 
-       // recentExpensesWindow.add(table, BorderLayout.SOUTH);
+        scrollPane.setPreferredSize(new Dimension(800, 300));
+        recentExpensesWindow.add(scrollPane, BorderLayout.SOUTH);
         centrePanel.add(recentExpensesWindow);
     }
 
@@ -92,20 +95,38 @@ public class HomeCard extends JPanel {
     }
 
     // EFFECTS: creates JTable of expenses made by user.
-    private JScrollPane createExpensesTable() {
+    private void createExpensesTable() {
         String[] columnNames = {
-                "Name: ",
-                "Price: $",
-                "Date: ",
-                "Category: ",
-                "Debtors: ",
+                "Name",
+                "Price",
+                "Date",
+                "Debtors",
         };
 
         modelTable = new DefaultTableModel(columnNames, 0);
         JTable expensesTable = new JTable(modelTable);
-        JScrollPane scrollPane = new JScrollPane(expensesTable);
+        expensesTable.setGridColor(Color.BLACK);
+        expensesTable.getTableHeader().setOpaque(false);
+        expensesTable.getTableHeader().setBackground(Color.LIGHT_GRAY);
+        expensesTable.setBackground(new Color(203, 195, 173));
+        expensesTable.setFillsViewportHeight(true);
+        loadExpenses();
+        scrollPane = new JScrollPane(expensesTable);
+    }
 
-        return scrollPane;
+    private void loadExpenses() {
+        List<AbstractExpense> expenses = currUser.getBudget().getExpenses();
+
+        for (AbstractExpense e : expenses) {
+            VariableExpense ex = (VariableExpense) e;
+            Object[] row = {
+                ex.getDescription(),
+                ex.getPrice(),
+                ex.getDate(),
+                ex.getDebtors(),
+            };
+            modelTable.addRow(row);
+        }
     }
  
 }
