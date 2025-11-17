@@ -40,7 +40,7 @@ public class ExpensesCard extends JPanel {
     
 
     // initialises form that users see.
-    public ExpensesCard(User currUser) {
+    public ExpensesCard(User currUser, HomeCard homeCard) {
         this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));

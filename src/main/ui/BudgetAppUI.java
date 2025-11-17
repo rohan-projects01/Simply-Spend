@@ -37,6 +37,7 @@ public class BudgetAppUI extends JFrame {
     private static final String JSON_STORE = "./data/budget.json";
     private Users users;
     private User currUser;
+    private HomeCard homeCard;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common
@@ -70,7 +71,7 @@ public class BudgetAppUI extends JFrame {
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
         cardPanel.add(new SignupCard(this, users), "SignupCard");
-        cardPanel.add(new ExpensesCard(currUser), "ExpensesCard");
+        cardPanel.add(new ExpensesCard(currUser, homeCard), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 
@@ -139,7 +140,8 @@ public class BudgetAppUI extends JFrame {
 
     // EFFECTS: sets homeCard as current view
     public void showHomeCard() {
-        cardPanel.add(new HomeCard(currUser), "HomeCard");
+        homeCard = new HomeCard(currUser);
+        cardPanel.add(homeCard, "HomeCard");
         navBar.setVisible(true);
         cardLayout.show(cardPanel, "HomeCard");
     }
