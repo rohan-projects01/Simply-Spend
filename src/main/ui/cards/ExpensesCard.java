@@ -41,6 +41,7 @@ public class ExpensesCard extends JPanel {
 
     // initialises form that users see.
     public ExpensesCard(User currUser) {
+        this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setFormPanel();
@@ -87,8 +88,7 @@ public class ExpensesCard extends JPanel {
         List<Debtor> debtors = readDebtors();
 
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
-
-        
+        currUser.getBudget().addExpense(ve);        
     }
 
     // EFFECTS: reads debtors noted in debtor table by user, and creates
