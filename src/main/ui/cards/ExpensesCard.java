@@ -4,13 +4,18 @@ package ui.cards;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
 
 import com.github.lgooddatepicker.components.DatePicker;
 
@@ -19,7 +24,7 @@ import ui.BudgetAppUI;
 // Represents a form that user fills out to add an expense.
 public class ExpensesCard extends JPanel {
     private JPanel formPanel;
-    private JPanel panelWrapper;
+    private GridBagConstraints c;
 
     // initialises form that users see.
     public ExpensesCard() {
@@ -32,17 +37,17 @@ public class ExpensesCard extends JPanel {
         setDate();
         setDebtors();
         setSubmit();
-        this.add(panelWrapper);
+        this.add(formPanel);
     }
 
-    private void setFormPanel() {
-        panelWrapper = new JPanel();
-        formPanel = new JPanel(new GridLayout(0, 2));
+    private void setFormPanel() { 
+        formPanel = new JPanel(new GridBagLayout());
+        c = new GridBagConstraints(); 
+        c.insets = new Insets(10, 5, 10, 5);
+
         formPanel.setBackground(Color.lightGray);
-        formPanel.setPreferredSize(new Dimension(500, 100)); // change this accordingly design!
+        formPanel.setPreferredSize(new Dimension(500, 800));
         formPanel.setBorder(BorderFactory.createRaisedBevelBorder());
-        panelWrapper.add(formPanel);
-        
     }
 
     // EFFECTS: creates the submit button for user to log an expense.
@@ -51,6 +56,28 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates the ...
     private void setDebtors() {
+        JLabel debtors = new JLabel("Debtors: ");
+        c.gridx = 0;
+        c.gridy = 3;
+        formPanel.add(debtors, c);
+
+        String[] columnNames = {
+            "Debtor Name",
+            "Amt Borrowed"
+        };
+
+        DefaultTableModel model = new DefaultTableModel(columnNames, 0);
+        JTable debtorTable = new JTable(model);
+        JScrollPane scrollPane = new JScrollPane(debtorTable);
+        c.gridx = 1;
+        c.gridy = 3;
+
+        // Adds three empty rows to start with to enter data...
+        for (int i = 0; i < 3; i++) {
+            model.addRow(new Object[] {" ", " "});
+        }
+
+        formPanel.add(scrollPane, c);
 
     }
 
@@ -60,25 +87,46 @@ public class ExpensesCard extends JPanel {
     // https://github.com/LGoodDatePicker/LGoodDatePicker 
     private void setDate() {
         JLabel date = new JLabel("Date: ");
+        c.gridx = 0;
+        c.gridy = 2;
+        formPanel.add(date, c);
+
         DatePicker datePicker = new DatePicker();
-        formPanel.add(date);
-        formPanel.add(datePicker);
+        c.gridx = 1;
+        c.gridy = 2;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.ipady = 25;
+        formPanel.add(datePicker, c);
     }
 
     // EFFECTS: creates the textfield for user to enter the price of their expense
     private void setPrice() {
         JLabel price = new JLabel("Price: ");
+        c.gridx = 0;
+        c.gridy = 1;
+        formPanel.add(price, c);
+
         JTextField priceField = new JTextField();
-        formPanel.add(price);
-        formPanel.add(priceField);
+        c.gridx = 1;
+        c.gridy = 1;
+        c.ipady = 25;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(priceField, c);
     }
 
     // EFFECTS: creates the textfield for user to enter name of expense
     private void setName() {
         JLabel name = new JLabel("Name: ");
+        c.gridx = 0;
+        c.gridy = 0;      
+        formPanel.add(name, c);
+
         JTextField nameField = new JTextField();
-        formPanel.add(name);
-        formPanel.add(nameField);
+        c.gridx = 1;
+        c.gridy = 0;
+        c.ipady = 25;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(nameField, c);
 
     }
 
