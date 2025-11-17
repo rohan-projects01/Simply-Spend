@@ -135,5 +135,11 @@ public class HomeCard extends JPanel {
             modelTable.addRow(row);
         }
     }
+
+    // EFFECTS: adds an expense to the main expenses table
+    public void addExpenseToTable(AbstractExpense e) {
+
+
+    }
  
 }
