@@ -37,10 +37,12 @@ public class ExpensesCard extends JPanel {
     private DatePicker datePicker;
     private DefaultTableModel model;
     private User currUser;
+    private HomeCard homeCard;
     
 
     // initialises form that users see.
     public ExpensesCard(User currUser, HomeCard homeCard) {
+        this.homeCard = homeCard;
         this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -71,16 +73,12 @@ public class ExpensesCard extends JPanel {
         c.gridy = 4;
 
         submitButton.addActionListener(e -> logExpense());
-        submitButton.addActionListener(e -> updateMainTable());
         formPanel.add(submitButton, c);
     }
 
-    // EFFECTS: updates main jtable in home card with the new expense
-    private void updateMainTable() {
-        
-    }
 
     // EFFECTS: creates new expense object from user input, adds it to users budget
+    // along with the main expenses table in HomeCard
     private void logExpense() {
         String name = nameField.getText();
         double price = Double.parseDouble(nameField.getText());
@@ -88,7 +86,8 @@ public class ExpensesCard extends JPanel {
         List<Debtor> debtors = readDebtors();
 
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
-        currUser.getBudget().addExpense(ve);        
+        currUser.getBudget().addExpense(ve);   
+        homeCard.addExpenseToTable(ve);     
     }
 
     // EFFECTS: reads debtors noted in debtor table by user, and creates
