@@ -7,6 +7,9 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -20,12 +23,18 @@ import javax.swing.table.DefaultTableModel;
 
 import com.github.lgooddatepicker.components.DatePicker;
 
+import model.Debtor;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.
 public class ExpensesCard extends JPanel {
     private JPanel formPanel;
     private GridBagConstraints c;
+    private JTextField nameField;
+    private JTextField priceField;
+    private DatePicker datePicker;
+    private DefaultTableModel model;
+    
 
     // initialises form that users see.
     public ExpensesCard() {
@@ -69,7 +78,30 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates new expense object from user input, adds it to users budget
     private void logExpense() {
+        String name = nameField.getText();
+        double price = Double.parseDouble(nameField.getText());
+        LocalDate date = datePicker.getDate();
+        List<Debtor> debtors = readDebtors();
         
+    }
+
+    // EFFECTS: reads debtors noted in debtor table by user, and creates
+    // debtor objects for each, adding them to a list.
+    private List<Debtor> readDebtors() {
+        List<Debtor> debtors = new ArrayList<>();
+        int numRows = model.getRowCount();
+
+        for (int row = 0; row < numRows; row ++) {
+            Object name = model.getValueAt(numRows, 0);
+            Object amtBorrowed = model.getValueAt(numRows, 1);
+
+            String n = name.toString();
+            Double ab = Double.parseDouble(amtBorrowed.toString());
+
+            Debtor d = new Debtor(n, ab);
+            debtors.add(d);
+        }
+        return debtors;
     }
 
     // EFFECTS: creates the ...
@@ -84,7 +116,7 @@ public class ExpensesCard extends JPanel {
             "Amt Borrowed"
         };
 
-        DefaultTableModel model = new DefaultTableModel(columnNames, 0);
+        model = new DefaultTableModel(columnNames, 0);
         JTable debtorTable = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(debtorTable);
 
@@ -116,7 +148,7 @@ public class ExpensesCard extends JPanel {
         c.gridy = 2;
         formPanel.add(date, c);
 
-        DatePicker datePicker = new DatePicker();
+        datePicker = new DatePicker();
         c.gridx = 1;
         c.gridy = 2;
         c.fill = GridBagConstraints.HORIZONTAL;
@@ -131,7 +163,7 @@ public class ExpensesCard extends JPanel {
         c.gridy = 1;
         formPanel.add(price, c);
 
-        JTextField priceField = new JTextField();
+        priceField = new JTextField();
         c.gridx = 1;
         c.gridy = 1;
         c.ipady = 25;
@@ -146,7 +178,7 @@ public class ExpensesCard extends JPanel {
         c.gridy = 0;      
         formPanel.add(name, c);
 
-        JTextField nameField = new JTextField();
+        nameField = new JTextField();
         c.gridx = 1;
         c.gridy = 0;
         c.ipady = 25;
