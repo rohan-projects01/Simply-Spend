@@ -10,6 +10,7 @@ import java.awt.Insets;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -52,7 +53,23 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates the submit button for user to log an expense.
     private void setSubmit() {
-    
+        JButton submitButton = new JButton("Log Expense");
+        c.gridx = 1;
+        c.gridy = 4;
+
+        submitButton.addActionListener(e -> logExpense());
+        submitButton.addActionListener(e -> updateMainTable());
+        formPanel.add(submitButton, c);
+    }
+
+    // EFFECTS: updates main jtable in home card with the new expense
+    private void updateMainTable() {
+        
+    }
+
+    // EFFECTS: creates new expense object from user input, adds it to users budget
+    private void logExpense() {
+        
     }
 
     // EFFECTS: creates the ...
