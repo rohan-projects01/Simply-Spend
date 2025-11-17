@@ -38,6 +38,7 @@ public class ExpensesCard extends JPanel {
     private DefaultTableModel model;
     private User currUser;
     private HomeCard homeCard;
+    private JTable debtorTable;
     
 
     // initialises form that users see.
@@ -81,7 +82,7 @@ public class ExpensesCard extends JPanel {
     // along with the main expenses table in HomeCard
     private void logExpense() {
         String name = nameField.getText();
-        double price = Double.parseDouble(nameField.getText());
+        double price = Double.parseDouble(priceField.getText());
         LocalDate date = datePicker.getDate();
         List<Debtor> debtors = readDebtors();
 
@@ -96,9 +97,13 @@ public class ExpensesCard extends JPanel {
         List<Debtor> debtors = new ArrayList<>();
         int numRows = model.getRowCount();
 
+        if (debtorTable.isEditing()) {
+            debtorTable.getCellEditor().stopCellEditing();
+        }
+
         for (int row = 0; row < numRows; row ++) {
-            Object name = model.getValueAt(numRows, 0);
-            Object amtBorrowed = model.getValueAt(numRows, 1);
+            Object name = model.getValueAt(row, 0);
+            Object amtBorrowed = model.getValueAt(row, 1);
 
             String n = name.toString();
             Double ab = Double.parseDouble(amtBorrowed.toString());
@@ -122,8 +127,9 @@ public class ExpensesCard extends JPanel {
         };
 
         model = new DefaultTableModel(columnNames, 0);
-        JTable debtorTable = new JTable(model);
+        debtorTable = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(debtorTable);
+
 
         debtorTable.setGridColor(Color.BLACK);
         debtorTable.getTableHeader().setOpaque(false);
