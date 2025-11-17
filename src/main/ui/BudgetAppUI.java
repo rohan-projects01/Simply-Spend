@@ -71,7 +71,6 @@ public class BudgetAppUI extends JFrame {
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
         cardPanel.add(new SignupCard(this, users), "SignupCard");
-        cardPanel.add(new ExpensesCard(currUser, homeCard), "ExpensesCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 
@@ -100,7 +99,7 @@ public class BudgetAppUI extends JFrame {
         addButtonsToNavBar(navBar, buttons);
 
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
-        expensesButton.addActionListener(e -> cardLayout.show(cardPanel, "ExpensesCard"));
+        expensesButton.addActionListener(e -> showExpensesCard());
         saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
@@ -156,6 +155,12 @@ public class BudgetAppUI extends JFrame {
         cardLayout.show(cardPanel, "LoginCard");
     }
 
+    // EFFECTS: sets Expenses as current view
+    private void showExpensesCard() {
+        cardPanel.add(new ExpensesCard(currUser, homeCard), "ExpensesCard");
+        cardLayout.show(cardPanel, "ExpensesCard");
+    }
+
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
     // private void saveUser() {
@@ -168,5 +173,9 @@ public class BudgetAppUI extends JFrame {
     //         System.out.println("Unable to write file: " + JSON_STORE);
     //     }
     // }
+
+    public User getCurrUser() {
+        return currUser;
+    }
 
 }
