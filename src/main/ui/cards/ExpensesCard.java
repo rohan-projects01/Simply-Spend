@@ -24,6 +24,8 @@ import javax.swing.table.DefaultTableModel;
 import com.github.lgooddatepicker.components.DatePicker;
 
 import model.Debtor;
+import model.User;
+import model.VariableExpense;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.
@@ -34,10 +36,11 @@ public class ExpensesCard extends JPanel {
     private JTextField priceField;
     private DatePicker datePicker;
     private DefaultTableModel model;
+    private User currUser;
     
 
     // initialises form that users see.
-    public ExpensesCard() {
+    public ExpensesCard(User currUser) {
         this.setBackground(BudgetAppUI.customGreen);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setFormPanel();
@@ -82,6 +85,9 @@ public class ExpensesCard extends JPanel {
         double price = Double.parseDouble(nameField.getText());
         LocalDate date = datePicker.getDate();
         List<Debtor> debtors = readDebtors();
+
+        VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
+
         
     }
 
