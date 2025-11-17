@@ -43,15 +43,16 @@ public class ExpensesCard extends JPanel {
     private void setFormPanel() { 
         formPanel = new JPanel(new GridBagLayout());
         c = new GridBagConstraints(); 
-        c.insets = new Insets(10, 5, 10, 5);
+        c.insets = new Insets(20, 5, 20, 5);
 
         formPanel.setBackground(Color.lightGray);
-        formPanel.setPreferredSize(new Dimension(500, 800));
+        formPanel.setPreferredSize(new Dimension(500, 900));
         formPanel.setBorder(BorderFactory.createRaisedBevelBorder());
     }
 
     // EFFECTS: creates the submit button for user to log an expense.
     private void setSubmit() {
+    
     }
 
     // EFFECTS: creates the ...
