@@ -138,8 +138,20 @@ public class HomeCard extends JPanel {
 
     // EFFECTS: adds an expense to the main expenses table
     public void addExpenseToTable(AbstractExpense e) {
+        VariableExpense ve = (VariableExpense) e;
+        List<Debtor> debtorNames = new ArrayList<>();
 
+        for (Debtor d : ve.getDebtors()) {
+            debtorNames.add(d);
+        }
 
+        Object[] row = {
+            ve.getDescription(),
+            ve.getPrice(),
+            ve.getDate(),
+            debtorNames
+        };
+        modelTable.addRow(row);
     }
  
 }
