@@ -69,6 +69,7 @@ public class ExpensesCard extends JPanel {
         DefaultTableModel model = new DefaultTableModel(columnNames, 0);
         JTable debtorTable = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(debtorTable);
+        scrollPane.setPreferredSize(new Dimension(400,250));
         c.gridx = 1;
         c.gridy = 3;
 
