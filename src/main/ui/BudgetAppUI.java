@@ -24,7 +24,7 @@ import ui.cards.SaveCard;
 import ui.cards.SignupCard;
 
 // Represents the application's main window frame.
-public class BudgetAppUI extends JFrame implements AuthObserver {
+public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
@@ -177,11 +177,6 @@ public class BudgetAppUI extends JFrame implements AuthObserver {
 
     public User getCurrUser() {
         return currUser;
-    }
-
-    @Override
-    public void update() {
-        //
     }
 
 }
