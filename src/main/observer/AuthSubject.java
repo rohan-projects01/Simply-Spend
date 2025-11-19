@@ -3,7 +3,6 @@ package observer;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.AbstractExpense;
 
 public abstract class AuthSubject {
     private List<AuthObserver> observers;
@@ -29,7 +28,7 @@ public abstract class AuthSubject {
 
     // EFFECTS: notifies all observes to a change in subject state
     public void notifyObservers() {
-        for (ExpenseObserver o : observers) {
+        for (AuthObserver o : observers) {
             o.update();
         }
 
