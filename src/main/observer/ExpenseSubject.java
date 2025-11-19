@@ -3,10 +3,13 @@ package observer;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Subject {
+import model.AbstractExpense;
+import ui.cards.ExpensesCard;
+
+public abstract class ExpenseSubject {
     private List<Observer> observers;
 
-    public Subject() {
+    public ExpenseSubject() {
         observers = new ArrayList<>();
     }
 
@@ -26,9 +29,9 @@ public abstract class Subject {
     }
 
     // EFFECTS: notifies all observes to a change in subject state
-    public void notifyObservers() {
+    public void notifyObservers(AbstractExpense e) {
         for (Observer o : observers) {
-            o.update();
+            o.update(e);
         }
 
     }
