@@ -3,11 +3,9 @@ package observer;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JPanel;
-
 import model.AbstractExpense;
 
-public abstract class ExpenseSubject extends JPanel {
+public abstract class ExpenseSubject {
     private List<ExpenseObserver> observers;
 
     public ExpenseSubject() {
