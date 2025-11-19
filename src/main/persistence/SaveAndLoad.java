@@ -15,7 +15,7 @@ public abstract class SaveAndLoad {
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
-    public static void saveUser() {
+    public static void saveUsers() {
         try {
             jsonWriter.open();
             jsonWriter.write(users);
