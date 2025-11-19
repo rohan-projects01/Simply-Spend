@@ -15,6 +15,7 @@ import model.User;
 import model.Users;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import persistence.SaveAndLoad;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
@@ -33,8 +34,8 @@ public class BudgetAppUI extends JFrame {
     private List<JButton> buttons;
     private JPanel navBar;
    // private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
-    private static final String JSON_STORE = "./data/budget.json";
+   // private JsonReader jsonReader;
+   // private static final String JSON_STORE = "./data/budget.json";
     private Users users;
     private User currUser;
     private HomeCard homeCard;
@@ -43,8 +44,8 @@ public class BudgetAppUI extends JFrame {
     // common
     // to all views.
     public BudgetAppUI() {
-        jsonReader = new JsonReader(JSON_STORE);
-        loadUsers();
+     //   jsonReader = new JsonReader(JSON_STORE);
+        SaveAndLoad.loadUsers();
         this.currUser = null;
     //    jsonWriter = new JsonWriter(JSON_STORE);
         frame = new JFrame();
@@ -128,14 +129,14 @@ public class BudgetAppUI extends JFrame {
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.
-    private void loadUsers() {
-        try {
-            users = jsonReader.read();
-            System.out.println("Loaded users from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
-    }
+    // private void loadUsers() {
+    //     try {
+    //         users = jsonReader.read();
+    //         System.out.println("Loaded users from " + JSON_STORE);
+    //     } catch (IOException e) {
+    //         System.out.println("Unable to read from file: " + JSON_STORE);
+    //     }
+    // }
 
     // EFFECTS: sets homeCard as current view
     public void showHomeCard() {

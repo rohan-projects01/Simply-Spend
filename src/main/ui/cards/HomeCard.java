@@ -19,7 +19,6 @@ import model.AbstractExpense;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
-import observer.ExpenseObserver;
 import ui.BudgetAppUI;
 
 // represents the home page of the application

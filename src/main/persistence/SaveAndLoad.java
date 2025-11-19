@@ -7,14 +7,11 @@ import model.Users;
 
 public abstract class SaveAndLoad {
     private static final String JSON_STORE = "./data/budget.json";
-    private static JsonReader jsonReader;
-    private static JsonWriter jsonWriter;
-    private static Users users;
+    private static JsonReader jsonReader = new JsonReader(JSON_STORE);
+    private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
+    public static Users users;
 
-    public SaveAndLoad() {
-        jsonReader = new JsonReader(JSON_STORE);
-        jsonWriter = new JsonWriter(JSON_STORE);
-    }
+    public SaveAndLoad() {}
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
