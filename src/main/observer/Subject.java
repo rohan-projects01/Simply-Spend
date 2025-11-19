@@ -20,12 +20,16 @@ public abstract class Subject {
 
     // MODIFIES: this
     // EFFECTS: removes observer from the list of observers
-    public void removeObserver() {
+    public void removeObserver(Observer o) {
+        observers.remove(o);
 
     }
 
     // EFFECTS: notifies all observes to a change in subject state
     public void notifyObservers() {
+        for (Observer o : observers) {
+            o.update();
+        }
 
     }
 
