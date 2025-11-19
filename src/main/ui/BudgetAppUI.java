@@ -13,7 +13,6 @@ import javax.swing.*;
 
 import model.User;
 import model.Users;
-import observer.AuthObserver;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.cards.ExpensesCard;

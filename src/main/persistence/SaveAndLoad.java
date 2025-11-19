@@ -1,6 +1,44 @@
 package persistence;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import model.Users;
+
 public abstract class SaveAndLoad {
-    
+    private static final String JSON_STORE = "./data/budget.json";
+    private static JsonReader jsonReader;
+    private static JsonWriter jsonWriter;
+    private static Users users;
+
+    public SaveAndLoad() {
+        jsonReader = new JsonReader(JSON_STORE);
+        jsonWriter = new JsonWriter(JSON_STORE);
+    }
+
+    // // MODIFIES; this
+    // // EFFECTS: saves budget to file.
+    public static void saveUser() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(users);
+            jsonWriter.close();
+            System.out.println("Saved user to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES; this
+    // EFFECTS: loads budget from file.
+    public static void loadUsers() {
+        try {
+            users = jsonReader.read();
+            System.out.println("Loaded users from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
 
 }
