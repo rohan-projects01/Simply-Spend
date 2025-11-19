@@ -179,4 +179,9 @@ public class BudgetAppUI extends JFrame implements Observer {
         return currUser;
     }
 
+    @Override
+    public void update() {
+        //
+    }
+
 }

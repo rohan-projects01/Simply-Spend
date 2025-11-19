@@ -154,5 +154,10 @@ public class HomeCard extends JPanel implements Observer {
         };
         modelTable.addRow(row);
     }
+
+    @Override
+    public void update() {
+        //
+    }
  
 }
