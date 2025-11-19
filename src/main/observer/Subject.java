@@ -18,6 +18,17 @@ public abstract class Subject {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes observer from the list of observers
+    public void removeObserver() {
+
+    }
+
+    // EFFECTS: notifies all observes to a change in subject state
+    public void notifyObservers() {
+
+    }
+
     
 
 }
