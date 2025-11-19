@@ -13,7 +13,7 @@ import javax.swing.*;
 
 import model.User;
 import model.Users;
-import observer.Observer;
+import observer.ExpenseObserver;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.cards.ExpensesCard;
@@ -24,7 +24,7 @@ import ui.cards.SaveCard;
 import ui.cards.SignupCard;
 
 // Represents the application's main window frame.
-public class BudgetAppUI extends JFrame implements Observer {
+public class BudgetAppUI extends JFrame implements ExpenseObserver {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;

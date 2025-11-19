@@ -2,8 +2,7 @@ package observer;
 
 import model.AbstractExpense;
 
-public interface Observer {
+public interface ExpenseObserver {
     void update(AbstractExpense e);
-    void update();
 
 }

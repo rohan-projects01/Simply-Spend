@@ -7,7 +7,7 @@ import model.AbstractExpense;
 import ui.cards.ExpensesCard;
 
 public abstract class ExpenseSubject {
-    private List<Observer> observers;
+    private List<ExpenseObserver> observers;
 
     public ExpenseSubject() {
         observers = new ArrayList<>();
@@ -15,7 +15,7 @@ public abstract class ExpenseSubject {
 
     // MODIFIES: this
     // EFFECTS: adds observer to list of observers
-    public void addObserver(Observer o) {
+    public void addObserver(ExpenseObserver o) {
         if (!observers.contains(o)) {
             observers.add(o);
         }
@@ -23,14 +23,14 @@ public abstract class ExpenseSubject {
 
     // MODIFIES: this
     // EFFECTS: removes observer from the list of observers
-    public void removeObserver(Observer o) {
+    public void removeObserver(ExpenseObserver o) {
         observers.remove(o);
 
     }
 
     // EFFECTS: notifies all observes to a change in subject state
     public void notifyObservers(AbstractExpense e) {
-        for (Observer o : observers) {
+        for (ExpenseObserver o : observers) {
             o.update(e);
         }
 
