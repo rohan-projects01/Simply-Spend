@@ -20,7 +20,7 @@ public class SignupCard extends Account {
     private JTextField budgetField;
 
     public SignupCard(BudgetAppUI main, Users users) {
-        super(main, users);
+        super(main);
     }
 
     @Override

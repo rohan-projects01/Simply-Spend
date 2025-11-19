@@ -17,16 +17,17 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 import model.Users;
+import persistence.SaveAndLoad;
 
 public abstract class Account extends JPanel {
-    protected Users users;
+     protected Users users;
     protected BudgetAppUI main;
     protected JTextField usernameField;
     protected JPasswordField passwordField;
 
-    public Account(BudgetAppUI main, Users users) {
+    public Account(BudgetAppUI main) {
         this.main = main;
-        this.users = users;
+        this.users = SaveAndLoad.getUsers();
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();

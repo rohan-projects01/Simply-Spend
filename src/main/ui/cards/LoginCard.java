@@ -19,7 +19,7 @@ public class LoginCard extends Account {
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
     public LoginCard(BudgetAppUI main, Users users) {
-        super(main, SaveAndLoad.getUsers());
+        super(main);
     }
 
     @Override
