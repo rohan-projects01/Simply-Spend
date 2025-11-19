@@ -26,10 +26,11 @@ import com.github.lgooddatepicker.components.DatePicker;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
+import observer.ExpenseSubject;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.
-public class ExpensesCard extends JPanel {
+public class ExpensesCard extends ExpenseSubject {
     private JPanel formPanel;
     private GridBagConstraints c;
     private JTextField nameField;
