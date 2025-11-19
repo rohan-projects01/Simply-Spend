@@ -206,7 +206,4 @@ public class ExpensesCard extends JPanel {
         this.add(title);
     }
 
-
-
-
 }
