@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.AbstractExpense;
-import ui.cards.ExpensesCard;
 
 public abstract class ExpenseSubject {
     private List<ExpenseObserver> observers;
