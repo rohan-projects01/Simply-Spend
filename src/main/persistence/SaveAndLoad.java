@@ -1,5 +1,6 @@
 package persistence;
 
-public class SaveAndLoad {
+public abstract class SaveAndLoad {
+    
 
 }
