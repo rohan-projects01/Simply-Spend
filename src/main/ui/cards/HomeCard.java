@@ -19,11 +19,10 @@ import model.AbstractExpense;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
-import observer.ExpenseObserver;
 import ui.BudgetAppUI;
 
 // represents the home page of the application
-public class HomeCard extends JPanel implements ExpenseObserver {
+public class HomeCard extends JPanel {
     private JPanel infoBar;
     private JPanel centrePanel;
     private DefaultTableModel modelTable;
@@ -153,11 +152,6 @@ public class HomeCard extends JPanel implements ExpenseObserver {
             debtorNames
         };
         modelTable.addRow(row);
-    }
-
-    @Override
-    public void update() {
-        //
     }
  
 }
