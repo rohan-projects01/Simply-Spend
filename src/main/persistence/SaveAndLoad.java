@@ -9,7 +9,7 @@ public abstract class SaveAndLoad {
     private static final String JSON_STORE = "./data/budget.json";
     private static JsonReader jsonReader = new JsonReader(JSON_STORE);
     private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
-    public static Users users;
+    private static Users users;
 
     public SaveAndLoad() {}
 
@@ -35,6 +35,10 @@ public abstract class SaveAndLoad {
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
+    }
+
+    public static Users getUsers() {
+        return users;
     }
 
 
