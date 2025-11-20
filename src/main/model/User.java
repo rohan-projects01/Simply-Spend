@@ -2,10 +2,12 @@ package model;
 
 import org.json.JSONObject;
 
+import observer.Observer;
+import observer.Subject;
 import persistence.Writable;
 
 // Represents a user, with a username, password, and budget associated with them.
-public class User implements Writable {
+public class User implements Writable, Observer, Subject {
     private String username;
     private String password;
     private Budget budget;
@@ -46,6 +48,30 @@ public class User implements Writable {
             json.put("budget", budget.toJson());
         }
         return json;
+    }
+
+    @Override
+    public void update() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
+
+    @Override
+    public void addObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addObserver'");
+    }
+
+    @Override
+    public void removeObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'removeObserver'");
+    }
+
+    @Override
+    public void notifyObservers() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'notifyObservers'");
     }
 
 
