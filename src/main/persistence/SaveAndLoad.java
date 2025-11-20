@@ -14,6 +14,7 @@ public class SaveAndLoad implements Observer {
     private static SaveAndLoad singleton;
 
 
+    // EFFECTS: creates a new instance of SaveAndLoad
     private SaveAndLoad() {}
 
     // EFFECTS: returns the single instance of SaveAndLoad.
