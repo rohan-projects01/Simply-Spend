@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -17,15 +18,18 @@ public class Budget implements Writable, Subject {
     private Double remainingBudget;
     private ArrayList<AbstractExpense> expenses;
     private Double totalSpent;
+    private List<Observer> observers;
 
     // REQUIRES: totalBudget > 0.
     // EFFECTS: Constructs a new budget with a totalBudget and a remainingBudget = totalBudget
-    // and an empty list of expenses and totalSpent of zero dollars.
+    // and an empty list of expenses and totalSpent of zero dollars, and an empty list of 
+    // observers
     public Budget(Double totalBudget) { // should be able to start them with zero now!
         this.totalBudget = totalBudget;
         remainingBudget = this.totalBudget;
         this.expenses = new ArrayList<>();
         totalSpent = 0.0;
+        observers = new ArrayList<>();
     }
 
     // MODIFIES: this
