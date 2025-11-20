@@ -11,7 +11,6 @@ import java.util.List;
 import javax.swing.*;
 
 import model.User;
-import persistence.SaveAndLoad;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
@@ -35,7 +34,6 @@ public class BudgetAppUI extends JFrame {
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common to all views.
     public BudgetAppUI() {
-      //  SaveAndLoad.getUsers(); TODO
         this.currUser = null;
         frame = new JFrame();
         initCards();

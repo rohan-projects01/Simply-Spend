@@ -27,7 +27,8 @@ public abstract class Account extends JPanel {
 
     public Account(BudgetAppUI main) {
         SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
-        this.users = saveAndLoad.getUsers(); // may change to Loading instead depending on instance
+        saveAndLoad.loadUsers();
+        this.users = saveAndLoad.getUsers(); 
         this.main = main;
 
         this.setLayout(new GridLayout(1, 2));
