@@ -152,6 +152,6 @@ public class TestBudget {
 
     @Test
     void testNotifyObservers() {
-        
+
     }
 }

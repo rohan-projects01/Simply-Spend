@@ -107,19 +107,20 @@ public class Budget implements Writable, Subject {
 
     @Override
     public void addObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addObserver'");
+        if (!observers.contains(o)) {
+            observers.add(o);
+        }
     }
 
     @Override
     public void removeObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeObserver'");
+        observers.remove(o);
     }
 
     @Override
     public void notifyObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notifyObservers'");
+        for (Observer o : observers) {
+            o.update();
+        }
     }
 }
