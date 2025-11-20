@@ -7,16 +7,17 @@ import model.Users;
 import observer.Observer;
 
 public class SaveAndLoad implements Observer {
-    private static final String JSON_STORE = "./data/budget.json";
-    private static JsonReader jsonReader = new JsonReader(JSON_STORE);
-    private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
-    private static Users users; 
+    private final String JSON_STORE = "./data/budget.json";
+    private JsonReader jsonReader = new JsonReader(JSON_STORE);
+    private JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
+    private Users users;
+    private static final SaveAndLoad instance = new SaveAndLoad();
 
     private SaveAndLoad() {}
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
-    public static void saveUsers() {
+    private void saveUsers() {
         try {
             jsonWriter.open();
             jsonWriter.write(users);
@@ -29,16 +30,17 @@ public class SaveAndLoad implements Observer {
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.
-    public static void loadUsers() {
+    private void loadUsers() {
         try {
             users = jsonReader.read();
-            System.out.println("Loaded users from " + JSON_STORE);
+            System.out.println("Loaded users from: " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
+
         }
     }
 
-    public static Users getUsers() {
+    public Users getUsers() {
         return users;
     }
 

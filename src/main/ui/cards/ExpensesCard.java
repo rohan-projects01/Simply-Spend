@@ -26,7 +26,6 @@ import com.github.lgooddatepicker.components.DatePicker;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
-import persistence.SaveAndLoad;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.

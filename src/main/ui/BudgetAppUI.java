@@ -36,7 +36,7 @@ public class BudgetAppUI extends JFrame {
     // common
     // to all views.
     public BudgetAppUI() {
-        SaveAndLoad.loadUsers();
+        SaveAndLoad.getUsers();
         this.currUser = null;
         frame = new JFrame();
         initCards();
