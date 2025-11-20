@@ -4,8 +4,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import model.Users;
+import observer.Observer;
 
-public abstract class SaveAndLoad {
+public class SaveAndLoad implements Observer {
     private static final String JSON_STORE = "./data/budget.json";
     private static JsonReader jsonReader = new JsonReader(JSON_STORE);
     private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
@@ -39,6 +40,12 @@ public abstract class SaveAndLoad {
 
     public static Users getUsers() {
         return users;
+    }
+
+    @Override
+    public void update() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
 
