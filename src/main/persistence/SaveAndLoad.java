@@ -11,9 +11,15 @@ public class SaveAndLoad implements Observer {
     private JsonReader jsonReader = new JsonReader(JSON_STORE);
     private JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
     private Users users;
-    private static final SaveAndLoad instance = new SaveAndLoad();
+    private static SaveAndLoad singleton;
+
 
     private SaveAndLoad() {}
+
+    // EFFECTS: returns the single instance of SaveAndLoad.
+    public static SaveAndLoad getInstance() {
+
+    }
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
