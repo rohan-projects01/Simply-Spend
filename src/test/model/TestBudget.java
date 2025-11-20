@@ -139,4 +139,19 @@ public class TestBudget {
         assertEquals(jsonObject.getDouble("remainingBudget"), testBudget.toJson().getDouble("remainingBudget"));
         assertEquals(jsonObject.getJSONArray("expenses").toList(), testBudget.toJson().getJSONArray("expenses").toList());
     }
+
+    @Test
+    void testAddObserver() {
+
+    }
+
+    @Test
+    void testRemoveObserver() {
+
+    }
+
+    @Test
+    void testNotifyObservers() {
+        
+    }
 }
