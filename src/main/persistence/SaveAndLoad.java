@@ -26,7 +26,7 @@ public class SaveAndLoad implements Observer {
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
-    private void saveUsers() {
+    public void saveUsers() {
         try {
             jsonWriter.open();
             jsonWriter.write(users);
@@ -39,7 +39,7 @@ public class SaveAndLoad implements Observer {
 
     // MODIFIES; this
     // EFFECTS: loads budget from file.
-    private void loadUsers() {
+    public void loadUsers() {
         try {
             users = jsonReader.read();
             System.out.println("Loaded users from: " + JSON_STORE);
