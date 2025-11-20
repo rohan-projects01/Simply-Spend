@@ -25,8 +25,8 @@ public class SaveAndLoad implements Observer {
         return singleton;
     }
 
-    // // MODIFIES; this
-    // // EFFECTS: saves budget to file.
+    // MODIFIES; this
+    // EFFECTS: saves budget to file.
     public void saveUsers() {
         try {
             jsonWriter.open();
@@ -50,6 +50,7 @@ public class SaveAndLoad implements Observer {
         }
     }
 
+    // EFFECTS: returns users
     public Users getUsers() {
         return users;
     }
