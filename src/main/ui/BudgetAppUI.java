@@ -5,7 +5,6 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,8 +12,6 @@ import javax.swing.*;
 
 import model.User;
 import model.Users;
-import persistence.JsonReader;
-import persistence.JsonWriter;
 import persistence.SaveAndLoad;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
