@@ -12,7 +12,7 @@ public class SaveAndLoad implements Observer {
     private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
     private static Users users; // writing and reading the same users, would never change
 
-    public SaveAndLoad() {}
+    private SaveAndLoad() {}
 
     // // MODIFIES; this
     // // EFFECTS: saves budget to file.
