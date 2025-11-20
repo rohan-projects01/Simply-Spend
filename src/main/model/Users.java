@@ -12,7 +12,7 @@ import observer.Subject;
 import persistence.Writable;
 
 // represents all the users who have accounts and handles login authentication
-public class Users implements Writable, Subject {
+public class Users implements Writable, Subject, Observer {
     private List<User> users;
     private List<Observer> observers;
 
@@ -27,9 +27,12 @@ public class Users implements Writable, Subject {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a user to the list of users 
+    // EFFECTS: adds a user to the list of users. 
+    // want to notify observers when i add a user
     public void addUser(User user) {
         users.add(user);
+        user.addObserver(this);
+        notifyObservers();
     }
 
     // EFFECTS: checks if given user is in the list of current users
@@ -71,7 +74,7 @@ public class Users implements Writable, Subject {
         return jsonArray;
     }
 
-    @@Override
+    @Override
     public void addObserver(Observer o) {
         if (!observers.contains(o)) {
             observers.add(o);
@@ -88,6 +91,12 @@ public class Users implements Writable, Subject {
         for (Observer o : observers) {
             o.update();
         }
+    }
+
+    @Override
+    // want to notify observers when a user changes. 
+    public void update() {
+        notifyObservers();
     }
 
 }
