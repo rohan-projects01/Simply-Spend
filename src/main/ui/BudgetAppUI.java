@@ -33,10 +33,9 @@ public class BudgetAppUI extends JFrame {
     private HomeCard homeCard;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
-    // common
-    // to all views.
+    // common to all views.
     public BudgetAppUI() {
-        SaveAndLoad.getUsers();
+      //  SaveAndLoad.getUsers(); TODO
         this.currUser = null;
         frame = new JFrame();
         initCards();

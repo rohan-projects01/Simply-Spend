@@ -26,8 +26,10 @@ public abstract class Account extends JPanel {
     protected JPasswordField passwordField;
 
     public Account(BudgetAppUI main) {
+        SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
+        this.users = saveAndLoad.getUsers(); // may change to Loading instead depending on instance
         this.main = main;
-        this.users = SaveAndLoad.getUsers();
+
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
