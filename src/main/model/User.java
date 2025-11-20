@@ -1,5 +1,8 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.json.JSONObject;
 
 import observer.Observer;
@@ -11,6 +14,7 @@ public class User implements Writable, Observer, Subject {
     private String username;
     private String password;
     private Budget budget;
+    private List<Observer> observers;
 
     // Constructs a user with username, password and no budget associated with them. 
     // Note: budget is added when they actually run the app!
@@ -18,6 +22,7 @@ public class User implements Writable, Observer, Subject {
         this.username = username;
         this.password = password;
         this.budget = null;
+        this.observers = new ArrayList<>();
     }
 
     public String getUsername() {
@@ -58,20 +63,21 @@ public class User implements Writable, Observer, Subject {
 
     @Override
     public void addObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addObserver'");
+        if (!observers.contains(o)) {
+            observers.add(o);
+        }
     }
 
     @Override
     public void removeObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeObserver'");
+        observers.remove(o);
     }
 
     @Override
     public void notifyObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notifyObservers'");
+        for (Observer o : observers) {
+            o.update();
+        }
     }
 
 
