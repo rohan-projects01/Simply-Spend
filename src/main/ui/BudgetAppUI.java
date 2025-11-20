@@ -11,7 +11,6 @@ import java.util.List;
 import javax.swing.*;
 
 import model.User;
-import model.Users;
 import persistence.SaveAndLoad;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
@@ -30,7 +29,6 @@ public class BudgetAppUI extends JFrame {
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
     private JPanel navBar;
-    private Users users;
     private User currUser;
     private HomeCard homeCard;
 

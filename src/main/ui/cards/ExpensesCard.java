@@ -26,6 +26,7 @@ import com.github.lgooddatepicker.components.DatePicker;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
+import persistence.SaveAndLoad;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.
@@ -74,6 +75,7 @@ public class ExpensesCard extends JPanel {
         c.gridy = 4;
 
         submitButton.addActionListener(e -> logExpense());
+        submitButton.addActionListener(e -> SaveAndLoad.saveUsers());
         formPanel.add(submitButton, c);
     }
 
