@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import observer.Observer;
+import observer.Subject;
 import persistence.Writable;
 
 // Represents a budget, having a total budget, total spent ($), remanining budget ($)
 // and a list of expenses.
-public class Budget implements Writable {
+public class Budget implements Writable, Subject {
     private Double totalBudget;
     private Double remainingBudget;
     private ArrayList<AbstractExpense> expenses;
@@ -97,5 +99,23 @@ public class Budget implements Writable {
             jsonArray.put(e.toJson());
         }
         return jsonArray;
+    }
+
+    @Override
+    public void addObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addObserver'");
+    }
+
+    @Override
+    public void removeObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'removeObserver'");
+    }
+
+    @Override
+    public void notifyObservers() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'notifyObservers'");
     }
 }
