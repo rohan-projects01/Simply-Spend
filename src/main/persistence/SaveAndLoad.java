@@ -19,7 +19,7 @@ public class SaveAndLoad implements Observer {
 
     // EFFECTS: returns the single instance of SaveAndLoad.
     public static SaveAndLoad getInstance() {
-        if (singleton != null) {
+        if (singleton == null) {
             singleton = new SaveAndLoad();
         }
         return singleton;
