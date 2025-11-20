@@ -37,8 +37,12 @@ public class User implements Writable, Observer, Subject {
         return budget;
     }
 
+    // adds this user as an observer of its budget
     public void setBudget(Budget budget) {
         this.budget = budget;
+        if (this.budget != null) {
+            this.budget.addObserver(this);
+        }
     }
 
     @Override
@@ -56,9 +60,9 @@ public class User implements Writable, Observer, Subject {
     }
 
     @Override
+    // doesnt need to do anything, just notify users of a change.
     public void update() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
+        notifyObservers();
     }
 
     @Override
