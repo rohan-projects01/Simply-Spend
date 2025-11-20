@@ -39,6 +39,7 @@ public class Budget implements Writable, Subject {
         expenses.add(expense);
         remainingBudget -= expense.getPrice();
         totalSpent += expense.getPrice();
+        notifyObservers();
     }
 
     // MODIFIES: this
@@ -48,6 +49,7 @@ public class Budget implements Writable, Subject {
         expenses.remove(expense); 
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
+        notifyObservers();
     }
 
     // EFFECTS: finds and returns chosen expense from list of expenses, returns null
