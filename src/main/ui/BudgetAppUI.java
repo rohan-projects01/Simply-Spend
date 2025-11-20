@@ -33,9 +33,6 @@ public class BudgetAppUI extends JFrame {
     public static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
     private JPanel navBar;
-   // private JsonWriter jsonWriter;
-   // private JsonReader jsonReader;
-   // private static final String JSON_STORE = "./data/budget.json";
     private Users users;
     private User currUser;
     private HomeCard homeCard;
@@ -44,10 +41,8 @@ public class BudgetAppUI extends JFrame {
     // common
     // to all views.
     public BudgetAppUI() {
-     //   jsonReader = new JsonReader(JSON_STORE);
         SaveAndLoad.loadUsers();
         this.currUser = null;
-    //    jsonWriter = new JsonWriter(JSON_STORE);
         frame = new JFrame();
         initCards();
         initJFrame();
@@ -70,8 +65,8 @@ public class BudgetAppUI extends JFrame {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
 
-        cardPanel.add(new LoginCard(this, users), "LoginCard");
-        cardPanel.add(new SignupCard(this, users), "SignupCard");
+        cardPanel.add(new LoginCard(this), "LoginCard");
+        cardPanel.add(new SignupCard(this), "SignupCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 
@@ -127,17 +122,6 @@ public class BudgetAppUI extends JFrame {
         currUser = user;
     }
 
-    // MODIFIES; this
-    // EFFECTS: loads budget from file.
-    // private void loadUsers() {
-    //     try {
-    //         users = jsonReader.read();
-    //         System.out.println("Loaded users from " + JSON_STORE);
-    //     } catch (IOException e) {
-    //         System.out.println("Unable to read from file: " + JSON_STORE);
-    //     }
-    // }
-
     // EFFECTS: sets homeCard as current view
     public void showHomeCard() {
         homeCard = new HomeCard(currUser);
@@ -162,18 +146,6 @@ public class BudgetAppUI extends JFrame {
         cardLayout.show(cardPanel, "ExpensesCard");
     }
 
-    // // MODIFIES; this
-    // // EFFECTS: saves budget to file.
-    // private void saveUser() {
-    //     try {
-    //         jsonWriter.open();
-    //         jsonWriter.write(user);
-    //         jsonWriter.close();
-    //         System.out.println("Saved user to " + JSON_STORE);
-    //     } catch (FileNotFoundException e) {
-    //         System.out.println("Unable to write file: " + JSON_STORE);
-    //     }
-    // }
 
     public User getCurrUser() {
         return currUser;

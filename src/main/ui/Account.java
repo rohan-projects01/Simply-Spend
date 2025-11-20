@@ -20,7 +20,7 @@ import model.Users;
 import persistence.SaveAndLoad;
 
 public abstract class Account extends JPanel {
-     protected Users users;
+    protected Users users;
     protected BudgetAppUI main;
     protected JTextField usernameField;
     protected JPasswordField passwordField;

@@ -8,8 +8,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import model.User;
-import model.Users;
-import persistence.SaveAndLoad;
 import ui.Account;
 import ui.BudgetAppUI;
 
@@ -18,7 +16,7 @@ public class LoginCard extends Account {
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
-    public LoginCard(BudgetAppUI main, Users users) {
+    public LoginCard(BudgetAppUI main) {
         super(main);
     }
 
