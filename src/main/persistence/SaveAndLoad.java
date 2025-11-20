@@ -44,8 +44,7 @@ public class SaveAndLoad implements Observer {
 
     @Override
     public void update() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
+        saveUsers();
     }
 
 
