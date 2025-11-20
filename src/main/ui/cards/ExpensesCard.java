@@ -75,7 +75,6 @@ public class ExpensesCard extends JPanel {
         c.gridy = 4;
 
         submitButton.addActionListener(e -> logExpense());
-        submitButton.addActionListener(e -> SaveAndLoad.saveUsers());
         formPanel.add(submitButton, c);
     }
 

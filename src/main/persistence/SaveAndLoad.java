@@ -10,7 +10,7 @@ public class SaveAndLoad implements Observer {
     private static final String JSON_STORE = "./data/budget.json";
     private static JsonReader jsonReader = new JsonReader(JSON_STORE);
     private static JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
-    private static Users users; // writing and reading the same users, would never change
+    private static Users users; 
 
     private SaveAndLoad() {}
 
@@ -21,7 +21,7 @@ public class SaveAndLoad implements Observer {
             jsonWriter.open();
             jsonWriter.write(users);
             jsonWriter.close();
-            System.out.println("Saved user to " + JSON_STORE);
+            System.out.println("Saved users to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write file: " + JSON_STORE);
         }
@@ -45,6 +45,7 @@ public class SaveAndLoad implements Observer {
     @Override
     public void update() {
         saveUsers();
+        System.out.println("Updated JSON!");
     }
 
 
