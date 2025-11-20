@@ -29,6 +29,9 @@ public abstract class Account extends JPanel {
         SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
         saveAndLoad.loadUsers();
         this.users = saveAndLoad.getUsers(); 
+        users.addObserver(saveAndLoad);
+
+        // MODIFY WITH OBSERVER PATTERN
         this.main = main;
 
         this.setLayout(new GridLayout(1, 2));

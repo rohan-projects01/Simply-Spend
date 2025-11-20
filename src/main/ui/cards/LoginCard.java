@@ -28,6 +28,12 @@ public class LoginCard extends Account {
 
         if (users.authenticateUser(username, password)) {
             User currentUser = users.findUser(username, password);
+
+            // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIPS
+            currentUser.addObserver(users);
+            currentUser.getBudget().addObserver(currentUser); 
+
+            // MODIFY WITH OBSERVER PATTERN
             main.setUser(currentUser);
             main.showHomeCard();
 
