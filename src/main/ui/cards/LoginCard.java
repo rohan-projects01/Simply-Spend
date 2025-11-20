@@ -30,8 +30,8 @@ public class LoginCard extends Account {
             User currentUser = users.findUser(username, password);
 
             // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIPS
-            currentUser.addObserver(users);
-            currentUser.getBudget().addObserver(currentUser); 
+            currentUser.addObserver(users); // Users - User
+            currentUser.getBudget().addObserver(currentUser); // User - Budget
 
             // MODIFY WITH OBSERVER PATTERN
             main.setUser(currentUser);

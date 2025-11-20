@@ -28,8 +28,10 @@ public abstract class Account extends JPanel {
     public Account(BudgetAppUI main) {
         SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
         saveAndLoad.loadUsers();
-        this.users = saveAndLoad.getUsers(); 
-        users.addObserver(saveAndLoad);
+        this.users = saveAndLoad.getUsers();
+        
+        // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIP
+        users.addObserver(saveAndLoad); // SaveAndLoad - Users
 
         // MODIFY WITH OBSERVER PATTERN
         this.main = main;
