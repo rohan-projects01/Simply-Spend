@@ -33,6 +33,7 @@ public class SignupCard extends Account {
         if (!users.authenticateUser(username, password)) {
             User newUser = new User(username, password);
             newUser.setBudget(new Budget(totalBudget));
+
             users.addUser(newUser);
             main.setUser(newUser);
             main.showHomeCard();

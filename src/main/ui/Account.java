@@ -35,7 +35,7 @@ public abstract class Account extends JPanel {
 
         // MODIFY WITH OBSERVER PATTERN
         this.main = main;
-
+        
         this.setLayout(new GridLayout(1, 2));
         initLeftPanel();
         initRightPanel();
