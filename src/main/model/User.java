@@ -62,6 +62,7 @@ public class User implements Writable, Observer, Subject {
         JSONObject json = new JSONObject();
         json.put("username", username);
         json.put("password", password);
+        json.put("lowBudgetWarning", lowBudgetWarning);
         if (budget == null) {
             json.put("budget", JSONObject.NULL);
         } else {

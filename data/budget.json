@@ -2,6 +2,7 @@
     {
         "password": "budget123!",
         "username": "rohan",
+        "lowBudgetWarning": 50,
         "budget": {
             "totalSpent": 835.86,
             "totalBudget": 1000,
@@ -231,6 +232,7 @@
     {
         "password": "test",
         "username": "test",
+        "lowBudgetWarning": 50,
         "budget": {
             "totalSpent": 311.01,
             "totalBudget": 1000,
@@ -305,6 +307,7 @@
     {
         "password": "676767",
         "username": "676767",
+        "lowBudgetWarning": 50,
         "budget": {
             "totalSpent": 6.7,
             "totalBudget": 676767,

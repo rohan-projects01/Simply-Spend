@@ -69,7 +69,9 @@ public class JsonReader {
     private void addUser(Users users, JSONObject jsonObject) {
         String username = jsonObject.getString("username");
         String password = jsonObject.getString("password");
+        double lowBudgetWarning = jsonObject.getDouble("lowBudgetWarning");
         User u = new User(username, password);
+        u.setLowBudgetWarning(lowBudgetWarning);
 
         if (!jsonObject.isNull("budget")) {
             JSONObject jsonBudget = jsonObject.getJSONObject("budget");
