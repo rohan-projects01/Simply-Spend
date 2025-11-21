@@ -26,7 +26,7 @@ import ui.BudgetAppUI;
 public class HomeCard extends JPanel implements Observer {
     private JPanel infoBar;
     private JPanel centrePanel;
-    private DefaultTableModel modelTable;
+    private static DefaultTableModel modelTable;
     private User currUser;
     private JScrollPane scrollPane;
     private JLabel totalBudgetLabel;
@@ -143,7 +143,7 @@ public class HomeCard extends JPanel implements Observer {
     }
 
     // EFFECTS: adds an expense to the main expenses table
-    public void addExpenseToTable(AbstractExpense e) {
+    public static void addExpenseToTable(AbstractExpense e) {
         VariableExpense ve = (VariableExpense) e;
         List<String> debtorNames = new ArrayList<>();
 

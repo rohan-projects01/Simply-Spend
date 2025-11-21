@@ -3,9 +3,9 @@
         "password": "budget123!",
         "username": "rohan",
         "budget": {
-            "totalSpent": 440.2,
+            "totalSpent": 686.65,
             "totalBudget": 1000,
-            "remainingBudget": 559.8000000000001,
+            "remainingBudget": 313.35,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -69,6 +69,86 @@
                         },
                         {
                             "name": " z",
+                            "amtBorrowed": 3
+                        }
+                    ],
+                    "type": "Variable"
+                },
+                {
+                    "date": "2025-11-05",
+                    "price": 11.45,
+                    "description": "wonky",
+                    "debtors": [
+                        {
+                            "name": " y",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " x",
+                            "amtBorrowed": 2
+                        },
+                        {
+                            "name": " u",
+                            "amtBorrowed": 3
+                        }
+                    ],
+                    "type": "Variable"
+                },
+                {
+                    "date": "2025-11-05",
+                    "price": 1,
+                    "description": "test",
+                    "debtors": [
+                        {
+                            "name": " 0",
+                            "amtBorrowed": 0
+                        },
+                        {
+                            "name": " 0",
+                            "amtBorrowed": 0
+                        },
+                        {
+                            "name": " 0",
+                            "amtBorrowed": 0
+                        }
+                    ],
+                    "type": "Variable"
+                },
+                {
+                    "date": "2025-11-06",
+                    "price": 111,
+                    "description": "new expense",
+                    "debtors": [
+                        {
+                            "name": " 1",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " 1",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " 1",
+                            "amtBorrowed": 1
+                        }
+                    ],
+                    "type": "Variable"
+                },
+                {
+                    "date": "2025-11-03",
+                    "price": 123,
+                    "description": "uygjhbkn,",
+                    "debtors": [
+                        {
+                            "name": " h",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " hhhh",
+                            "amtBorrowed": 4
+                        },
+                        {
+                            "name": " h",
                             "amtBorrowed": 3
                         }
                     ],

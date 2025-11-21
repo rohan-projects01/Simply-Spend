@@ -87,7 +87,8 @@ public class ExpensesCard extends JPanel {
         List<Debtor> debtors = readDebtors();
 
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
-        currUser.getBudget().addExpense(ve);        
+        currUser.getBudget().addExpense(ve);
+        HomeCard.addExpenseToTable(ve);        
     }
 
     // EFFECTS: reads debtors noted in debtor table by user, and creates
