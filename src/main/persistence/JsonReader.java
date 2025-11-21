@@ -101,7 +101,7 @@ public class JsonReader {
     // MODIFIES: Budget
     // EFFECTS: parses an expense from JSON object and adds it to Budget
     private void addExpense(Budget b, JSONObject jsonObject) {
-        String type = jsonObject.getString("type");
+       // String type = jsonObject.getString("type");
         String description = jsonObject.getString("description");
         double price = jsonObject.getDouble("price");
         LocalDate date = LocalDate.parse(jsonObject.getString("date"));
