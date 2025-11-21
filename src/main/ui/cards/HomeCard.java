@@ -110,6 +110,7 @@ public class HomeCard extends JPanel implements Observer {
                 "Price",
                 "Date",
                 "Debtors",
+                "Category",
         };
 
         modelTable = new DefaultTableModel(columnNames, 0);
@@ -138,7 +139,8 @@ public class HomeCard extends JPanel implements Observer {
                 ex.getDescription(),
                 ex.getPrice(),
                 ex.getDate(),
-                debtorNames
+                debtorNames,
+                ex.getCategory()
             };
             modelTable.addRow(row);
         }
@@ -157,7 +159,8 @@ public class HomeCard extends JPanel implements Observer {
             ve.getDescription(),
             ve.getPrice(),
             ve.getDate(),
-            debtorNames
+            debtorNames,
+            ve.getCategory(),
         };
         modelTable.addRow(row);
     }
