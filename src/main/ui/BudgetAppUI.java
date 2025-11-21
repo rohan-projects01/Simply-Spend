@@ -76,7 +76,6 @@ public class BudgetAppUI extends JFrame {
         cardPanel.add(new SignupCard(this, users), "SignupCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
-        cardPanel.add(new ExpensesCard(users), "ExpensesCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
     }
@@ -108,7 +107,7 @@ public class BudgetAppUI extends JFrame {
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
-        expensesButton.addActionListener(e -> cardLayout.show(cardPanel, "ExpensesCard"));
+        expensesButton.addActionListener(e -> showExpensesCard());
 
         navBar.setVisible(false);
         frame.add(navBar, BorderLayout.SOUTH);
@@ -155,6 +154,11 @@ public class BudgetAppUI extends JFrame {
     private void showAddExpenseCard() {
         cardPanel.add(new AddExpenseCard(currUser), "AddExpenseCard");
         cardLayout.show(cardPanel, "AddExpenseCard");
+    }
+
+    private void showExpensesCard() {
+        cardPanel.add(new ExpensesCard(currUser), "ExpensesCard");
+        cardLayout.show(cardPanel, "ExpensesCard");
     }
 
 

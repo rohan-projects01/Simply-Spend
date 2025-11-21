@@ -2,12 +2,13 @@ package ui.cards;
 
 import javax.swing.JPanel;
 
-import model.Users;
+import model.User;
 
 public class ExpensesCard extends JPanel {
+     
 
-    public ExpensesCard(Users users) {
-        //TODO Auto-generated constructor stub
+    public ExpensesCard(User currUser) {
+        
     }
 
 }
