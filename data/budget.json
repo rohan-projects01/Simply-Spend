@@ -301,5 +301,25 @@
                 }
             ]
         }
+    },
+    {
+        "password": "676767",
+        "username": "676767",
+        "budget": {
+            "totalSpent": 6.7,
+            "totalBudget": 676767,
+            "remainingBudget": 676760.3,
+            "expenses": [{
+                "date": "2025-11-21",
+                "price": 6.7,
+                "description": "kid in basement",
+                "debtors": [{
+                    "name": " Rohan",
+                    "amtBorrowed": 6.7
+                }],
+                "type": "Variable",
+                "category": "ENTERTAINMENT"
+            }]
+        }
     }
 ]}

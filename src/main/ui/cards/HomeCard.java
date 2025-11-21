@@ -36,6 +36,7 @@ public class HomeCard extends JPanel implements Observer {
     private JLabel remainingBudgetLabel;
     private JComboBox<String> comboBox;
     private List<AbstractExpense> expenses;
+    private JLabel totalSpendLabel;
 
 
     // constructs the info bar at the top, recent expenses window and
@@ -112,9 +113,13 @@ public class HomeCard extends JPanel implements Observer {
         remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
         remainingBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
 
+        totalSpendLabel = new JLabel("$ Total Spent: " + currUser.getBudget().getTotalSpent());
+        totalSpendLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);
+        budgetInfoPanel.add(totalSpendLabel);
 
         infoBar.add(budgetInfoPanel);
     }
@@ -193,6 +198,7 @@ public class HomeCard extends JPanel implements Observer {
     public void update() {
         totalBudgetLabel.setText("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
         remainingBudgetLabel.setText("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
+        totalSpendLabel.setText("$ Total Spent: " + currUser.getBudget().getTotalSpent());
         expenses = currUser.getBudget().getExpenses();
         loadExpenses();
     }
