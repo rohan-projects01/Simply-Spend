@@ -28,6 +28,9 @@ import model.User;
 import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
+import ui.cards.operationsCards.EditBudgetCard;
+import ui.cards.operationsCards.PaidByDebtorCard;
+import ui.cards.operationsCards.RemoveExpenseCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
@@ -111,13 +114,13 @@ public class HomeCard extends JPanel implements Observer {
        
 
         JButton removeExpense = new JButton("Remove Expense");
-        removeExpense.addActionListener(e -> cardLayout.show(new Re , "removeExpenseCard"));
+        removeExpense.addActionListener(e -> cardLayout.show(new RemoveExpenseCard() , "removeExpenseCard"));
 
         JButton paidByDebtor = new JButton("Paid By Debtor");
-        paidByDebtor.addActionListener(e -> cardLayout.show(paidByDebtorCard, "paidByDebtorCard"));
+        paidByDebtor.addActionListener(e -> cardLayout.show(new PaidByDebtorCard(), "paidByDebtorCard"));
 
         JButton editBudget = new JButton("Edit my Budget");
-        editBudget.addActionListener(e -> cardLayout.show(editBudgetCard, "editBudgetCard"));
+        editBudget.addActionListener(e -> cardLayout.show(new EditBudgetCard(), "editBudgetCard"));
 
         leftPanel.add(removeExpense);
         leftPanel.add(paidByDebtor);
