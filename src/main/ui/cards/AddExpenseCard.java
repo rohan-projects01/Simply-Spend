@@ -34,7 +34,6 @@ import ui.BudgetAppUI;
 // Represents a form that user fills out to add an expense.
 public class AddExpenseCard extends JPanel {
     private JPanel formPanel;
-    private GridBagConstraints c;
     private JTextField nameField;
     private JTextField priceField;
     private DatePicker datePicker;
@@ -64,8 +63,6 @@ public class AddExpenseCard extends JPanel {
 
     private void setFormPanel() { 
         formPanel = new JPanel(new GridBagLayout());
-        c = new GridBagConstraints(); 
-        c.insets = new Insets(20, 5, 20, 5);
 
         formPanel.setBackground(Color.lightGray);
         formPanel.setPreferredSize(new Dimension(500, 900));
@@ -78,6 +75,7 @@ public class AddExpenseCard extends JPanel {
         GridBagConstraints c5 = new GridBagConstraints();
         c5.gridx = 1;
         c5.gridy = 5;
+        c5.insets = new Insets(20, 0, 20, 0);
 
         submitButton.addActionListener(e -> logExpense());
         formPanel.add(submitButton, c5);
@@ -176,6 +174,7 @@ public class AddExpenseCard extends JPanel {
         c3.gridx = 1;
         c3.gridy = 4;
         c3.fill = GridBagConstraints.HORIZONTAL;
+        c3.insets = new Insets(20, 0, 20, 0);
         formPanel.add(comboBox, c3);
     }
 
@@ -196,6 +195,8 @@ public class AddExpenseCard extends JPanel {
         c2.gridx = 1;
         c2.gridy = 2;
         c2.fill = GridBagConstraints.HORIZONTAL;
+        c2.ipady = 25;
+        c2.insets = new Insets(20, 0, 20, 0);
         formPanel.add(datePicker, c2);
     }
 
@@ -212,6 +213,7 @@ public class AddExpenseCard extends JPanel {
         c1.gridy = 1;
         c1.ipady = 25;
         c1.fill = GridBagConstraints.HORIZONTAL;
+        c1.insets = new Insets(20, 0, 20, 0);
         formPanel.add(priceField, c1);
     }
 
@@ -220,7 +222,7 @@ public class AddExpenseCard extends JPanel {
         JLabel name = new JLabel("Name: ");
         GridBagConstraints c0 = new GridBagConstraints();
         c0.gridx = 0;
-        c0.gridy = 0;      
+        c0.gridy = 0;    
         formPanel.add(name, c0);
 
         nameField = new JTextField();
@@ -228,6 +230,7 @@ public class AddExpenseCard extends JPanel {
         c0.gridy = 0;
         c0.ipady = 25;
         c0.fill = GridBagConstraints.HORIZONTAL;
+        c0.insets = new Insets(20, 0, 20, 0);
         formPanel.add(nameField, c0);
 
     }
