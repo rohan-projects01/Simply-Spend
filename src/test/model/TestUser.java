@@ -21,6 +21,7 @@ public class TestUser {
         assertEquals("Rohan", testUser.getUsername());
         assertEquals("Budget123!", testUser.getPassword());
         assertNull(testUser.getBudget());
+        assertEquals(0, testUser.getLowBudgetWarning());
     }
 
     @Test
@@ -29,6 +30,12 @@ public class TestUser {
         assertEquals(1000.0, testUser.getBudget().getTotalBudget());
         assertEquals(1000.0, testUser.getBudget().getRemainingBudget());
         assertEquals(0.0, testUser.getBudget().getTotalSpent());
+    }
+
+    @Test
+    void testSetWarningAmt() {
+        testUser.setLowBudgetWarning(50);
+        assertEquals(50, testUser.getLowBudgetWarning());
     }
 
     @Test

@@ -15,6 +15,7 @@ public class User implements Writable, Observer, Subject {
     private String password;
     private Budget budget;
     private List<Observer> observers;
+    private double lowBudgetWarning;
 
     // Constructs a user with username, password and no budget associated with them. 
     // Note: budget is added when they actually run the app!
@@ -22,6 +23,8 @@ public class User implements Writable, Observer, Subject {
         this.username = username;
         this.password = password;
         this.budget = null;
+        this.lowBudgetWarning = 0;
+
         this.observers = new ArrayList<>();
     }
 
@@ -37,12 +40,20 @@ public class User implements Writable, Observer, Subject {
         return budget;
     }
 
+    public double getLowBudgetWarning() {
+        return lowBudgetWarning;
+    }
+
     // adds this user as an observer of its budget
     public void setBudget(Budget budget) {
         this.budget = budget;
         if (this.budget != null) {
             this.budget.addObserver(this);
         }
+    }
+
+    public void setLowBudgetWarning(double amt) {
+        this.lowBudgetWarning = amt;
     }
 
     @Override
