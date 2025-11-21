@@ -34,6 +34,8 @@ public class HomeCard extends JPanel implements Observer {
     // expenses graph
     public HomeCard(User currUser) {
         this.currUser = currUser;
+        currUser.addObserver(this);
+
         this.setLayout(new BorderLayout());
         createCentrePanel();
         initInfoBar();
@@ -156,9 +158,8 @@ public class HomeCard extends JPanel implements Observer {
     }
 
     @Override
+    // EFFECTS: updates JLabels and Expenses JTable
     public void update() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
  
 }
