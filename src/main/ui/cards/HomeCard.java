@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.border.Border;
 import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
@@ -132,9 +133,8 @@ public class HomeCard extends JPanel implements Observer {
         leftPanel.add(editBudget);
 
 
-
-        expensesOptions.add(rightPanel);
-        expensesOptions.add(leftPanel);
+        expensesOptions.add(rightPanel, BorderLayout.CENTER);
+        expensesOptions.add(leftPanel, BorderLayout.WEST);
         
 
         centrePanel.add(expensesOptions);
