@@ -31,8 +31,6 @@ Phase 1 - User stories
 
 - As a user, I want to be able to spit an expense with other payees, and mark the expense as having been paid back.
 
-- As a user, I want to remove an expense from my list of expenses.
-
 
 Phase 2 - User stories
 
@@ -48,6 +46,8 @@ Phase 3 - User stories
 - As a user, I want to be able to view my list of expenses as a table.
 
 - As a user, I want to be able to create an account and use it to login to the budgeting application.
+
+- As a user, I want to be able to view a filtered list of expenses based on their category
 
 ## Instructions for End User
 
