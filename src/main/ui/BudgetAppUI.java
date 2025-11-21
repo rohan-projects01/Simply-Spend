@@ -146,7 +146,7 @@ public class BudgetAppUI extends JFrame {
 
     // EFFECTS: sets Expenses as current view
     private void showExpensesCard() {
-        cardPanel.add(new ExpensesCard(currUser, homeCard), "ExpensesCard");
+        cardPanel.add(new ExpensesCard(currUser), "ExpensesCard");
         cardLayout.show(cardPanel, "ExpensesCard");
     }
 

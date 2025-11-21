@@ -37,14 +37,14 @@ public class ExpensesCard extends JPanel {
     private DatePicker datePicker;
     private DefaultTableModel model;
     private User currUser;
-    private HomeCard homeCard;
+ 
     private JTable debtorTable;
 
     
 
     // initialises form that users see.
-    public ExpensesCard(User currUser, HomeCard homeCard) {
-        this.homeCard = homeCard;
+    public ExpensesCard(User currUser) {
+
         this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
