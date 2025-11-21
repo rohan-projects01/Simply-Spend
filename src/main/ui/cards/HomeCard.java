@@ -6,12 +6,10 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.smartcardio.Card;
+import javax.print.DocFlavor.READER;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -110,17 +108,24 @@ public class HomeCard extends JPanel implements Observer {
         leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
         CardLayout cardLayout = new CardLayout();
         JPanel rightPanel = new JPanel(cardLayout);
+
+        RemoveExpenseCard re = new RemoveExpenseCard();
+        PaidByDebtorCard pe = new PaidByDebtorCard();
+        EditBudgetCard eb = new EditBudgetCard();
         
        
 
         JButton removeExpense = new JButton("Remove Expense");
-        removeExpense.addActionListener(e -> cardLayout.show(new RemoveExpenseCard() , "removeExpenseCard"));
+        rightPanel.add(re, "removeExpenseCard");
+        removeExpense.addActionListener(e -> cardLayout.show(rightPanel , "removeExpenseCard"));
 
         JButton paidByDebtor = new JButton("Paid By Debtor");
-        paidByDebtor.addActionListener(e -> cardLayout.show(new PaidByDebtorCard(), "paidByDebtorCard"));
+        rightPanel.add(pe, "paidByDebtorCard");
+        paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
 
         JButton editBudget = new JButton("Edit my Budget");
-        editBudget.addActionListener(e -> cardLayout.show(new EditBudgetCard(), "editBudgetCard"));
+        rightPanel.add(eb, "editBudgetCard");
+        editBudget.addActionListener(e -> cardLayout.show(rightPanel, "editBudgetCard"));
 
         leftPanel.add(removeExpense);
         leftPanel.add(paidByDebtor);
@@ -128,6 +133,7 @@ public class HomeCard extends JPanel implements Observer {
 
 
 
+        expensesOptions.add(rightPanel);
         expensesOptions.add(leftPanel);
         
 
