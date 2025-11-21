@@ -21,7 +21,9 @@ import model.User;
 import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 // represents the home page of the application
 public class HomeCard extends JPanel implements Observer {
     private JPanel infoBar;

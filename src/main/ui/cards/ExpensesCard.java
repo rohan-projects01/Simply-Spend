@@ -21,12 +21,14 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 import com.github.lgooddatepicker.components.DatePicker;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
 import ui.BudgetAppUI;
 
+@ExcludeFromJacocoGeneratedReport
 // Represents a form that user fills out to add an expense.
 public class ExpensesCard extends JPanel {
     private JPanel formPanel;

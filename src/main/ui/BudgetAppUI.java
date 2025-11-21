@@ -19,7 +19,9 @@ import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
 import ui.cards.SaveCard;
 import ui.cards.SignupCard;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame {
     private JFrame frame;

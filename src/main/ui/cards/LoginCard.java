@@ -11,7 +11,9 @@ import model.User;
 import model.Users;
 import ui.Account;
 import ui.BudgetAppUI;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 // Represents the login/signup page of the application
 public class LoginCard extends Account {
 

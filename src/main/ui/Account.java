@@ -17,7 +17,9 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 import model.Users;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public abstract class Account extends JPanel {
     protected Users users;
     protected BudgetAppUI main;
