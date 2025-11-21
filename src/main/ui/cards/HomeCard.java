@@ -56,8 +56,14 @@ public class HomeCard extends JPanel implements Observer {
         infoBar.setBackground(BudgetAppUI.customGreen);
 
         initBudgetInfo();
+        initChoiceOption();
 
         this.add(infoBar, BorderLayout.NORTH);
+    }
+
+    // Creates JComboBox of categories for user to filter the main JTable by category
+    private void initChoiceOption() {
+        
     }
 
     // EFFECTS: creates panel showing a list of the most recent expenses
