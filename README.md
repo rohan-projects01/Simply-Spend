@@ -46,4 +46,18 @@ Phase 3 - User stories
 - As a user, I want to be able to view my list of expenses as a table.
 
 - As a user, I want to be able to create an account and use it to login to the budgeting application.
+
+## Instructions for End User
+
+- You can view the panel that displays the Xs that have already been added to the Y by pressing the home button or by logging in to the app.
+
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by pressing the Expenses button, filling out the expense details in the form presented, and clicking the log expense button.
+
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking the Profile button,...
+
+- You can locate my visual component by pressing the home button (look at the table, that is the visual component).
+
+- You can save the state of my application by pressing the save button (although it does autosave so this isnt necessary).
+
+- You can load the state of my application by simply logging in to the application. You do not need to do anything to reload the application for new data that has been added, this is done automatically. 
   
