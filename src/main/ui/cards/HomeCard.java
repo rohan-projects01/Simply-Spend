@@ -71,7 +71,7 @@ public class HomeCard extends JPanel implements Observer {
         infoBar.add(category);
 
         String categories[] = {
-            "All",
+            "ALL",
             "GROCERIES",
             "RENT",
             "ENTERTAINMENT",
@@ -202,10 +202,15 @@ public class HomeCard extends JPanel implements Observer {
     private void filterTable() {
         modelTable.setRowCount(0);
 
+        if (comboBox.getSelectedItem().equals("ALL")) {
+            loadExpenses();
+            return;
+        }
+
         List<AbstractExpense> filtered = new ArrayList<>();
 
         for (AbstractExpense e : expenses) {
-            if (e.getCategory().equals(comboBox.getSelectedItem())) {
+            if (e.getCategory().toString().equals(comboBox.getSelectedItem())) {
                 filtered.add(e);
             }
         }
