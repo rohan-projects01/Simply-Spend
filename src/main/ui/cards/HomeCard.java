@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -206,6 +207,14 @@ public class HomeCard extends JPanel implements Observer {
 
     // EFFECTS: check for low budget and over budget warnings 
     private void checkNotifications() {
+        if (currUser.getBudget().getRemainingBudget() <= 0) {
+            JOptionPane.showMessageDialog(this, "Over Budget!!!");
+            return;
+        }
+        
+        if (currUser.getBudget().getRemainingBudget() < currUser.getLowBudgetWarning()) {
+            JOptionPane.showMessageDialog(this, "Your Budget is Low!!!");
+        }
        
     }
 
