@@ -13,13 +13,15 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
     protected LocalDate date;
     protected String description;
     protected String type;
+    protected ExpenseCategories category;
 
     // EFFECTS: constructs an AbstractExpense object with a price, date, type of expense, and description
-    public AbstractExpense(double price, LocalDate date, String description, String type) {
+    public AbstractExpense(double price, LocalDate date, String description, String type, ExpenseCategories category) {
         this.price = price;
         this.date = date;
         this.description = description;
         this.type = type;
+        this.category = category;
 
     }
 
@@ -42,6 +44,10 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
         return type;
     }
 
+    public ExpenseCategories getCategory() {
+        return category;
+    }
+
     @Override
     // EFFECTS: converts AbstractExpense object to a JSONObject.
     public JSONObject toJson() {
@@ -50,6 +56,7 @@ public abstract class AbstractExpense implements ExpenseInterface, Writable {
         json.put("date", date.toString());
         json.put("description", description);
         json.put("type", type);
+        json.put("category", category.toString());
         return json;
     }
 
