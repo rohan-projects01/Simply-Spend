@@ -35,7 +35,7 @@ public class HomeCard extends JPanel implements Observer {
     private JScrollPane scrollPane;
     private JLabel totalBudgetLabel;
     private JLabel remainingBudgetLabel;
-    private JComboBox<ExpenseCategories> comboBox;
+    private JComboBox<String> comboBox;
     private List<AbstractExpense> expenses;
 
 
@@ -70,12 +70,13 @@ public class HomeCard extends JPanel implements Observer {
         JLabel category = new JLabel("Select Category: ");
         infoBar.add(category);
 
-        ExpenseCategories categories[] = {
-            ExpenseCategories.GROCERIES,
-            ExpenseCategories.RENT,
-            ExpenseCategories.ENTERTAINMENT,
-            ExpenseCategories.UTILITIES,
-            ExpenseCategories.OTHER
+        String categories[] = {
+            "All",
+            "GROCERIES",
+            "RENT",
+            "ENTERTAINMENT",
+            "UTILITIES",
+            "OTHER"
         };
 
         comboBox = new JComboBox<>(categories);
