@@ -79,6 +79,7 @@ public class HomeCard extends JPanel implements Observer {
         };
 
         comboBox = new JComboBox<>(categories);
+        comboBox.addActionListener(e -> filterTable());
         infoBar.add(comboBox);
     }
 
@@ -200,7 +201,32 @@ public class HomeCard extends JPanel implements Observer {
     private void filterTable() {
         modelTable.setRowCount(0);
 
-        
+        List<AbstractExpense> filtered = new ArrayList<>();
+
+        for (AbstractExpense e : expenses) {
+            if (e.getCategory().equals(comboBox.getSelectedItem())) {
+                filtered.add(e);
+            }
+        }
+
+        for (AbstractExpense e : filtered) {
+            List<String> debtorNames = new ArrayList<>();
+            VariableExpense ex = (VariableExpense) e;
+
+            for (Debtor d : ex.getDebtors()) {
+                debtorNames.add(d.getName());
+            }
+            
+            Object[] row = {
+                ex.getDescription(),
+                ex.getPrice(),
+                ex.getDate(),
+                debtorNames,
+                ex.getCategory()
+            };
+            modelTable.addRow(row);
+        }
+
     }
  
 }
