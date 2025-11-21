@@ -31,6 +31,8 @@ Phase 1 - User stories
 
 - As a user, I want to be able to spit an expense with other payees, and mark the expense as having been paid back.
 
+- As a user, I want to remove an expense from my list of expenses.
+
 
 Phase 2 - User stories
 
