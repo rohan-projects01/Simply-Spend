@@ -14,7 +14,6 @@ import model.User;
 import model.Users;
 import persistence.SaveAndLoad;
 import ui.cards.AddExpenseCard;
-import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
@@ -89,10 +88,8 @@ public class BudgetAppUI extends JFrame {
         JButton addExpenseButton = new JButton("Add Expense");
         JButton saveButton = new JButton("Save");
         JButton profileButton = new JButton("Profile");
-        JButton expensesButton = new JButton("My Expenses");
 
         buttons.add(saveButton);
-        buttons.add(expensesButton);
         buttons.add(addExpenseButton);
         buttons.add(homeButton);
         buttons.add(profileButton);
@@ -107,7 +104,6 @@ public class BudgetAppUI extends JFrame {
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
-        expensesButton.addActionListener(e -> showExpensesCard());
 
         navBar.setVisible(false);
         frame.add(navBar, BorderLayout.SOUTH);
@@ -155,12 +151,6 @@ public class BudgetAppUI extends JFrame {
         cardPanel.add(new AddExpenseCard(currUser), "AddExpenseCard");
         cardLayout.show(cardPanel, "AddExpenseCard");
     }
-
-    private void showExpensesCard() {
-        cardPanel.add(new ExpensesCard(currUser), "ExpensesCard");
-        cardLayout.show(cardPanel, "ExpensesCard");
-    }
-
 
     public User getCurrUser() {
         return currUser;

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BoxLayout;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -17,6 +18,7 @@ import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
 import model.Debtor;
+import model.ExpenseCategories;
 import model.User;
 import model.VariableExpense;
 import observer.Observer;
@@ -33,6 +35,7 @@ public class HomeCard extends JPanel implements Observer {
     private JScrollPane scrollPane;
     private JLabel totalBudgetLabel;
     private JLabel remainingBudgetLabel;
+    private JComboBox comboBox;
 
 
     // constructs the info bar at the top, recent expenses window and
@@ -63,7 +66,18 @@ public class HomeCard extends JPanel implements Observer {
 
     // Creates JComboBox of categories for user to filter the main JTable by category
     private void initChoiceOption() {
-        
+        JLabel category = new JLabel("Select Category: ");
+        infoBar.add(category);
+
+        ExpenseCategories categories[] = {
+            ExpenseCategories.GROCERIES,
+            ExpenseCategories.RENT,
+            ExpenseCategories.ENTERTAINMENT,
+            ExpenseCategories.UTILITIES,
+            ExpenseCategories.OTHER
+        };
+
+        comboBox = new JComboBox<>(categories);
     }
 
     // EFFECTS: creates panel showing a list of the most recent expenses

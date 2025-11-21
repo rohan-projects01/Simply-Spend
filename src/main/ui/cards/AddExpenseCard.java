@@ -155,7 +155,7 @@ public class AddExpenseCard extends JPanel {
 
     }
 
-    // EFFECTS: creates 
+    // EFFECTS: creates JComboBox for user to select expense category
      private void setCategory() {
         JLabel category = new JLabel("Category: ");
         c.gridx = 0;
