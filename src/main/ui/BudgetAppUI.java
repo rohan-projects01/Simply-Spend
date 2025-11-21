@@ -13,7 +13,7 @@ import javax.swing.*;
 import model.User;
 import model.Users;
 import persistence.SaveAndLoad;
-import ui.cards.ExpensesCard;
+import ui.cards.AddExpenseCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
@@ -85,7 +85,7 @@ public class BudgetAppUI extends JFrame {
         buttons = new ArrayList<>();
 
         JButton homeButton = new JButton("Home");
-        JButton expensesButton = new JButton("Expenses");
+        JButton expensesButton = new JButton("Add Expense");
         JButton saveButton = new JButton("Save");
         JButton profileButton = new JButton("Profile");
 
@@ -101,7 +101,7 @@ public class BudgetAppUI extends JFrame {
         addButtonsToNavBar(navBar, buttons);
 
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
-        expensesButton.addActionListener(e -> showExpensesCard());
+        expensesButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
@@ -147,9 +147,9 @@ public class BudgetAppUI extends JFrame {
     }
 
     // EFFECTS: sets Expenses as current view
-    private void showExpensesCard() {
-        cardPanel.add(new ExpensesCard(currUser), "ExpensesCard");
-        cardLayout.show(cardPanel, "ExpensesCard");
+    private void showAddExpenseCard() {
+        cardPanel.add(new AddExpenseCard(currUser), "AddExpenseCard");
+        cardLayout.show(cardPanel, "AddExpenseCard");
     }
 
 

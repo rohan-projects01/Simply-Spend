@@ -32,7 +32,7 @@ import ui.BudgetAppUI;
 
 @ExcludeFromJacocoGeneratedReport
 // Represents a form that user fills out to add an expense.
-public class ExpensesCard extends JPanel {
+public class AddExpenseCard extends JPanel {
     private JPanel formPanel;
     private GridBagConstraints c;
     private JTextField nameField;
@@ -46,7 +46,7 @@ public class ExpensesCard extends JPanel {
     
 
     // initialises form that users see.
-    public ExpensesCard(User currUser) {
+    public AddExpenseCard(User currUser) {
 
         this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
