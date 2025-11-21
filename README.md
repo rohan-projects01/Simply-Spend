@@ -55,7 +55,7 @@ Phase 3 - User stories
 
 - You can generate the first required action related to the user story "adding multiple Xs to a Y" by pressing the Expenses button, filling out the expense details in the form presented, and clicking the log expense button.
 
-- You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking the Profile button,...
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking the Home button, selecting a category from the "Select category: " drop down menu and select a category to filter expenses by category.
 
 - You can locate my visual component by pressing the home button (look at the table, that is the visual component).
 

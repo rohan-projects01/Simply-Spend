@@ -18,7 +18,6 @@ import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
 import model.Debtor;
-import model.ExpenseCategories;
 import model.User;
 import model.VariableExpense;
 import observer.Observer;
