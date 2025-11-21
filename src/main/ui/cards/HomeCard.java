@@ -1,14 +1,19 @@
 package ui.cards;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.smartcardio.Card;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -49,7 +54,7 @@ public class HomeCard extends JPanel implements Observer {
         this.setLayout(new BorderLayout());
         createCentrePanel();
         initInfoBar();
-        initExpensesGraph();
+        initExpensesOptions();
         createExpensesTable();
         initRecentExpensesWindow();
         this.add(centrePanel, BorderLayout.CENTER);
@@ -96,11 +101,34 @@ public class HomeCard extends JPanel implements Observer {
     }
 
     // EFFECTS: creates a graph of expenses segregated by category
-    private void initExpensesGraph() {
-        JPanel expensesGraph = new JPanel();
-        expensesGraph.add(new JLabel("GRAPH HERE..."));
+    private void initExpensesOptions() {
+        JPanel expensesOptions = new JPanel(new BorderLayout());
+        JPanel leftPanel = new JPanel();
+        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
+        CardLayout cardLayout = new CardLayout();
+        JPanel rightPanel = new JPanel(cardLayout);
+        
+       
 
-        centrePanel.add(expensesGraph);
+        JButton removeExpense = new JButton("Remove Expense");
+        removeExpense.addActionListener(e -> cardLayout.show(new , "removeExpenseCard"));
+
+        JButton paidByDebtor = new JButton("Paid By Debtor");
+        paidByDebtor.addActionListener(e -> cardLayout.show(paidByDebtorCard, "paidByDebtorCard"));
+
+        JButton editBudget = new JButton("Edit my Budget");
+        editBudget.addActionListener(e -> cardLayout.show(editBudgetCard, "editBudgetCard"));
+
+        leftPanel.add(removeExpense);
+        leftPanel.add(paidByDebtor);
+        leftPanel.add(editBudget);
+
+
+
+        expensesOptions.add(leftPanel);
+        
+
+        centrePanel.add(expensesOptions);
     }
 
     // creates the budget info panel displayed at top right of home page.
@@ -211,7 +239,7 @@ public class HomeCard extends JPanel implements Observer {
             JOptionPane.showMessageDialog(this, "Over Budget!!!");
             return;
         }
-        
+
         if (currUser.getBudget().getRemainingBudget() < currUser.getLowBudgetWarning()) {
             JOptionPane.showMessageDialog(this, "Your Budget is Low!!!");
         }
