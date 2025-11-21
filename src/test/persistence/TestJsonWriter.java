@@ -13,6 +13,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.AbstractExpense;
 import model.Budget;
 import model.Debtor;
+import model.ExpenseCategories;
 import model.User;
 import model.Users;
 import model.VariableExpense;
@@ -73,8 +74,10 @@ public class TestJsonWriter extends TestJson {
             list.add(pranav);
             list.add(quentin);
 
-            b.addExpense(VariableExpense.createVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list));
-            b.addExpense(VariableExpense.createVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>()));
+            b.addExpense(VariableExpense.createVariableExpense(100, LocalDate.of(2000, 01, 01), "bread",
+             list, ExpenseCategories.GROCERIES));
+            b.addExpense(VariableExpense.createVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(),
+             ExpenseCategories.OTHER));
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralBudget.json");
             writer.open();
             writer.write(users);
@@ -89,8 +92,10 @@ public class TestJsonWriter extends TestJson {
             assertEquals(884.85, b.getRemainingBudget());
             assertEquals(2, b.getExpenses().size());
             List<AbstractExpense> expenses = b.getExpenses();
-            checkVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list,"Variable", expenses.get(0));
-            checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(),"Variable", expenses.get(1));
+            checkVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list,"Variable", expenses.get(0), 
+            ExpenseCategories.GROCERIES);
+            checkVariableExpense(15.15, LocalDate.now(), "candy", new ArrayList<>(),"Variable", expenses.get(1), 
+            ExpenseCategories.OTHER);
             
         } catch (IOException e) {
             fail("IOException should not have been thrown...");

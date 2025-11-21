@@ -24,14 +24,16 @@
                         "amtBorrowed": 11.11
                     }
                 ],
-                "type": "Variable"
+                "type": "Variable",
+                "category": "GROCERIES"
             },
             {
-                "date": "2025-11-11",
+                "date": "2025-11-21",
                 "price": 15.15,
                 "description": "candy",
                 "debtors": [],
-                "type": "Variable"
+                "type": "Variable",
+                "category": "OTHER"
             }
         ]
     }
