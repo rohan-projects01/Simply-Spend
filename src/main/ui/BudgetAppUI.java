@@ -84,10 +84,12 @@ public class BudgetAppUI extends JFrame {
         JButton homeButton = new JButton("Home");
         JButton addExpenseButton = new JButton("Add Expense");
         JButton saveButton = new JButton("Save");
+        JButton quitButton = new JButton("Quit");
 
         buttons.add(saveButton);
         buttons.add(homeButton);
         buttons.add(addExpenseButton);
+        buttons.add(quitButton);
 
         setButtonSizes(buttons);
 
@@ -98,6 +100,7 @@ public class BudgetAppUI extends JFrame {
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> performSaving());
+        quitButton.addActionListener(e -> System.exit(0));
 
 
         navBar.setVisible(false);
