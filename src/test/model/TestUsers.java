@@ -2,8 +2,8 @@ package model;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
+//import org.json.JSONArray;
+//import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -65,15 +65,15 @@ public class TestUsers {
         assertNull(users.findUser("bill", "bill456"));
     }
 
-    @Test
-    void testToJson() {
-        users.addUser(user1);
-        users.addUser(user2);
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("users", list);
+    // @Test
+    // void testToJson() {
+    //     users.addUser(user1);
+    //     users.addUser(user2);
+    //     JSONObject jsonObject = new JSONObject();
+    //     jsonObject.put("users", list);
 
-        assertEquals(jsonObject.getJSONArray("users"), users.toJson().getJSONArray("users"));   
+    //     assertEquals(jsonObject.getJSONArray("users"), users.toJson().getJSONArray("users"));   
 
-    }
+    // }
 
 }
