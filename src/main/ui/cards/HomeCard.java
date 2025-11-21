@@ -29,6 +29,9 @@ public class HomeCard extends JPanel implements Observer {
     private DefaultTableModel modelTable;
     private User currUser;
     private JScrollPane scrollPane;
+    private JLabel totalBudgetLabel;
+    private JLabel remainingBudgetLabel;
+
 
     // constructs the info bar at the top, recent expenses window and
     // expenses graph
@@ -78,10 +81,10 @@ public class HomeCard extends JPanel implements Observer {
         JPanel budgetInfoPanel = new JPanel();
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
-        JLabel totalBudgetLabel = new JLabel("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
+        totalBudgetLabel = new JLabel("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
         totalBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
 
-        JLabel remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
+        remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
         remainingBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
 
 
@@ -160,6 +163,8 @@ public class HomeCard extends JPanel implements Observer {
     @Override
     // EFFECTS: updates JLabels and Expenses JTable
     public void update() {
+        totalBudgetLabel.setText("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
+        remainingBudgetLabel.setText("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
     }
  
 }

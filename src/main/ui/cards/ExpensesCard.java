@@ -37,7 +37,6 @@ public class ExpensesCard extends JPanel {
     private DatePicker datePicker;
     private DefaultTableModel model;
     private User currUser;
- 
     private JTable debtorTable;
 
     
@@ -88,8 +87,7 @@ public class ExpensesCard extends JPanel {
         List<Debtor> debtors = readDebtors();
 
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
-        currUser.getBudget().addExpense(ve);   
-        // homeCard.addExpenseToTable(ve);     
+        currUser.getBudget().addExpense(ve);        
     }
 
     // EFFECTS: reads debtors noted in debtor table by user, and creates
