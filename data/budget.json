@@ -25,14 +25,16 @@
                             "amtBorrowed": 11.11
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "GROCERIES"
                 },
                 {
                     "date": "2025-10-22",
                     "price": 15.15,
                     "description": "candy",
                     "debtors": [],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category" : "OTHER"
                 },
                 {
                     "date": "2025-11-10",
@@ -52,7 +54,8 @@
                             "amtBorrowed": 3
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-06",
@@ -72,7 +75,8 @@
                             "amtBorrowed": 3
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "GROCERIES"
                 },
                 {
                     "date": "2025-11-05",
@@ -92,7 +96,8 @@
                             "amtBorrowed": 3
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-05",
@@ -112,7 +117,8 @@
                             "amtBorrowed": 0
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-06",
@@ -132,7 +138,8 @@
                             "amtBorrowed": 1
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-03",
@@ -152,7 +159,8 @@
                             "amtBorrowed": 3
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "OTHER"
                 }
             ]
         }
@@ -183,7 +191,8 @@
                             "amtBorrowed": 1
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "ENTERTAINMENT"
                 },
                 {
                     "date": "2025-11-04",
@@ -203,7 +212,8 @@
                             "amtBorrowed": 1
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "RENT"
                 },
                 {
                     "date": "2025-11-02",
@@ -223,7 +233,8 @@
                             "amtBorrowed": 13
                         }
                     ],
-                    "type": "Variable"
+                    "type": "Variable",
+                    "category": "UTILITES"
                 }
             ]
         }
