@@ -90,8 +90,9 @@ public class ExpensesCard extends JPanel {
         double price = Double.parseDouble(priceField.getText());
         LocalDate date = datePicker.getDate();
         List<Debtor> debtors = readDebtors();
+        ExpenseCategories category = (ExpenseCategories) comboBox.getSelectedItem();
 
-        VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors);
+        VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors, category);
         currUser.getBudget().addExpense(ve);
         HomeCard.addExpenseToTable(ve);        
     }
