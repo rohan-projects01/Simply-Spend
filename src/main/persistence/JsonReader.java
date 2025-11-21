@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import model.Budget;
 import model.Debtor;
+import model.ExpenseCategories;
 import model.User;
 import model.Users;
 //import model.FixedExpense;
@@ -104,6 +105,7 @@ public class JsonReader {
         String description = jsonObject.getString("description");
         double price = jsonObject.getDouble("price");
         LocalDate date = LocalDate.parse(jsonObject.getString("date"));
+        ExpenseCategories category = ExpenseCategories.valueOf(jsonObject.getString("category"));
 
         JSONArray jsonArray = jsonObject.getJSONArray("debtors");
         List<Debtor> debtors = new ArrayList<>();
@@ -111,14 +113,9 @@ public class JsonReader {
             JSONObject jsonDebtor = (JSONObject) json;
             debtors.add(createDebtor(jsonDebtor));
         }
-        VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors);
+        VariableExpense ve = VariableExpense.createVariableExpense(price, date, description, debtors, category);
         b.addExpense(ve);
 
-        // if (type.equalsIgnoreCase("Variable")) {
-        // variableExpense...
-        // } else {
-        // fixedExpense...
-        // }
     }
 
     // MODIFIES: Debtor
