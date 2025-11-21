@@ -17,7 +17,6 @@ import ui.cards.AddExpenseCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
-import ui.cards.SaveCard;
 import ui.cards.SignupCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
@@ -73,7 +72,6 @@ public class BudgetAppUI extends JFrame {
 
         cardPanel.add(new LoginCard(this, users), "LoginCard");
         cardPanel.add(new SignupCard(this, users), "SignupCard");
-        cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
