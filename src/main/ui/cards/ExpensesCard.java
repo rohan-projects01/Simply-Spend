@@ -26,12 +26,10 @@ import com.github.lgooddatepicker.components.DatePicker;
 import model.Debtor;
 import model.User;
 import model.VariableExpense;
-import observer.Observer;
-import observer.Subject;
 import ui.BudgetAppUI;
 
 // Represents a form that user fills out to add an expense.
-public class ExpensesCard extends JPanel implements Subject {
+public class ExpensesCard extends JPanel {
     private JPanel formPanel;
     private GridBagConstraints c;
     private JTextField nameField;
@@ -41,12 +39,11 @@ public class ExpensesCard extends JPanel implements Subject {
     private User currUser;
     private HomeCard homeCard;
     private JTable debtorTable;
-    private List<Observer> observers;
+
     
 
     // initialises form that users see.
     public ExpensesCard(User currUser, HomeCard homeCard) {
-        observers = new ArrayList<>();
         this.homeCard = homeCard;
         this.currUser = currUser;
         this.setBackground(BudgetAppUI.customGreen);
@@ -208,25 +205,6 @@ public class ExpensesCard extends JPanel implements Subject {
         title.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 30));
         title.setAlignmentX(CENTER_ALIGNMENT);
         this.add(title);
-    }
-
-    @Override
-    public void addObserver(Observer o) {
-        if (!observers.contains(o)) {
-            observers.add(o);
-        }
-    }
-
-    @Override
-    public void removeObserver(Observer o) {
-        observers.remove(o);
-    }
-
-    @Override
-    public void notifyObservers() {
-        for (Observer o : observers) {
-            o.update();
-        }
     }
 
 }
