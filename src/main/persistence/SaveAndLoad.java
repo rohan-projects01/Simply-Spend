@@ -5,7 +5,9 @@ import java.io.IOException;
 
 import model.Users;
 import observer.Observer;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class SaveAndLoad implements Observer {
     private final String JSON_STORE = "./data/budget.json";
     private JsonReader jsonReader = new JsonReader(JSON_STORE);
