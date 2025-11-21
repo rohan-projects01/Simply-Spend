@@ -3,9 +3,9 @@
         "password": "budget123!",
         "username": "rohan",
         "budget": {
-            "totalSpent": 686.65,
+            "totalSpent": 697.86,
             "totalBudget": 1000,
-            "remainingBudget": 313.35,
+            "remainingBudget": 302.14000000000004,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -34,7 +34,7 @@
                     "description": "candy",
                     "debtors": [],
                     "type": "Variable",
-                    "category" : "OTHER"
+                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-10",
@@ -161,6 +161,27 @@
                     ],
                     "type": "Variable",
                     "category": "OTHER"
+                },
+                {
+                    "date": "2025-11-05",
+                    "price": 11.21,
+                    "description": "testEnum",
+                    "debtors": [
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " y",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " z",
+                            "amtBorrowed": 1
+                        }
+                    ],
+                    "type": "Variable",
+                    "category": "UTILITIES"
                 }
             ]
         }

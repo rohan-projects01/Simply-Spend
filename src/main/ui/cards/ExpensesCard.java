@@ -76,7 +76,7 @@ public class ExpensesCard extends JPanel {
     private void setSubmit() {
         JButton submitButton = new JButton("Log Expense");
         c.gridx = 1;
-        c.gridy = 4;
+        c.gridy = 5;
 
         submitButton.addActionListener(e -> logExpense());
         formPanel.add(submitButton, c);
@@ -157,7 +157,7 @@ public class ExpensesCard extends JPanel {
 
     // EFFECTS: creates 
      private void setCategory() {
-        JLabel category = new JLabel("Category");
+        JLabel category = new JLabel("Category: ");
         c.gridx = 0;
         c.gridy = 4;
         formPanel.add(category, c);
@@ -192,7 +192,6 @@ public class ExpensesCard extends JPanel {
         c.gridx = 1;
         c.gridy = 2;
         c.fill = GridBagConstraints.HORIZONTAL;
-        c.ipady = 25;
         formPanel.add(datePicker, c);
     }
 
