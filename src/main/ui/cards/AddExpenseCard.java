@@ -145,16 +145,19 @@ public class AddExpenseCard extends JPanel {
         c4.gridx = 1;
         c4.gridy = 3;
 
-        // Adds three empty rows to start with to enter data...
-        for (int i = 0; i < 3; i++) {
-            model.addRow(new Object[] {" ", " "});
-        }
+        AddDebtorButton();
 
+        
         formPanel.add(scrollPane, c4);
 
     }
 
-    // EFFECTS: creates JComboBox for user to select expense category
+    // EFFECTS: creates new rows on debtor table for user to enter debtors one by one
+    private void AddDebtorButton() {
+        
+    }
+
+     // EFFECTS: creates JComboBox for user to select expense category
      private void setCategory() {
         JLabel category = new JLabel("Category: ");
         GridBagConstraints c3 = new GridBagConstraints();
