@@ -14,6 +14,7 @@ import model.User;
 import model.Users;
 import persistence.SaveAndLoad;
 import ui.cards.AddExpenseCard;
+import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
 import ui.cards.ProfileCard;
@@ -75,6 +76,7 @@ public class BudgetAppUI extends JFrame {
         cardPanel.add(new SignupCard(this, users), "SignupCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
+        cardPanel.add(new ExpensesCard(users), "ExpensesCard");
 
         frame.add(cardPanel, BorderLayout.CENTER);
     }
@@ -85,12 +87,14 @@ public class BudgetAppUI extends JFrame {
         buttons = new ArrayList<>();
 
         JButton homeButton = new JButton("Home");
-        JButton expensesButton = new JButton("Add Expense");
+        JButton addExpenseButton = new JButton("Add Expense");
         JButton saveButton = new JButton("Save");
         JButton profileButton = new JButton("Profile");
+        JButton expensesButton = new JButton("My Expenses");
 
         buttons.add(saveButton);
         buttons.add(expensesButton);
+        buttons.add(addExpenseButton);
         buttons.add(homeButton);
         buttons.add(profileButton);
 
@@ -101,9 +105,10 @@ public class BudgetAppUI extends JFrame {
         addButtonsToNavBar(navBar, buttons);
 
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
-        expensesButton.addActionListener(e -> showAddExpenseCard());
+        addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
+        expensesButton.addActionListener(e -> cardLayout.show(cardPanel, "ExpensesCard"));
 
         navBar.setVisible(false);
         frame.add(navBar, BorderLayout.SOUTH);
