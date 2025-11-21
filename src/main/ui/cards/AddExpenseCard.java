@@ -75,11 +75,12 @@ public class AddExpenseCard extends JPanel {
     // EFFECTS: creates the submit button for user to log an expense.
     private void setSubmit() {
         JButton submitButton = new JButton("Log Expense");
-        c.gridx = 1;
-        c.gridy = 5;
+        GridBagConstraints c5 = new GridBagConstraints();
+        c5.gridx = 1;
+        c5.gridy = 5;
 
         submitButton.addActionListener(e -> logExpense());
-        formPanel.add(submitButton, c);
+        formPanel.add(submitButton, c5);
     }
 
 
@@ -122,9 +123,10 @@ public class AddExpenseCard extends JPanel {
     // EFFECTS: creates the Debtor table where user enters list of debtors
     private void setDebtors() {
         JLabel debtors = new JLabel("Debtors: ");
-        c.gridx = 0;
-        c.gridy = 3;
-        formPanel.add(debtors, c);
+        GridBagConstraints c4 = new GridBagConstraints();
+        c4.gridx = 0;
+        c4.gridy = 3;
+        formPanel.add(debtors, c4);
 
         String[] columnNames = {
             "Debtor Name",
@@ -142,24 +144,25 @@ public class AddExpenseCard extends JPanel {
         debtorTable.setFillsViewportHeight(true);
 
         scrollPane.setPreferredSize(new Dimension(400,250));
-        c.gridx = 1;
-        c.gridy = 3;
+        c4.gridx = 1;
+        c4.gridy = 3;
 
         // Adds three empty rows to start with to enter data...
         for (int i = 0; i < 3; i++) {
             model.addRow(new Object[] {" ", " "});
         }
 
-        formPanel.add(scrollPane, c);
+        formPanel.add(scrollPane, c4);
 
     }
 
     // EFFECTS: creates JComboBox for user to select expense category
      private void setCategory() {
         JLabel category = new JLabel("Category: ");
-        c.gridx = 0;
-        c.gridy = 4;
-        formPanel.add(category, c);
+        GridBagConstraints c3 = new GridBagConstraints();
+        c3.gridx = 0;
+        c3.gridy = 4;
+        formPanel.add(category, c3);
 
         ExpenseCategories categories[] = {
             ExpenseCategories.GROCERIES,
@@ -170,10 +173,10 @@ public class AddExpenseCard extends JPanel {
         };
 
         comboBox = new JComboBox<>(categories);
-        c.gridx = 1;
-        c.gridy = 4;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        formPanel.add(comboBox, c);
+        c3.gridx = 1;
+        c3.gridy = 4;
+        c3.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(comboBox, c3);
     }
 
 
@@ -183,45 +186,49 @@ public class AddExpenseCard extends JPanel {
     // https://github.com/LGoodDatePicker/LGoodDatePicker 
     private void setDate() {
         JLabel date = new JLabel("Date: ");
-        c.gridx = 0;
-        c.gridy = 2;
-        formPanel.add(date, c);
+        GridBagConstraints c2 = new GridBagConstraints();
+
+        c2.gridx = 0;
+        c2.gridy = 2;
+        formPanel.add(date, c2);
 
         datePicker = new DatePicker();
-        c.gridx = 1;
-        c.gridy = 2;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        formPanel.add(datePicker, c);
+        c2.gridx = 1;
+        c2.gridy = 2;
+        c2.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(datePicker, c2);
     }
 
     // EFFECTS: creates the textfield for user to enter the price of their expense
     private void setPrice() {
         JLabel price = new JLabel("Price: ");
-        c.gridx = 0;
-        c.gridy = 1;
-        formPanel.add(price, c);
+        GridBagConstraints c1 = new GridBagConstraints();
+        c1.gridx = 0;
+        c1.gridy = 1;
+        formPanel.add(price, c1);
 
         priceField = new JTextField();
-        c.gridx = 1;
-        c.gridy = 1;
-        c.ipady = 25;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        formPanel.add(priceField, c);
+        c1.gridx = 1;
+        c1.gridy = 1;
+        c1.ipady = 25;
+        c1.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(priceField, c1);
     }
 
     // EFFECTS: creates the textfield for user to enter name of expense
     private void setName() {
         JLabel name = new JLabel("Name: ");
-        c.gridx = 0;
-        c.gridy = 0;      
-        formPanel.add(name, c);
+        GridBagConstraints c0 = new GridBagConstraints();
+        c0.gridx = 0;
+        c0.gridy = 0;      
+        formPanel.add(name, c0);
 
         nameField = new JTextField();
-        c.gridx = 1;
-        c.gridy = 0;
-        c.ipady = 25;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        formPanel.add(nameField, c);
+        c0.gridx = 1;
+        c0.gridy = 0;
+        c0.ipady = 25;
+        c0.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(nameField, c0);
 
     }
 
