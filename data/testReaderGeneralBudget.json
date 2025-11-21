@@ -10,6 +10,7 @@
                         "date": "2000-01-01",
                         "description": "bread",
                         "type": "Variable",
+                        "category": "GROCERIES",
                         "debtors": [
                             {
                                 "name": "ben",
@@ -30,6 +31,7 @@
                         "date": "2025-10-22",
                         "description": "candy",
                         "type": "Variable",
+                        "category": "OTHER",
                         "debtors": []
                     }
                 ],
