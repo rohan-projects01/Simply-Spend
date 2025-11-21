@@ -20,12 +20,13 @@ import model.Users;
 @ExcludeFromJacocoGeneratedReport
 public class TestJsonReader extends TestJson {
 
+    @SuppressWarnings("unused")
     @Test
     public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             Users users = reader.read();
-            fail("IOException expected...");
+            fail("IOException expected..." );
         } catch (Exception e) {
             // expected.
         }
