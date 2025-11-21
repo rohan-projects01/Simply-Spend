@@ -13,16 +13,16 @@ public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
     // constructs a new VariableExpense object, with a price,date, description, and list of debtors. 
-    private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors) {
-        super(price, date, description, "Variable");
+    private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors, ExpenseCategories category) {
+        super(price, date, description, "Variable", category);
         this.debtors = debtors;
     }
 
     // MODIFIES: this
     // EFFECTS: static factory method to create new VariableExpense object
     public static VariableExpense createVariableExpense(double price,
-            LocalDate date, String description, List<Debtor> debtors) {
-        return new VariableExpense(price, date, description, debtors);
+            LocalDate date, String description, List<Debtor> debtors, ExpenseCategories category) {
+        return new VariableExpense(price, date, description, debtors, category);
     }
 
     public List<Debtor> getDebtors() {
