@@ -3,9 +3,9 @@
         "password": "budget123!",
         "username": "rohan",
         "budget": {
-            "totalSpent": 697.86,
+            "totalSpent": 835.86,
             "totalBudget": 1000,
-            "remainingBudget": 302.14000000000004,
+            "remainingBudget": 164.14000000000004,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -182,6 +182,48 @@
                     ],
                     "type": "Variable",
                     "category": "UTILITIES"
+                },
+                {
+                    "date": "2025-11-06",
+                    "price": 123,
+                    "description": "srgsrg",
+                    "debtors": [
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        }
+                    ],
+                    "type": "Variable",
+                    "category": "GROCERIES"
+                },
+                {
+                    "date": "2025-11-07",
+                    "price": 15,
+                    "description": "xxxxxxx",
+                    "debtors": [
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        }
+                    ],
+                    "type": "Variable",
+                    "category": "ENTERTAINMENT"
                 }
             ]
         }

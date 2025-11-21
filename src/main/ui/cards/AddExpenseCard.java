@@ -94,7 +94,6 @@ public class AddExpenseCard extends JPanel {
 
         VariableExpense ve = VariableExpense.createVariableExpense(price, date, name, debtors, category);
         currUser.getBudget().addExpense(ve);
-        HomeCard.addExpenseToTable(ve);        
     }
 
     // EFFECTS: reads debtors noted in debtor table by user, and creates
