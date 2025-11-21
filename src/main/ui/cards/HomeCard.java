@@ -201,6 +201,12 @@ public class HomeCard extends JPanel implements Observer {
         totalSpendLabel.setText("$ Total Spent: " + currUser.getBudget().getTotalSpent());
         expenses = currUser.getBudget().getExpenses();
         loadExpenses();
+        checkNotifications();
+    }
+
+    // EFFECTS: check for low budget and over budget warnings 
+    private void checkNotifications() {
+       
     }
 
     // EFFECTS: clears table 
