@@ -74,7 +74,7 @@ public class AddExpenseCard extends JPanel {
         JButton submitButton = new JButton("Log Expense");
         GridBagConstraints c5 = new GridBagConstraints();
         c5.gridx = 1;
-        c5.gridy = 5;
+        c5.gridy = 6;
         c5.insets = new Insets(20, 0, 20, 0);
 
         submitButton.addActionListener(e -> logExpense());
@@ -145,7 +145,7 @@ public class AddExpenseCard extends JPanel {
         c4.gridx = 1;
         c4.gridy = 3;
 
-        AddDebtorButton();
+        addDebtorButton();
 
         
         formPanel.add(scrollPane, c4);
@@ -153,7 +153,15 @@ public class AddExpenseCard extends JPanel {
     }
 
     // EFFECTS: creates new rows on debtor table for user to enter debtors one by one
-    private void AddDebtorButton() {
+    private void addDebtorButton() {
+        GridBagConstraints c6 = new GridBagConstraints();
+        JButton addDebtor = new JButton("Add Debtor");
+        c6.gridx = 1;
+        c6.gridy = 4;
+        c6.anchor = GridBagConstraints.EAST;
+        formPanel.add(addDebtor, c6);
+
+        addDebtor.addActionListener(e -> model.addRow(new Object[] {" ", " "}));
         
     }
 
@@ -162,7 +170,7 @@ public class AddExpenseCard extends JPanel {
         JLabel category = new JLabel("Category: ");
         GridBagConstraints c3 = new GridBagConstraints();
         c3.gridx = 0;
-        c3.gridy = 4;
+        c3.gridy = 5;
         formPanel.add(category, c3);
 
         ExpenseCategories categories[] = {
@@ -175,7 +183,7 @@ public class AddExpenseCard extends JPanel {
 
         comboBox = new JComboBox<>(categories);
         c3.gridx = 1;
-        c3.gridy = 4;
+        c3.gridy = 5;
         c3.fill = GridBagConstraints.HORIZONTAL;
         c3.insets = new Insets(20, 0, 20, 0);
         formPanel.add(comboBox, c3);
