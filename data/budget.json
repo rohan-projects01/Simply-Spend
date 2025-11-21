@@ -3,9 +3,9 @@
         "password": "budget123!",
         "username": "rohan",
         "budget": {
-            "totalSpent": 40.2,
+            "totalSpent": 440.2,
             "totalBudget": 1000,
-            "remainingBudget": 959.8000000000001,
+            "remainingBudget": 559.8000000000001,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -46,6 +46,26 @@
                         {
                             "name": " y",
                             "amtBorrowed": 2
+                        },
+                        {
+                            "name": " z",
+                            "amtBorrowed": 3
+                        }
+                    ],
+                    "type": "Variable"
+                },
+                {
+                    "date": "2025-11-06",
+                    "price": 400,
+                    "description": "chicken",
+                    "debtors": [
+                        {
+                            "name": " x",
+                            "amtBorrowed": 1
+                        },
+                        {
+                            "name": " y",
+                            "amtBorrowed": 23
                         },
                         {
                             "name": " z",
