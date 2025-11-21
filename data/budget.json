@@ -1,12 +1,12 @@
 {"users": [
     {
         "password": "budget123!",
+        "lowBudgetWarning": 150,
         "username": "rohan",
-        "lowBudgetWarning": 50,
         "budget": {
-            "totalSpent": 835.86,
+            "totalSpent": 860.86,
             "totalBudget": 1000,
-            "remainingBudget": 164.14000000000004,
+            "remainingBudget": 139.14000000000004,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -225,14 +225,22 @@
                     ],
                     "type": "Variable",
                     "category": "ENTERTAINMENT"
+                },
+                {
+                    "date": "2025-11-06",
+                    "price": 25,
+                    "description": "srgfv",
+                    "debtors": [],
+                    "type": "Variable",
+                    "category": "RENT"
                 }
             ]
         }
     },
     {
         "password": "test",
-        "username": "test",
         "lowBudgetWarning": 50,
+        "username": "test",
         "budget": {
             "totalSpent": 311.01,
             "totalBudget": 1000,
@@ -306,8 +314,8 @@
     },
     {
         "password": "676767",
-        "username": "676767",
         "lowBudgetWarning": 50,
+        "username": "676767",
         "budget": {
             "totalSpent": 6.7,
             "totalBudget": 676767,
