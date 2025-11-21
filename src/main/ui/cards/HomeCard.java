@@ -111,7 +111,7 @@ public class HomeCard extends JPanel implements Observer {
        
 
         JButton removeExpense = new JButton("Remove Expense");
-        removeExpense.addActionListener(e -> cardLayout.show(new , "removeExpenseCard"));
+        removeExpense.addActionListener(e -> cardLayout.show(new Re , "removeExpenseCard"));
 
         JButton paidByDebtor = new JButton("Paid By Debtor");
         paidByDebtor.addActionListener(e -> cardLayout.show(paidByDebtorCard, "paidByDebtorCard"));
