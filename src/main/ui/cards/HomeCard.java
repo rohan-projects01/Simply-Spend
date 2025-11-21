@@ -9,7 +9,7 @@ import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.print.DocFlavor.READER;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -18,7 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.border.Border;
+
 import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
@@ -27,6 +27,7 @@ import model.User;
 import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
+import ui.cards.operationsCards.PaidByDebtorCard;
 import ui.cards.operationsCards.removeExpenseCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
@@ -109,7 +110,7 @@ public class HomeCard extends JPanel implements Observer {
         JPanel rightPanel = new JPanel(cardLayout);
 
         removeExpenseCard re = new removeExpenseCard(currUser);
-        //  PaidByDebtorCard pe = new PaidByDebtorCard();
+        PaidByDebtorCard pe = new PaidByDebtorCard(currUser);
         // EditBudgetCard eb = new EditBudgetCard(currUser);
         
        
