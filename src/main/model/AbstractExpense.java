@@ -9,11 +9,11 @@ import persistence.Writable;
 
 // represents an abstract expense, with description, price, and date.
 public abstract class AbstractExpense implements ExpenseInterface, Writable {
-    protected double price;
-    protected LocalDate date;
-    protected String description;
-    protected String type;
-    protected ExpenseCategories category;
+    private double price;
+    private LocalDate date;
+    private String description;
+    private String type;
+    private ExpenseCategories category;
 
     // EFFECTS: constructs an AbstractExpense object with a price, date, type of expense, and description
     public AbstractExpense(double price, LocalDate date, String description, String type, ExpenseCategories category) {
