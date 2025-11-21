@@ -35,7 +35,7 @@ public class HomeCard extends JPanel implements Observer {
     private JScrollPane scrollPane;
     private JLabel totalBudgetLabel;
     private JLabel remainingBudgetLabel;
-    private JComboBox comboBox;
+    private JComboBox<ExpenseCategories> comboBox;
 
 
     // constructs the info bar at the top, recent expenses window and
@@ -78,6 +78,7 @@ public class HomeCard extends JPanel implements Observer {
         };
 
         comboBox = new JComboBox<>(categories);
+        infoBar.add(comboBox);
     }
 
     // EFFECTS: creates panel showing a list of the most recent expenses
