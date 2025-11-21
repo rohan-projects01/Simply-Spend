@@ -34,12 +34,13 @@ public class BudgetAppUI extends JFrame {
     private User currUser;
     private HomeCard homeCard;
     private Users users;
+    private SaveAndLoad saveAndLoad;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common to all views.
     public BudgetAppUI() {
         // Loading users to application
-        SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
+        saveAndLoad = SaveAndLoad.getInstance();
         saveAndLoad.loadUsers();
         users = saveAndLoad.getUsers();
         
@@ -100,11 +101,17 @@ public class BudgetAppUI extends JFrame {
 
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
-        saveButton.addActionListener(e -> cardLayout.show(cardPanel, "SaveCard"));
+        saveButton.addActionListener(e -> performSaving());
         profileButton.addActionListener(e -> cardLayout.show(cardPanel, "ProfileCard"));
 
         navBar.setVisible(false);
         frame.add(navBar, BorderLayout.SOUTH);
+    }
+
+    // EFFECTS: saves all user data
+    private void performSaving() {
+        saveAndLoad.update();
+        JOptionPane.showMessageDialog(this, "Data Saved!");
     }
 
     // EFFECTS: sets sizes of buttons
