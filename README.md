@@ -25,8 +25,6 @@ Phase 1 - User stories
 
 - As a user, I want to be able to see my remaining budget after I add a new expense. 
 
-- As a user, I want to be able to remove an expense from my list of expenses. 
-
 - As a user, I want to be able to set a low budget warning with an amount of my choice. 
 
 - As a user, I want to be notified when I have gone over budget.
@@ -45,7 +43,7 @@ Phase 2 - User stories
 
 Phase 3 - User stories
 
-- As a user, I want to be able to add fixed or recurring expenses that will automatically add themselves to my budget on specified interval (ex: netflix) -> in progress
+- As a user, I want to be able to view my list of expenses as a table.
 
-- As a user, I want to be able to tag each expense I add to my budget with a broad category (ex: food, entertainment, utilities etc..) -> in progress
+- As a user, I want to be able to create an account and use it to login to the budgeting application.
   
