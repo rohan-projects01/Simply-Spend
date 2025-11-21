@@ -11,6 +11,8 @@ import java.util.List;
 import javax.swing.*;
 
 import model.User;
+import model.Users;
+import persistence.SaveAndLoad;
 import ui.cards.ExpensesCard;
 import ui.cards.HomeCard;
 import ui.cards.LoginCard;
@@ -30,10 +32,20 @@ public class BudgetAppUI extends JFrame {
     private JPanel navBar;
     private User currUser;
     private HomeCard homeCard;
+    private Users users;
 
     // constructor sets up JFrame and navBar to switch between cards in application,
     // common to all views.
     public BudgetAppUI() {
+        // Loading users to application
+        SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
+        saveAndLoad.loadUsers();
+        users = saveAndLoad.getUsers();
+        
+        // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIP
+        users.addObserver(saveAndLoad);
+
+
         this.currUser = null;
         frame = new JFrame();
         initCards();
@@ -57,8 +69,8 @@ public class BudgetAppUI extends JFrame {
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
 
-        cardPanel.add(new LoginCard(this), "LoginCard");
-        cardPanel.add(new SignupCard(this), "SignupCard");
+        cardPanel.add(new LoginCard(this, users), "LoginCard");
+        cardPanel.add(new SignupCard(this, users), "SignupCard");
         cardPanel.add(new SaveCard(), "SaveCard");
         cardPanel.add(new ProfileCard(), "ProfileCard");
 

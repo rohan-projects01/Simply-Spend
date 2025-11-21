@@ -17,7 +17,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 
 import model.Users;
-import persistence.SaveAndLoad;
 
 public abstract class Account extends JPanel {
     protected Users users;
@@ -25,13 +24,8 @@ public abstract class Account extends JPanel {
     protected JTextField usernameField;
     protected JPasswordField passwordField;
 
-    public Account(BudgetAppUI main) {
-        SaveAndLoad saveAndLoad = SaveAndLoad.getInstance();
-        saveAndLoad.loadUsers();
-        this.users = saveAndLoad.getUsers();
-        
-        // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIP
-        users.addObserver(saveAndLoad); // SaveAndLoad - Users
+    public Account(BudgetAppUI main, Users users) {
+        this.users = users;
 
         // MODIFY WITH OBSERVER PATTERN
         this.main = main;

@@ -10,6 +10,7 @@ import javax.swing.JTextField;
 
 import model.Budget;
 import model.User;
+import model.Users;
 import ui.Account;
 import ui.BudgetAppUI;
 
@@ -18,8 +19,8 @@ import ui.BudgetAppUI;
 public class SignupCard extends Account {
     private JTextField budgetField;
 
-    public SignupCard(BudgetAppUI main) {
-        super(main);
+    public SignupCard(BudgetAppUI main, Users users) {
+        super(main, users);
     }
 
     @Override

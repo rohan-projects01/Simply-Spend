@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import model.User;
+import model.Users;
 import ui.Account;
 import ui.BudgetAppUI;
 
@@ -16,8 +17,8 @@ public class LoginCard extends Account {
 
     // creates the login panel, with login/signup options and
     // their corresponding fields to enter data.
-    public LoginCard(BudgetAppUI main) {
-        super(main);
+    public LoginCard(BudgetAppUI main, Users users) {
+        super(main, users);
     }
 
     @Override
@@ -29,6 +30,7 @@ public class LoginCard extends Account {
         if (users.authenticateUser(username, password)) {
             User currentUser = users.findUser(username, password);
 
+            // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIP
             currentUser.getBudget().addObserver(currentUser);
             currentUser.addObserver(users);
 
