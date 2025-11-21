@@ -42,10 +42,12 @@ public class TestUser {
     void testToJson() {
         Budget budget = new Budget(1250.0);
         testUser.setBudget(budget);
+        testUser.setLowBudgetWarning(25);
         JSONObject json = testUser.toJson();
 
         assertEquals("Rohan", json.getString("username"));
         assertEquals("Budget123!", json.getString("password"));
+        assertEquals(25, json.getDouble("lowBudgetWarning"));
         assertFalse(json.isNull("budget"));
 
         JSONObject b = json.getJSONObject("budget");
