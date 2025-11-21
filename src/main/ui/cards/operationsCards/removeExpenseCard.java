@@ -1,23 +1,29 @@
 package ui.cards.operationsCards;
 
-
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import com.github.lgooddatepicker.components.DatePicker;
 
-public class RemoveExpenseCard extends JPanel {
+import model.AbstractExpense;
+import model.User;
+
+public class removeExpenseCard extends JPanel {
     private JTextField nameField;
     private JTextField priceField;
     private DatePicker datePicker;
+    private User currUser;
 
-    public RemoveExpenseCard() {
+    public removeExpenseCard(User currUser) {
+        this.currUser = currUser;
         this.setBorder(BorderFactory.createRaisedBevelBorder());
         this.setLayout(new GridBagLayout());
         enterName();
@@ -27,8 +33,28 @@ public class RemoveExpenseCard extends JPanel {
     }
 
     private void removeButton() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeButton'");
+        JButton remove = new JButton("Remove Expense");
+        GridBagConstraints c3 = new GridBagConstraints();
+        remove.addActionListener(e -> verifyRemoval());
+        c3.gridy = 3;
+
+        this.add(remove, c3);
+
+    }
+
+    private void verifyRemoval() {
+        AbstractExpense wanted = currUser.getBudget().findExpense(Double.parseDouble(priceField.getText()),
+                datePicker.getDate(), nameField.getText());
+
+        if (wanted == null) {
+            JOptionPane.showMessageDialog(this, "No Such Expense!!!");
+            priceField.setText("");;
+            nameField.setText("");
+            datePicker.clear();
+        } else {
+            currUser.getBudget().removeExpense(wanted);
+        }
+
     }
 
     private void enterDate() {
@@ -46,7 +72,7 @@ public class RemoveExpenseCard extends JPanel {
         c2.ipady = 25;
         c2.insets = new Insets(20, 0, 20, 0);
         this.add(datePicker, c2);
-        
+
     }
 
     private void enterPrice() {
@@ -63,14 +89,14 @@ public class RemoveExpenseCard extends JPanel {
         c1.fill = GridBagConstraints.HORIZONTAL;
         c1.insets = new Insets(20, 0, 20, 0);
         this.add(priceField, c1);
-        
+
     }
 
     private void enterName() {
         JLabel name = new JLabel("Name: ");
         GridBagConstraints c0 = new GridBagConstraints();
         c0.gridx = 0;
-        c0.gridy = 0;    
+        c0.gridy = 0;
         this.add(name, c0);
 
         nameField = new JTextField();

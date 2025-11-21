@@ -27,9 +27,7 @@ import model.User;
 import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
-import ui.cards.operationsCards.EditBudgetCard;
-import ui.cards.operationsCards.PaidByDebtorCard;
-import ui.cards.operationsCards.RemoveExpenseCard;
+import ui.cards.operationsCards.removeExpenseCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
@@ -110,9 +108,9 @@ public class HomeCard extends JPanel implements Observer {
         CardLayout cardLayout = new CardLayout();
         JPanel rightPanel = new JPanel(cardLayout);
 
-        RemoveExpenseCard re = new RemoveExpenseCard();
-        PaidByDebtorCard pe = new PaidByDebtorCard();
-        EditBudgetCard eb = new EditBudgetCard();
+        removeExpenseCard re = new removeExpenseCard(currUser);
+        //  PaidByDebtorCard pe = new PaidByDebtorCard();
+        // EditBudgetCard eb = new EditBudgetCard(currUser);
         
        
 
@@ -120,17 +118,17 @@ public class HomeCard extends JPanel implements Observer {
         rightPanel.add(re, "removeExpenseCard");
         removeExpense.addActionListener(e -> cardLayout.show(rightPanel , "removeExpenseCard"));
 
-        JButton paidByDebtor = new JButton("Paid By Debtor");
-        rightPanel.add(pe, "paidByDebtorCard");
-        paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
+        // JButton paidByDebtor = new JButton("Paid By Debtor");
+        // rightPanel.add(pe, "paidByDebtorCard");
+        // paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
 
-        JButton editBudget = new JButton("Edit my Budget");
-        rightPanel.add(eb, "editBudgetCard");
-        editBudget.addActionListener(e -> cardLayout.show(rightPanel, "editBudgetCard"));
+        // JButton editBudget = new JButton("Edit my Budget");
+        // rightPanel.add(eb, "editBudgetCard");
+        // editBudget.addActionListener(e -> cardLayout.show(rightPanel, "editBudgetCard"));
 
         leftPanel.add(removeExpense);
-        leftPanel.add(paidByDebtor);
-        leftPanel.add(editBudget);
+      //  leftPanel.add(paidByDebtor);
+       // leftPanel.add(editBudget);
 
 
         expensesOptions.add(rightPanel, BorderLayout.CENTER);
