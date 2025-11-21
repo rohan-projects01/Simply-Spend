@@ -13,6 +13,7 @@ import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -24,6 +25,7 @@ import com.github.lgooddatepicker.components.DatePicker;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import model.Debtor;
+import model.ExpenseCategories;
 import model.User;
 import model.VariableExpense;
 import ui.BudgetAppUI;
@@ -39,6 +41,7 @@ public class ExpensesCard extends JPanel {
     private DefaultTableModel model;
     private User currUser;
     private JTable debtorTable;
+    private JComboBox<ExpenseCategories> comboBox;
 
     
 
@@ -54,6 +57,7 @@ public class ExpensesCard extends JPanel {
         setPrice();
         setDate();
         setDebtors();
+        setCategory();
         setSubmit();
         this.add(formPanel);
     }
@@ -115,7 +119,7 @@ public class ExpensesCard extends JPanel {
         return debtors;
     }
 
-    // EFFECTS: creates the ...
+    // EFFECTS: creates the Debtor table where user enters list of debtors
     private void setDebtors() {
         JLabel debtors = new JLabel("Debtors: ");
         c.gridx = 0;
@@ -149,6 +153,29 @@ public class ExpensesCard extends JPanel {
         formPanel.add(scrollPane, c);
 
     }
+
+    // EFFECTS: creates 
+     private void setCategory() {
+        JLabel category = new JLabel("Category");
+        c.gridx = 0;
+        c.gridy = 4;
+        formPanel.add(category, c);
+
+        ExpenseCategories categories[] = {
+            ExpenseCategories.GROCERIES,
+            ExpenseCategories.RENT,
+            ExpenseCategories.ENTERTAINMENT,
+            ExpenseCategories.UTILITIES,
+            ExpenseCategories.OTHER
+        };
+
+        comboBox = new JComboBox<>(categories);
+        c.gridx = 1;
+        c.gridy = 4;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        formPanel.add(comboBox, c);
+    }
+
 
     // EFFECTS: creates the date picker for user to choose the date the expense
     // was purchased
