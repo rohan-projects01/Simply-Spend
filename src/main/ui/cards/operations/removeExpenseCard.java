@@ -1,4 +1,4 @@
-package ui.cards.operationsCards;
+package ui.cards.operations;
 
 import javax.swing.JOptionPane;
 

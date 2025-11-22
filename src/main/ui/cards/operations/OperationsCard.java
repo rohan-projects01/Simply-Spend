@@ -1,4 +1,4 @@
-package ui.cards.operationsCards;
+package ui.cards.operations;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -20,7 +20,7 @@ public abstract class OperationsCard extends JPanel {
     protected DatePicker datePicker;
     protected User currUser;
 
-     public OperationsCard(User currUser) {
+    public OperationsCard(User currUser) {
         this.currUser = currUser;
         this.setBorder(BorderFactory.createRaisedBevelBorder());
         this.setLayout(new GridBagLayout());
@@ -31,6 +31,7 @@ public abstract class OperationsCard extends JPanel {
     }
 
     protected abstract String getLabel();
+
     protected abstract void handleAction();
 
     private void removeButton() {

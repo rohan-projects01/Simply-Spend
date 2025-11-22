@@ -118,11 +118,19 @@ public abstract class Account extends JPanel {
     }
 
     protected abstract int getFormSeperation();
+
     protected abstract int getFieldSeperation();
-    protected void hookMethod(JPanel panel){}
+
+    protected void hookMethod(JPanel panel){
+        
+    }
+
     protected abstract void handleAction();
+
     protected abstract String getButtonTitle();
+
     protected abstract String getTitle();
+
     protected abstract JPanel getPromptPanel();
 }
 

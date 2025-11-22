@@ -12,8 +12,11 @@ import org.json.JSONObject;
 public class VariableExpense extends AbstractExpense {
     private List<Debtor> debtors;
 
-    // constructs a new VariableExpense object, with a price,date, description, and list of debtors. 
-    private VariableExpense(double price, LocalDate date, String description, List<Debtor> debtors, ExpenseCategories category) {
+    // constructs a new VariableExpense object, with a price,date, description, and
+    // list of debtors.
+    private VariableExpense(double price, LocalDate date,
+            String description, List<Debtor> debtors,
+            ExpenseCategories category) {
         super(price, date, description, "Variable", category);
         this.debtors = debtors;
     }
@@ -47,7 +50,7 @@ public class VariableExpense extends AbstractExpense {
     }
 
     @Override
-    // EFFECTS: converts VariableExpense object to a JSONObject. 
+    // EFFECTS: converts VariableExpense object to a JSONObject.
     public JSONObject toJson() {
         JSONObject json = super.toJson();
         json.put("debtors", debtorsToJson());

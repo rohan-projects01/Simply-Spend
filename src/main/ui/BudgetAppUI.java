@@ -27,7 +27,7 @@ public class BudgetAppUI extends JFrame {
     private JPanel cardPanel;
     public static final int BUTTON_WIDTH = 130;
     public static final int BUTTON_HEIGHT = 47;
-    public static Color customGreen = new Color(21, 71, 52);
+    private static Color customGreen = new Color(21, 71, 52);
     private List<JButton> buttons;
     private JPanel navBar;
     private User currUser;
@@ -52,6 +52,10 @@ public class BudgetAppUI extends JFrame {
         initCards();
         initJFrame();
         initNavBar();
+    }
+
+    public static Color getGreen() {
+        return customGreen;
     }
 
     // EFFECTS: sets boundaries, location, and closing instructions for JFrame

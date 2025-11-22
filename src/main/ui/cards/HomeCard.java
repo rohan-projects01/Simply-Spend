@@ -9,7 +9,6 @@ import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -27,8 +26,8 @@ import model.User;
 import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
-import ui.cards.operationsCards.PaidByDebtorCard;
-import ui.cards.operationsCards.removeExpenseCard;
+import ui.cards.operations.PaidByDebtorCard;
+import ui.cards.operations.removeExpenseCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
@@ -44,7 +43,6 @@ public class HomeCard extends JPanel implements Observer {
     private JComboBox<String> comboBox;
     private List<AbstractExpense> expenses;
     private JLabel totalSpendLabel;
-
 
     // constructs the info bar at the top, recent expenses window and
     // expenses graph
@@ -64,7 +62,7 @@ public class HomeCard extends JPanel implements Observer {
     // EFFECTS: creates info bar showing date and total budget etc..
     private void initInfoBar() {
         infoBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        infoBar.setBackground(BudgetAppUI.customGreen);
+        infoBar.setBackground(BudgetAppUI.getGreen());
 
         initBudgetInfo();
         initChoiceOption();
@@ -72,18 +70,19 @@ public class HomeCard extends JPanel implements Observer {
         this.add(infoBar, BorderLayout.NORTH);
     }
 
-    // Creates JComboBox of categories for user to filter the main JTable by category
+    // Creates JComboBox of categories for user to filter the main JTable by
+    // category
     private void initChoiceOption() {
         JLabel category = new JLabel("Select Category: ");
         infoBar.add(category);
 
-        String categories[] = {
-            "ALL",
-            "GROCERIES",
-            "RENT",
-            "ENTERTAINMENT",
-            "UTILITIES",
-            "OTHER"
+        String[] categories = {
+                "ALL",
+                "GROCERIES",
+                "RENT",
+                "ENTERTAINMENT",
+                "UTILITIES",
+                "OTHER"
         };
 
         comboBox = new JComboBox<>(categories);
@@ -94,7 +93,6 @@ public class HomeCard extends JPanel implements Observer {
     // EFFECTS: creates panel showing a list of the most recent expenses
     private void initRecentExpensesWindow() {
         JPanel recentExpensesWindow = new JPanel(new BorderLayout());
-    
 
         scrollPane.setPreferredSize(new Dimension(800, 300));
         recentExpensesWindow.add(scrollPane, BorderLayout.SOUTH);
@@ -112,25 +110,20 @@ public class HomeCard extends JPanel implements Observer {
         removeExpenseCard re = new removeExpenseCard(currUser);
         PaidByDebtorCard pe = new PaidByDebtorCard(currUser);
         // EditBudgetCard eb = new EditBudgetCard(currUser);
-        
-       
 
         JButton removeExpense = new JButton("Remove Expense");
         rightPanel.add(re, "removeExpenseCard");
-        removeExpense.addActionListener(e -> cardLayout.show(rightPanel , "removeExpenseCard"));
+        removeExpense.addActionListener(e -> cardLayout.show(rightPanel, "removeExpenseCard"));
 
         JButton paidByDebtor = new JButton("Paid By Debtor");
         rightPanel.add(pe, "paidByDebtorCard");
         paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
 
-
-       leftPanel.add(removeExpense);
-       leftPanel.add(paidByDebtor);
-
+        leftPanel.add(removeExpense);
+        leftPanel.add(paidByDebtor);
 
         expensesOptions.add(rightPanel, BorderLayout.CENTER);
         expensesOptions.add(leftPanel, BorderLayout.WEST);
-        
 
         centrePanel.add(expensesOptions);
     }
@@ -148,7 +141,6 @@ public class HomeCard extends JPanel implements Observer {
 
         totalSpendLabel = new JLabel("$ Total Spent: " + currUser.getBudget().getTotalSpent());
         totalSpendLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
-
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);
@@ -195,13 +187,13 @@ public class HomeCard extends JPanel implements Observer {
             for (Debtor d : ex.getDebtors()) {
                 debtorNames.add(d.getName());
             }
-            
+
             Object[] row = {
-                ex.getDescription(),
-                ex.getPrice(),
-                ex.getDate(),
-                debtorNames,
-                ex.getCategory()
+                    ex.getDescription(),
+                    ex.getPrice(),
+                    ex.getDate(),
+                    debtorNames,
+                    ex.getCategory()
             };
             modelTable.addRow(row);
         }
@@ -217,11 +209,11 @@ public class HomeCard extends JPanel implements Observer {
         }
 
         Object[] row = {
-            ve.getDescription(),
-            ve.getPrice(),
-            ve.getDate(),
-            debtorNames,
-            ve.getCategory(),
+                ve.getDescription(),
+                ve.getPrice(),
+                ve.getDate(),
+                debtorNames,
+                ve.getCategory(),
         };
         modelTable.addRow(row);
     }
@@ -238,7 +230,7 @@ public class HomeCard extends JPanel implements Observer {
         checkNotifications();
     }
 
-    // EFFECTS: check for low budget and over budget warnings 
+    // EFFECTS: check for low budget and over budget warnings
     private void checkNotifications() {
         if (currUser.getBudget().getRemainingBudget() <= 0) {
             JOptionPane.showMessageDialog(this, "Over Budget!!!");
@@ -248,10 +240,10 @@ public class HomeCard extends JPanel implements Observer {
         if (currUser.getBudget().getRemainingBudget() < currUser.getLowBudgetWarning()) {
             JOptionPane.showMessageDialog(this, "Your Budget is Low!!!");
         }
-       
+
     }
 
-    // EFFECTS: clears table 
+    // EFFECTS: clears table
     private void filterTable() {
         modelTable.setRowCount(0);
 
@@ -275,17 +267,15 @@ public class HomeCard extends JPanel implements Observer {
             for (Debtor d : ex.getDebtors()) {
                 debtorNames.add(d.getName());
             }
-            
             Object[] row = {
-                ex.getDescription(),
-                ex.getPrice(),
-                ex.getDate(),
-                debtorNames,
-                ex.getCategory()
+                    ex.getDescription(),
+                    ex.getPrice(),
+                    ex.getDate(),
+                    debtorNames,
+                    ex.getCategory()
             };
             modelTable.addRow(row);
         }
-
     }
- 
+
 }

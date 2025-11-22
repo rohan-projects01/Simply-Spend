@@ -1,14 +1,11 @@
-package ui.cards.operationsCards;
+package ui.cards.operations;
 
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 
-
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
-
-
 
 import model.AbstractExpense;
 import model.Debtor;
@@ -61,11 +58,11 @@ public class PaidByDebtorCard extends OperationsCard {
             Debtor needed = ve.findDebtor(debtorField.getText());
 
             if (needed == null) {
-            JOptionPane.showMessageDialog(this, "No Such Debtor!!!");
-            priceField.setText("");
-            nameField.setText("");
-            datePicker.clear();
-            debtorField.setText("");
+                JOptionPane.showMessageDialog(this, "No Such Debtor!!!");
+                priceField.setText("");
+                nameField.setText("");
+                datePicker.clear();
+                debtorField.setText("");
 
             } else {
                 ve.removeDebtor(needed);

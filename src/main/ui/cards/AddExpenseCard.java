@@ -42,13 +42,11 @@ public class AddExpenseCard extends JPanel {
     private JTable debtorTable;
     private JComboBox<ExpenseCategories> comboBox;
 
-    
-
     // initialises form that users see.
     public AddExpenseCard(User currUser) {
 
         this.currUser = currUser;
-        this.setBackground(BudgetAppUI.customGreen);
+        this.setBackground(BudgetAppUI.getGreen());
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setFormPanel();
         setTitle();
@@ -61,7 +59,7 @@ public class AddExpenseCard extends JPanel {
         this.add(formPanel);
     }
 
-    private void setFormPanel() { 
+    private void setFormPanel() {
         formPanel = new JPanel(new GridBagLayout());
 
         formPanel.setBackground(Color.lightGray);
@@ -80,7 +78,6 @@ public class AddExpenseCard extends JPanel {
         submitButton.addActionListener(e -> logExpense());
         formPanel.add(submitButton, c5);
     }
-
 
     // EFFECTS: creates new expense object from user input, adds it to users budget
     // along with the main expenses table in HomeCard
@@ -105,7 +102,7 @@ public class AddExpenseCard extends JPanel {
             debtorTable.getCellEditor().stopCellEditing();
         }
 
-        for (int row = 0; row < numRows; row ++) {
+        for (int row = 0; row < numRows; row++) {
             Object name = model.getValueAt(row, 0);
             Object amtBorrowed = model.getValueAt(row, 1);
 
@@ -127,32 +124,31 @@ public class AddExpenseCard extends JPanel {
         formPanel.add(debtors, c4);
 
         String[] columnNames = {
-            "Debtor Name",
-            "Amt Borrowed"
+                "Debtor Name",
+                "Amt Borrowed"
         };
 
         model = new DefaultTableModel(columnNames, 0);
         debtorTable = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(debtorTable);
 
-
         debtorTable.setGridColor(Color.BLACK);
         debtorTable.getTableHeader().setOpaque(false);
         debtorTable.getTableHeader().setBackground(Color.LIGHT_GRAY);
         debtorTable.setFillsViewportHeight(true);
 
-        scrollPane.setPreferredSize(new Dimension(400,250));
+        scrollPane.setPreferredSize(new Dimension(400, 250));
         c4.gridx = 1;
         c4.gridy = 3;
 
         addDebtorButton();
 
-        
         formPanel.add(scrollPane, c4);
 
     }
 
-    // EFFECTS: creates new rows on debtor table for user to enter debtors one by one
+    // EFFECTS: creates new rows on debtor table for user to enter debtors one by
+    // one
     private void addDebtorButton() {
         GridBagConstraints c6 = new GridBagConstraints();
         JButton addDebtor = new JButton("Add Debtor");
@@ -161,24 +157,24 @@ public class AddExpenseCard extends JPanel {
         c6.anchor = GridBagConstraints.EAST;
         formPanel.add(addDebtor, c6);
 
-        addDebtor.addActionListener(e -> model.addRow(new Object[] {" ", " "}));
-        
+        addDebtor.addActionListener(e -> model.addRow(new Object[] { " ", " " }));
+
     }
 
-     // EFFECTS: creates JComboBox for user to select expense category
-     private void setCategory() {
+    // EFFECTS: creates JComboBox for user to select expense category
+    private void setCategory() {
         JLabel category = new JLabel("Category: ");
         GridBagConstraints c3 = new GridBagConstraints();
         c3.gridx = 0;
         c3.gridy = 5;
         formPanel.add(category, c3);
 
-        ExpenseCategories categories[] = {
-            ExpenseCategories.GROCERIES,
-            ExpenseCategories.RENT,
-            ExpenseCategories.ENTERTAINMENT,
-            ExpenseCategories.UTILITIES,
-            ExpenseCategories.OTHER
+        ExpenseCategories[] categories = {
+                ExpenseCategories.GROCERIES,
+                ExpenseCategories.RENT,
+                ExpenseCategories.ENTERTAINMENT,
+                ExpenseCategories.UTILITIES,
+                ExpenseCategories.OTHER
         };
 
         comboBox = new JComboBox<>(categories);
@@ -189,11 +185,10 @@ public class AddExpenseCard extends JPanel {
         formPanel.add(comboBox, c3);
     }
 
-
     // EFFECTS: creates the date picker for user to choose the date the expense
     // was purchased
     // Referenced from LGoodDatePicker
-    // https://github.com/LGoodDatePicker/LGoodDatePicker 
+    // https://github.com/LGoodDatePicker/LGoodDatePicker
     private void setDate() {
         JLabel date = new JLabel("Date: ");
         GridBagConstraints c2 = new GridBagConstraints();
@@ -233,7 +228,7 @@ public class AddExpenseCard extends JPanel {
         JLabel name = new JLabel("Name: ");
         GridBagConstraints c0 = new GridBagConstraints();
         c0.gridx = 0;
-        c0.gridy = 0;    
+        c0.gridy = 0;
         formPanel.add(name, c0);
 
         nameField = new JTextField();
