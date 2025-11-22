@@ -30,7 +30,7 @@ public abstract class OperationsCard extends JPanel {
         removeButton();
     }
 
-     protected abstract String getLabel();
+    protected abstract String getLabel();
     protected abstract void handleAction();
 
     private void removeButton() {
