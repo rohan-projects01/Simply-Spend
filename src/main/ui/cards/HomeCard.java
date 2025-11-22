@@ -77,7 +77,7 @@ public class HomeCard extends JPanel implements Observer {
         JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.LEFT));
         wrapper.setBackground(BudgetAppUI.getGreen());
         JLabel category = new JLabel("Select Category: ");
-        category.setBackground(Color.WHITE);
+        category.setForeground(Color.WHITE);
         
 
         String[] categories = {
@@ -133,16 +133,20 @@ public class HomeCard extends JPanel implements Observer {
     // creates the budget info panel displayed at top right of home page.
     private void initBudgetInfo() {
         JPanel budgetInfoPanel = new JPanel();
+        budgetInfoPanel.setBackground(BudgetAppUI.getGreen());
         budgetInfoPanel.setLayout(new BoxLayout(budgetInfoPanel, BoxLayout.Y_AXIS));
 
         totalBudgetLabel = new JLabel("$ Total Budget:   " + currUser.getBudget().getTotalBudget());
         totalBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+        totalBudgetLabel.setForeground(Color.WHITE);
 
         remainingBudgetLabel = new JLabel("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
         remainingBudgetLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+        remainingBudgetLabel.setForeground(Color.WHITE);
 
         totalSpendLabel = new JLabel("$ Total Spent: " + currUser.getBudget().getTotalSpent());
         totalSpendLabel.setFont(new Font(TOOL_TIP_TEXT_KEY, Font.BOLD, 20));
+        totalSpendLabel.setForeground(Color.WHITE);
 
         budgetInfoPanel.add(totalBudgetLabel);
         budgetInfoPanel.add(remainingBudgetLabel);
