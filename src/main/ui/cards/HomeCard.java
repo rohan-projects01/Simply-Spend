@@ -265,8 +265,7 @@ public class HomeCard extends JPanel implements Observer {
                 debtorNames.add(d.getName());
             }
             Object[] row = {
-                    ex.getDescription(),
-                    ex.getPrice(),
+                    ex.getDescription(), ex.getPrice(),
                     ex.getDate(),
                     debtorNames,
                     ex.getCategory()
