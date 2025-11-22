@@ -9,6 +9,7 @@ import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -123,6 +124,7 @@ public class HomeCard extends JPanel implements Observer {
 
         leftPanel.add(removeExpense);
         leftPanel.add(paidByDebtor);
+        leftPanel.setBorder(BorderFactory.createLoweredBevelBorder());
 
         expensesOptions.add(rightPanel, BorderLayout.CENTER);
         expensesOptions.add(leftPanel, BorderLayout.WEST);
