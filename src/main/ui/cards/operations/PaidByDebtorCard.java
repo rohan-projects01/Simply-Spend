@@ -66,6 +66,7 @@ public class PaidByDebtorCard extends OperationsCard {
 
             } else {
                 ve.removeDebtor(needed);
+                currUser.notifyObservers();
             }
         }
     }

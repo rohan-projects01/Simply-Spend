@@ -4,9 +4,9 @@
         "lowBudgetWarning": 150,
         "username": "rohan",
         "budget": {
-            "totalSpent": 805.6600000000001,
+            "totalSpent": 794.21,
             "totalBudget": 1000,
-            "remainingBudget": 194.33999999999997,
+            "remainingBudget": 205.78999999999996,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -52,43 +52,12 @@
                 },
                 {
                     "date": "2025-11-05",
-                    "price": 11.45,
-                    "description": "wonky",
-                    "debtors": [
-                        {
-                            "name": " y",
-                            "amtBorrowed": 1
-                        },
-                        {
-                            "name": " x",
-                            "amtBorrowed": 2
-                        },
-                        {
-                            "name": " u",
-                            "amtBorrowed": 3
-                        }
-                    ],
-                    "type": "Variable",
-                    "category": "OTHER"
-                },
-                {
-                    "date": "2025-11-05",
                     "price": 1,
                     "description": "test",
-                    "debtors": [
-                        {
-                            "name": " 0",
-                            "amtBorrowed": 0
-                        },
-                        {
-                            "name": " 0",
-                            "amtBorrowed": 0
-                        },
-                        {
-                            "name": " 0",
-                            "amtBorrowed": 0
-                        }
-                    ],
+                    "debtors": [{
+                        "name": " 0",
+                        "amtBorrowed": 0
+                    }],
                     "type": "Variable",
                     "category": "OTHER"
                 },
