@@ -41,6 +41,11 @@ public class VariableExpense extends AbstractExpense {
 
     }
 
+    public void removeDebtor(Debtor debtor) {
+        debtors.remove(debtor);
+
+    }
+
     @Override
     // EFFECTS: converts VariableExpense object to a JSONObject. 
     public JSONObject toJson() {

@@ -123,13 +123,9 @@ public class HomeCard extends JPanel implements Observer {
         rightPanel.add(pe, "paidByDebtorCard");
         paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
 
-        // JButton editBudget = new JButton("Edit my Budget");
-        // rightPanel.add(eb, "editBudgetCard");
-        // editBudget.addActionListener(e -> cardLayout.show(rightPanel, "editBudgetCard"));
 
         leftPanel.add(removeExpense);
        leftPanel.add(paidByDebtor);
-       // leftPanel.add(editBudget);
 
 
         expensesOptions.add(rightPanel, BorderLayout.CENTER);

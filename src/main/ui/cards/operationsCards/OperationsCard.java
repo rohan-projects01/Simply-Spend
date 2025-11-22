@@ -37,7 +37,7 @@ public abstract class OperationsCard extends JPanel {
         JButton button = new JButton(getLabel());
         GridBagConstraints c3 = new GridBagConstraints();
         button.addActionListener(e -> handleAction());
-        c3.gridy = 3;
+        c3.gridy = 4;
 
         this.add(button, c3);
 
