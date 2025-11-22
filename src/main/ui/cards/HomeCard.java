@@ -21,6 +21,8 @@ import javax.swing.JTable;
 import javax.swing.border.Border;
 import javax.swing.table.DefaultTableModel;
 
+import org.junit.jupiter.params.shadow.com.univocity.parsers.conversions.FloatConversion;
+
 import model.AbstractExpense;
 import model.Debtor;
 import model.User;
@@ -62,7 +64,7 @@ public class HomeCard extends JPanel implements Observer {
 
     // EFFECTS: creates info bar showing date and total budget etc..
     private void initInfoBar() {
-        infoBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        infoBar = new JPanel(new BorderLayout());
         infoBar.setBackground(BudgetAppUI.getGreen());
 
         initBudgetInfo();
@@ -74,8 +76,11 @@ public class HomeCard extends JPanel implements Observer {
     // Creates JComboBox of categories for user to filter the main JTable by
     // category
     private void initChoiceOption() {
+        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        wrapper.setBackground(BudgetAppUI.getGreen());
         JLabel category = new JLabel("Select Category: ");
-        infoBar.add(category);
+        category.setBackground(Color.WHITE);
+        
 
         String[] categories = {
                 "ALL",
@@ -88,7 +93,9 @@ public class HomeCard extends JPanel implements Observer {
 
         comboBox = new JComboBox<>(categories);
         comboBox.addActionListener(e -> filterTable());
-        infoBar.add(comboBox);
+        wrapper.add(category);
+        wrapper.add(comboBox);
+        infoBar.add(wrapper, BorderLayout.EAST);
     }
 
     // EFFECTS: creates panel showing a list of the most recent expenses
@@ -143,7 +150,7 @@ public class HomeCard extends JPanel implements Observer {
         budgetInfoPanel.add(remainingBudgetLabel);
         budgetInfoPanel.add(totalSpendLabel);
 
-        infoBar.add(budgetInfoPanel);
+        infoBar.add(budgetInfoPanel, BorderLayout.WEST);
     }
 
     // EFFECTS: cretes center panel to hold expenses window and graph in a box
