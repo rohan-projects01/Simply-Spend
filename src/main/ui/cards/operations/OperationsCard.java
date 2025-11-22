@@ -22,7 +22,7 @@ public abstract class OperationsCard extends JPanel {
 
     public OperationsCard(User currUser) {
         this.currUser = currUser;
-        this.setBorder(BorderFactory.createRaisedBevelBorder());
+        this.setBorder(BorderFactory.createLoweredBevelBorder());
         this.setLayout(new GridBagLayout());
         enterName();
         enterPrice();

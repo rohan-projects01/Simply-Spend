@@ -9,6 +9,7 @@ import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -17,7 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-
+import javax.swing.border.Border;
 import javax.swing.table.DefaultTableModel;
 
 import model.AbstractExpense;
@@ -92,14 +93,10 @@ public class HomeCard extends JPanel implements Observer {
 
     // EFFECTS: creates panel showing a list of the most recent expenses
     private void initRecentExpensesWindow() {
-        JPanel recentExpensesWindow = new JPanel(new BorderLayout());
-
-        scrollPane.setPreferredSize(new Dimension(800, 300));
-        recentExpensesWindow.add(scrollPane, BorderLayout.SOUTH);
-        centrePanel.add(recentExpensesWindow);
+        centrePanel.add(scrollPane, BorderLayout.CENTER);
     }
 
-    // EFFECTS: creates a graph of expenses segregated by category
+    // EFFECTS: creates options to perform expenses on expenses
     private void initExpensesOptions() {
         JPanel expensesOptions = new JPanel(new BorderLayout());
         JPanel leftPanel = new JPanel();
@@ -125,7 +122,7 @@ public class HomeCard extends JPanel implements Observer {
         expensesOptions.add(rightPanel, BorderLayout.CENTER);
         expensesOptions.add(leftPanel, BorderLayout.WEST);
 
-        centrePanel.add(expensesOptions);
+        centrePanel.add(expensesOptions, BorderLayout.NORTH);
     }
 
     // creates the budget info panel displayed at top right of home page.
@@ -153,7 +150,7 @@ public class HomeCard extends JPanel implements Observer {
     // layout
     private void createCentrePanel() {
         centrePanel = new JPanel();
-        centrePanel.setLayout(new BoxLayout(centrePanel, BoxLayout.Y_AXIS));
+        centrePanel.setLayout(new BorderLayout());
     }
 
     // EFFECTS: creates JTable of expenses made by user.
