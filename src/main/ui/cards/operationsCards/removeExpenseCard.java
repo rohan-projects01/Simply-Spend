@@ -25,12 +25,11 @@ public class removeExpenseCard extends OperationsCard {
 
         if (wanted == null) {
             JOptionPane.showMessageDialog(this, "No Such Expense!!!");
-            priceField.setText("");
-            ;
-            nameField.setText("");
-            datePicker.clear();
         } else {
             currUser.getBudget().removeExpense(wanted);
         }
+        priceField.setText("");
+        nameField.setText("");
+        datePicker.clear();
     }
 }

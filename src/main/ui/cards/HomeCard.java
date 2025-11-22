@@ -124,7 +124,7 @@ public class HomeCard extends JPanel implements Observer {
         paidByDebtor.addActionListener(e -> cardLayout.show(rightPanel, "paidByDebtorCard"));
 
 
-        leftPanel.add(removeExpense);
+       leftPanel.add(removeExpense);
        leftPanel.add(paidByDebtor);
 
 
@@ -233,6 +233,7 @@ public class HomeCard extends JPanel implements Observer {
         remainingBudgetLabel.setText("$ Remaining Budget:   " + currUser.getBudget().getRemainingBudget());
         totalSpendLabel.setText("$ Total Spent: " + currUser.getBudget().getTotalSpent());
         expenses = currUser.getBudget().getExpenses();
+        modelTable.setRowCount(0);
         loadExpenses();
         checkNotifications();
     }

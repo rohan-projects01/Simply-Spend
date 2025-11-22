@@ -4,9 +4,9 @@
         "lowBudgetWarning": 150,
         "username": "rohan",
         "budget": {
-            "totalSpent": 860.86,
+            "totalSpent": 805.6600000000001,
             "totalBudget": 1000,
-            "remainingBudget": 139.14000000000004,
+            "remainingBudget": 194.33999999999997,
             "expenses": [
                 {
                     "date": "2000-01-01",
@@ -28,35 +28,6 @@
                     ],
                     "type": "Variable",
                     "category": "GROCERIES"
-                },
-                {
-                    "date": "2025-10-22",
-                    "price": 15.15,
-                    "description": "candy",
-                    "debtors": [],
-                    "type": "Variable",
-                    "category": "OTHER"
-                },
-                {
-                    "date": "2025-11-10",
-                    "price": 15.05,
-                    "description": "test",
-                    "debtors": [
-                        {
-                            "name": " x",
-                            "amtBorrowed": 1
-                        },
-                        {
-                            "name": " y",
-                            "amtBorrowed": 2
-                        },
-                        {
-                            "name": " z",
-                            "amtBorrowed": 3
-                        }
-                    ],
-                    "type": "Variable",
-                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-06",
@@ -225,14 +196,6 @@
                     ],
                     "type": "Variable",
                     "category": "ENTERTAINMENT"
-                },
-                {
-                    "date": "2025-11-06",
-                    "price": 25,
-                    "description": "srgfv",
-                    "debtors": [],
-                    "type": "Variable",
-                    "category": "RENT"
                 }
             ]
         }
