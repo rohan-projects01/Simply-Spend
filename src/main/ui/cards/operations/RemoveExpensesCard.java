@@ -5,9 +5,9 @@ import javax.swing.JOptionPane;
 import model.AbstractExpense;
 import model.User;
 
-public class removeExpenseCard extends OperationsCard {
+public class RemoveExpensesCard extends OperationsCard {
 
-    public removeExpenseCard(User currUser) {
+    public RemoveExpensesCard(User currUser) {
         super(currUser);
 
     }

@@ -27,7 +27,7 @@ import model.VariableExpense;
 import observer.Observer;
 import ui.BudgetAppUI;
 import ui.cards.operations.PaidByDebtorCard;
-import ui.cards.operations.removeExpenseCard;
+import ui.cards.operations.RemoveExpensesCard;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
@@ -107,7 +107,7 @@ public class HomeCard extends JPanel implements Observer {
         CardLayout cardLayout = new CardLayout();
         JPanel rightPanel = new JPanel(cardLayout);
 
-        removeExpenseCard re = new removeExpenseCard(currUser);
+        RemoveExpensesCard re = new RemoveExpensesCard(currUser);
         PaidByDebtorCard pe = new PaidByDebtorCard(currUser);
         // EditBudgetCard eb = new EditBudgetCard(currUser);
 
@@ -245,11 +245,8 @@ public class HomeCard extends JPanel implements Observer {
 
     // EFFECTS: clears table
     private void filterTable() {
-        modelTable.setRowCount(0);
-
-        if (comboBox.getSelectedItem().equals("ALL")) {
-            loadExpenses();
-            return;
+        if (initialOptions()) {
+            return; 
         }
 
         List<AbstractExpense> filtered = new ArrayList<>();
@@ -275,6 +272,18 @@ public class HomeCard extends JPanel implements Observer {
                     ex.getCategory()
             };
             modelTable.addRow(row);
+        }
+
+    }
+
+    private Boolean initialOptions() {
+        modelTable.setRowCount(0);
+
+        if (comboBox.getSelectedItem().equals("ALL")) {
+            loadExpenses();
+            return true;
+        } else {
+            return false;
         }
     }
 
