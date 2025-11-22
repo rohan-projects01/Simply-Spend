@@ -3,13 +3,12 @@ package ui.cards;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.Dimension;
+
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -18,10 +17,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.border.Border;
+
 import javax.swing.table.DefaultTableModel;
 
-import org.junit.jupiter.params.shadow.com.univocity.parsers.conversions.FloatConversion;
 
 import model.AbstractExpense;
 import model.Debtor;
