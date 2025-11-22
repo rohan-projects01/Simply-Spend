@@ -36,7 +36,7 @@ public class VariableExpense extends AbstractExpense {
     // otherwise.
     public Debtor findDebtor(String debtorName) {
         for (Debtor debtor : debtors) {
-            if (debtor.getName().equals(debtorName)) {
+            if (debtor.getName().trim().equals(debtorName)) {
                 return debtor;
             }
         }
