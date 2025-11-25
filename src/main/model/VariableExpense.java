@@ -46,6 +46,7 @@ public class VariableExpense extends AbstractExpense {
 
     public void removeDebtor(Debtor debtor) {
         debtors.remove(debtor);
+        EventLog.getInstance().logEvent(new Event("Debtor removed from expense"));
 
     }
 
