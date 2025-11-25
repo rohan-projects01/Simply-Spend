@@ -20,7 +20,6 @@ import model.Users;
 @ExcludeFromJacocoGeneratedReport
 public class TestJsonReader extends TestJson {
 
-    @SuppressWarnings("unused")
     @Test
     public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
