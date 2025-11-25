@@ -1,5 +1,6 @@
 {"users": [{
     "password": "budget123!",
+    "lowBudgetWarning": 0,
     "username": "rohan",
     "budget": {
         "totalSpent": 115.15,
@@ -28,7 +29,7 @@
                 "category": "GROCERIES"
             },
             {
-                "date": "2025-11-21",
+                "date": "2025-11-24",
                 "price": 15.15,
                 "description": "candy",
                 "debtors": [],

@@ -5,7 +5,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.event.WindowListener;
+import java.awt.event.WindowAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +22,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
 // Represents the application's main window frame.
-public class BudgetAppUI extends JFrame implements WindowListener {
+public class BudgetAppUI extends JFrame {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
@@ -164,5 +164,16 @@ public class BudgetAppUI extends JFrame implements WindowListener {
     public User getCurrUser() {
         return currUser;
     }
+
+    private class WindowEvent extends WindowAdapter {
+
+        @Override
+        public void windowClosed(java.awt.event.WindowEvent e) {
+            super.windowClosed(e);
+        }
+        
+    }
+
+
 
 }

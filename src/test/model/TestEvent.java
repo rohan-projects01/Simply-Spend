@@ -21,7 +21,7 @@ public class TestEvent {
 	
 	@BeforeEach
 	public void runBefore() {
-		e = new Event("Expenses added to budget");   // (1)
+		e = new Event("Expense added to budget");   // (1)
 		d = Calendar.getInstance().getTime();   // (2)
 	}
 	
