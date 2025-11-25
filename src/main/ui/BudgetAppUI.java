@@ -50,10 +50,9 @@ public class BudgetAppUI extends JFrame {
         // IMPLEMENTING OBSERVER-SUBJECT RELATIONSHIP
         users.addObserver(saveAndLoad);
 
-
-        this.addWindowListener(new WindowAction());
         this.currUser = null;
         frame = new JFrame();
+        frame.addWindowListener(new WindowAction());
         initCards();
         initJFrame();
         initNavBar();
@@ -109,7 +108,7 @@ public class BudgetAppUI extends JFrame {
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> performSaving());
-        quitButton.addActionListener(e -> System.exit(0));
+        quitButton.addActionListener(e -> frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE));
 
 
         navBar.setVisible(false);
