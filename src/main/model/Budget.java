@@ -40,6 +40,7 @@ public class Budget implements Writable, Subject {
         remainingBudget -= expense.getPrice();
         totalSpent += expense.getPrice();
         notifyObservers();
+        EventLog.getInstance().logEvent(new Event("Expense added to budget"));
     }
 
     // MODIFIES: this
@@ -50,6 +51,7 @@ public class Budget implements Writable, Subject {
         remainingBudget += expense.getPrice();
         totalSpent -= expense.getPrice();
         notifyObservers();
+        EventLog.getInstance().logEvent(new Event("Expense removed from budget"));
     }
 
     // EFFECTS: finds and returns chosen expense from list of expenses, returns null
