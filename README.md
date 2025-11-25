@@ -63,3 +63,12 @@ Phase 3 - User stories
 
 - You can load the state of my application by simply logging in to the application. You do not need to do anything to reload the application for new data that has been added, this is done automatically. 
   
+
+Phase 4: Task 2
+
+Event log cleared.
+User authenticated
+Expense added to budget
+Expense removed from budget
+Debtor removed from expense
+Expense added to budget

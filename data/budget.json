@@ -4,19 +4,15 @@
         "lowBudgetWarning": 150,
         "username": "rohan",
         "budget": {
-            "totalSpent": 795.21,
+            "totalSpent": 880.46,
             "totalBudget": 1000,
-            "remainingBudget": 204.79000000000002,
+            "remainingBudget": 119.54000000000002,
             "expenses": [
                 {
                     "date": "2000-01-01",
                     "price": 10,
                     "description": "bread",
                     "debtors": [
-                        {
-                            "name": "ben",
-                            "amtBorrowed": 10
-                        },
                         {
                             "name": "pranav",
                             "amtBorrowed": 25.05
@@ -49,17 +45,6 @@
                     ],
                     "type": "Variable",
                     "category": "GROCERIES"
-                },
-                {
-                    "date": "2025-11-05",
-                    "price": 1,
-                    "description": "test",
-                    "debtors": [{
-                        "name": " 0",
-                        "amtBorrowed": 0
-                    }],
-                    "type": "Variable",
-                    "category": "OTHER"
                 },
                 {
                     "date": "2025-11-06",
@@ -173,6 +158,25 @@
                     "debtors": [{
                         "name": " tony",
                         "amtBorrowed": 0.5
+                    }],
+                    "type": "Variable",
+                    "category": "OTHER"
+                },
+                {
+                    "date": "2025-11-10",
+                    "price": 11.25,
+                    "description": "pasta",
+                    "debtors": [],
+                    "type": "Variable",
+                    "category": "GROCERIES"
+                },
+                {
+                    "date": "2025-11-06",
+                    "price": 75,
+                    "description": "Chair",
+                    "debtors": [{
+                        "name": " guy",
+                        "amtBorrowed": 11.5
                     }],
                     "type": "Variable",
                     "category": "OTHER"
