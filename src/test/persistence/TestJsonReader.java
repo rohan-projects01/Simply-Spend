@@ -60,12 +60,12 @@ public class TestJsonReader extends TestJson {
         try {
             Users users = reader.read();
             assertEquals(1000, users.getUsers().get(0).getBudget().getTotalBudget());
-            assertEquals(25.15, users.getUsers().get(0).getBudget().getTotalSpent());
-            assertEquals(974.85, users.getUsers().get(0).getBudget().getRemainingBudget());
+            assertEquals(115.15, users.getUsers().get(0).getBudget().getTotalSpent());
+            assertEquals(884.85, users.getUsers().get(0).getBudget().getRemainingBudget());
             List<AbstractExpense> expenses = users.getUsers().get(0).getBudget().getExpenses();
             assertEquals(2, expenses.size());
-            checkVariableExpense(10, LocalDate.of(2000, 01, 01), "bread", list, "Variable", expenses.get(0), ExpenseCategories.GROCERIES);
-            checkVariableExpense(15.15, LocalDate.of(2025, 10, 22), "candy", new ArrayList<>(), "Variable", expenses.get(1), ExpenseCategories.OTHER);
+            checkVariableExpense(100, LocalDate.of(2000, 01, 01), "bread", list, "Variable", expenses.get(0), ExpenseCategories.GROCERIES);
+            checkVariableExpense(15.15, LocalDate.of(2025, 11, 24), "candy", new ArrayList<>(), "Variable", expenses.get(1), ExpenseCategories.OTHER);
 
         } catch (Exception e) {
             System.out.println(e);
