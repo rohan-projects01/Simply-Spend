@@ -33,15 +33,18 @@ public class Users implements Writable, Subject, Observer {
         users.add(user);
         user.addObserver(this);
         notifyObservers();
+        EventLog.getInstance().logEvent(new Event("New user added"));
     }
 
     // EFFECTS: checks if given user is in the list of current users
     public Boolean authenticateUser(String username, String password) {
         for (User user : users) {
             if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                EventLog.getInstance().logEvent(new Event("User authenticated"));
                 return true;
             }
         }
+        EventLog.getInstance().logEvent(new Event("User not authenticated"));
         return false;
     }
 
