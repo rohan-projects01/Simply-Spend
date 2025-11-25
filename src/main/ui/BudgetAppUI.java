@@ -50,6 +50,7 @@ public class BudgetAppUI extends JFrame {
         users.addObserver(saveAndLoad);
 
         this.currUser = null;
+        EventLog.getInstance().clear();
         this.addWindowListener(new WindowAction());
         initCards();
         initJFrame();
@@ -106,7 +107,7 @@ public class BudgetAppUI extends JFrame {
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> performSaving());
-        quitButton.addActionListener(e -> this.setDefaultCloseOperation(DISPOSE_ON_CLOSE));
+        quitButton.addActionListener(e -> dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING)));
 
 
         navBar.setVisible(false);
@@ -169,7 +170,7 @@ public class BudgetAppUI extends JFrame {
     private class WindowAction extends WindowAdapter {
 
         @Override
-        public void windowClosed(WindowEvent e) {
+        public void windowClosing(WindowEvent e) {
             for (Event event : EventLog.getInstance()) {
                 System.out.println(event.getDescription());
             }
