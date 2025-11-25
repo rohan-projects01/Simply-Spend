@@ -50,8 +50,11 @@ public class BudgetAppUI extends JFrame {
         users.addObserver(saveAndLoad);
 
         this.currUser = null;
+
+        // ADDING EVENT LOGGING
         EventLog.getInstance().clear();
         this.addWindowListener(new WindowAction());
+        
         initCards();
         initJFrame();
         initNavBar();
