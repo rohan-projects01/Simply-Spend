@@ -6,11 +6,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
 
+import model.Event;
+import model.EventLog;
 import model.User;
 import model.Users;
 import persistence.SaveAndLoad;
@@ -165,13 +168,15 @@ public class BudgetAppUI extends JFrame {
         return currUser;
     }
 
-    private class WindowEvent extends WindowAdapter {
+    private class WindowAction extends WindowAdapter {
 
         @Override
-        public void windowClosed(java.awt.event.WindowEvent e) {
+        public void windowClosed(WindowEvent e) {
+            for (Event event : EventLog.getInstance()) {
+                System.out.println(event.getDescription());
+            }
             super.windowClosed(e);
         }
-        
     }
 
 
