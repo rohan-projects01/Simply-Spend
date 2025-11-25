@@ -5,6 +5,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.event.WindowListener;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +22,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
 // Represents the application's main window frame.
-public class BudgetAppUI extends JFrame {
+public class BudgetAppUI extends JFrame implements WindowListener {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
