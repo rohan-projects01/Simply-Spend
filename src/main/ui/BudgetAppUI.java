@@ -26,7 +26,6 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 @ExcludeFromJacocoGeneratedReport
 // Represents the application's main window frame.
 public class BudgetAppUI extends JFrame {
-    private JFrame frame;
     private CardLayout cardLayout;
     private JPanel cardPanel;
     public static final int BUTTON_WIDTH = 130;
@@ -51,8 +50,7 @@ public class BudgetAppUI extends JFrame {
         users.addObserver(saveAndLoad);
 
         this.currUser = null;
-        frame = new JFrame();
-        frame.addWindowListener(new WindowAction());
+        this.addWindowListener(new WindowAction());
         initCards();
         initJFrame();
         initNavBar();
@@ -65,11 +63,11 @@ public class BudgetAppUI extends JFrame {
     // EFFECTS: sets boundaries, location, and closing instructions for JFrame
     // window
     private void initJFrame() {
-        frame.setSize(1200, 1000);
-        frame.setLocationRelativeTo(null);
+        this.setSize(1200, 1000);
+        this.setLocationRelativeTo(null);
         cardLayout.show(cardPanel, "LoginCard");
-        frame.setVisible(true);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setVisible(true);
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
     // EFFECTS: initalises cards to be used in cardLayout container to represent
@@ -81,7 +79,7 @@ public class BudgetAppUI extends JFrame {
         cardPanel.add(new LoginCard(this, users), "LoginCard");
         cardPanel.add(new SignupCard(this, users), "SignupCard");
 
-        frame.add(cardPanel, BorderLayout.CENTER);
+        this.add(cardPanel, BorderLayout.CENTER);
     }
 
     // EFFECTS: creates a menu bar with buttons corresponding to each card panel for
@@ -108,11 +106,11 @@ public class BudgetAppUI extends JFrame {
         homeButton.addActionListener(e -> cardLayout.show(cardPanel, "HomeCard"));
         addExpenseButton.addActionListener(e -> showAddExpenseCard());
         saveButton.addActionListener(e -> performSaving());
-        quitButton.addActionListener(e -> frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE));
+        quitButton.addActionListener(e -> this.setDefaultCloseOperation(DISPOSE_ON_CLOSE));
 
 
         navBar.setVisible(false);
-        frame.add(navBar, BorderLayout.SOUTH);
+        this.add(navBar, BorderLayout.SOUTH);
     }
 
     // EFFECTS: saves all user data
