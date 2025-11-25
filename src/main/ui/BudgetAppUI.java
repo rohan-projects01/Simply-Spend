@@ -51,6 +51,7 @@ public class BudgetAppUI extends JFrame {
         users.addObserver(saveAndLoad);
 
 
+        this.addWindowListener(new WindowAction());
         this.currUser = null;
         frame = new JFrame();
         initCards();
