@@ -66,12 +66,12 @@ Phase 3 - User stories
 
 Phase 4: Task 2
 
-Event log cleared.
-User authenticated
-Expense added to budget
-Expense removed from budget
-Debtor removed from expense
-Expense added to budget
+Event log cleared.    
+User authenticated   
+Expense added to budget   
+Expense removed from budget   
+Debtor removed from expense   
+Expense added to budget   
 
 
 Phase 4: Task 3
