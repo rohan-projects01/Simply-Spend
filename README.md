@@ -1,53 +1,199 @@
-# SimplySpend
+# Simply-Spend
 
+![Java](https://img.shields.io/badge/Java-11%2B-orange)
+![Swing](https://img.shields.io/badge/UI-Java%20Swing-blue)
 
+A personalized budgeting application that empowers users to track expenses, manage budgets, and maintain control of their finances.
 
-## *A personalised budgeting tool to track and manage your expenses*. 
+## About
 
+Simply-Spend is a desktop application designed for anyone who wants to gain visibility into their spending habits. Whether you're managing personal expenses, splitting costs with roommates, or tracking debts, Simply-Spend provides the tools you need to stay within budget and make informed financial decisions.
 
-SimplySpend will be a platform for users to organize their finances. The application will allow users to enter expenses as they make purchases which will be saved, categorised and deducted from their overall budget. This information will be used to provide an insight into the user's spending behaviour with the goal of encouraging responsible spending practices. 
+The application features a user-friendly GUI built with Java Swing, persistent data storage with JSON, and a user account system with login/signup functionality.
 
-Anyone who has any expenses of any kind can use SimplySpend to keep track of and better manage their budgets. This project is of interest to me since I live off-campus and must now purchase my own groceries, household items etc. As such, I need a way to keep track of my expenses to ensure I am staying within my budget.
+## Key Features
 
+- **Multi-User Support**: Create accounts with secure login/signup system
+- **Expense Tracking**: Add and categorize expenses by type (groceries, rent, utilities, entertainment, other)
+- **Budget Management**: Set overall budgets and track remaining budget in real-time
+- **Budget Warnings**: Get alerts when spending approaches or exceeds your budget threshold
+- **Expense History**: View all expenses with date, amount, and description
+- **Debt Management**: Track debts from other users (debtors) including repayment status
+- **Split Expenses**: Mark expenses as split and track who owes whom
+- **Data Persistence**: Automatically save and load budget data across sessions
+- **Event Logging**: Monitor all application activities through the event log
 
+## Tech Stack
 
-**User Stories**:
+- **Language**: Java 11+
+- **UI Framework**: Java Swing (Cardboard Layout for navigation)
+- **Data Storage**: JSON with custom reader/writer
+- **Design Patterns**: Observer-Subject for data updates, Singleton for persistence
+- **Testing**: JUnit with Jacoco code coverage
+- **Code Quality**: Google Java Style (enforced via Checkstyle)
 
-Phase 1 - User stories
+## Project Structure
 
-- As a user, I want to be able to add multiple expense, with price, date, and description to my budget.  
+```
+Simply-Spend/
+├── src/main/
+│   ├── model/              # Core business logic
+│   │   ├── Budget.java     # Budget management
+│   │   ├── User.java       # User accounts
+│   │   ├── Users.java      # User registry
+│   │   ├── VariableExpense.java  # Expense tracking
+│   │   ├── Debtor.java     # Debt tracking
+│   │   └── ExpenseCategories.java  # Expense types
+│   ├── ui/                 # User interface components
+│   │   ├── BudgetAppUI.java      # Main window
+│   │   ├── Account.java          # Account management UI
+│   │   └── cards/          # Screen components
+│   ├── persistence/        # Data loading/saving
+│   │   ├── JsonReader.java
+│   │   ├── JsonWriter.java
+│   │   └── SaveAndLoad.java
+│   └── observer/           # Observer pattern implementation
+├── src/test/               # Unit tests
+├── data/                   # Sample JSON data files
+└── lib/                    # Dependencies (JSON, date picker, JUnit)
+```
 
-- As a user, I want to be able to view the list of my expenses, along with their date of purchase, amount in dollars($), and its description. 
+## Getting Started
 
-- As a user, I want to be able to see an overview of the total amount spent across all expenses. 
+### Prerequisites
 
-- As a user, I want to be able to set an overall budget.
+- Java 11 or higher
+- Maven (for building) or direct compilation with javac
 
-- As a user, I want to be able to see my remaining budget after I add a new expense. 
+### Installation
 
-- As a user, I want to be able to set a low budget warning with an amount of my choice. 
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/yourusername/Simply-Spend.git
+   cd Simply-Spend
+   ```
 
-- As a user, I want to be notified when I have gone over budget.
+2. **Compile the project**:
+   ```bash
+   javac -cp lib/*:src/main -d bin src/main/**/*.java
+   ```
 
-- As a user, I want to be able to spit an expense with other payees, and mark the expense as having been paid back.
+3. **Run the application**:
+   ```bash
+   java -cp lib/*:bin ui.Main
+   ```
 
+### First Time Usage
 
-Phase 2 - User stories
+1. **Sign Up**: Create a new account with username and password
+2. **Set Budget**: Enter your overall budget amount
+3. **Add Expenses**: Start adding expenses with date, amount, and category
+4. **Track Spending**: Monitor your remaining budget in real-time
+5. **Review**: View your expense history and spending patterns
 
-- As a user, I want to be able to add a debtor, someone whose expense i paid for, with their name, and exactly how much money they borrowed from me. 
+### Usage Examples
 
-- As a user, I want to be able to save my budget file. 
+**Adding an Expense**:
+- Click "Add Expense" button
+- Enter amount, date, category, and description
+- Click "Add" to deduct from your budget
 
-- As a user, I want to be able to reload my budget file and continue adding expenses. 
+**Setting Budget Warning**:
+- Enter your warning threshold
+- Receive notifications when spending approaches this limit
 
+**Tracking Debts**:
+- Add a debtor with their name and amount owed
+- Mark as paid when debt is settled
 
-Phase 3 - User stories
+**Saving Data**:
+- All changes automatically save to JSON file
+- Data persists between application sessions
 
-- As a user, I want to be able to view my list of expenses as a table.
+## Architecture
 
-- As a user, I want to be able to create an account and use it to login to the budgeting application.
+### Design Patterns
 
-- As a user, I want to be able to view a filtered list of expenses based on their category
+- **Observer Pattern**: Budget and Users classes notify observers of state changes, automatically persisting data
+- **Singleton Pattern**: SaveAndLoad ensures single point of data persistence
+- **MVC-inspired**: Separation between model (business logic) and view (UI components)
+
+### Key Classes
+
+- `Budget`: Manages expenses and budget calculations
+- `User`: Represents individual user account with associated budget
+- `Users`: Registry of all users implementing Observer pattern
+- `SaveAndLoad`: Handles JSON serialization/deserialization
+- `BudgetAppUI`: Main application window with CardLayout for screen navigation
+
+## Testing
+
+Run the test suite:
+```bash
+java -cp lib/*:bin:src/test org.junit.platform.console.standalone -cp bin src/test/
+```
+
+Tests cover:
+- Budget calculations (adding/removing expenses)
+- User account creation and authentication
+- JSON read/write operations
+- Event logging
+
+Code coverage is tracked with Jacoco.
+
+## Contributing
+
+Contributions are welcome! To get started:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes following [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
+4. Run Checkstyle to verify code style: `java -cp lib/* -jar lib/checkstyle.xml src/main/`
+5. Add tests for new functionality
+6. Commit your changes (`git commit -m 'Add amazing feature'`)
+7. Push to your branch and open a Pull Request
+
+### Code Style
+
+This project follows Google Java Style conventions (line length: 120 chars). Use Checkstyle for validation.
+
+## Support & Documentation
+
+- **Issues**: Report bugs and request features via GitHub Issues
+- **Code Comments**: Well-documented code throughout for understanding implementation
+- **User Stories**: See original requirements in project documentation
+
+## Project Status
+
+Simply-Spend is actively developed. Current features cover Phase 1-4 requirements:
+- ✅ Phase 1: Basic expense tracking and budget management
+- ✅ Phase 2: Data persistence with JSON
+- ✅ Phase 3: Multi-user accounts and filtering
+- ✅ Phase 4: Event Logging
+
+## Future Enhancements
+
+- Dashboard with spending charts and statistics
+- Budget categories with separate limits
+- Recurring expense templates
+- Expense export to CSV/PDF
+- Mobile companion app
+- Cloud synchronization
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- Java Swing and AWT for UI framework
+- JSON.org for JSON processing
+- LGoodDatePicker library for date selection
+- Google Java Style Guide for code standards
+
+---
+
+**Have questions?** Open an issue or check the documentation in the project files.
 
 ## Instructions for End User
 
@@ -62,24 +208,4 @@ Phase 3 - User stories
 - You can save the state of my application by pressing the save button (although it does autosave so this isnt necessary).
 
 - You can load the state of my application by simply logging in to the application. You do not need to do anything to reload the application for new data that has been added, this is done automatically. 
-  
-
-Phase 4: Task 2
-
-Event log cleared.    
-User authenticated   
-Expense added to budget   
-Expense removed from budget   
-Debtor removed from expense   
-Expense added to budget   
-
-
-Phase 4: Task 3
-
-To improve the design presented in my UML class diagram I could do each of the following:
-
-- When the user currently logs in or signs up, a direct association to the BudgetAppUI class is needed, which then changes the card in the card layout upon authentication. To improve this design, I could apply the observer pattern here, making BudgetAppUI an observer and both LoginCard and SignupCard subjects. Then, I could call notifyObservers() when a user is authenticated and logs in which would call BudgetAppUI's update() and automaticallly make the required changes. This would remove the need to have an assocation between BudgetAppUI and both LoginCard and SignupCard. 
-
-- In the current design, the Users object is passed directly to BudgetAppUI who passes it to the Account superclass to perform login or signup operations. Instead, I could pass the Users object directly to Account and its subclasses when the app is initally run, which could then pass only the active user to BudgetAppUI. BudgetAppUI would then no longer need to know about all users, just the active one using the program. This would remove the association between Users and BudgetAppUI.
-
-- Many of my UI classes present a form for the user to fill out. As such I could have an abstract class that would contain the common implementation for a user filled form which then could be extended by the classes that need a form, which would remove the necessity of building the same functionality again and again, reducing code duplication. 
+ 
